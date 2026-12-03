@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
-:root{--ink:#1d2440;--ink2:#2b3560;--gold:#c8963e;--gold2:#f1e3c6;--cream:#faf6ef;--line:#e7dfd0;--muted:#6b6f80;--red:#c2413b;--green:#2f8a5b;--wa:#1fa855}
+:root{--ink:#1d2440;--ink2:#2b3560;--gold:#c8963e;--gold2:#f1e3c6;--cream:#f7f5f0;--side:#f2ede2;--line:#e7dfd0;--muted:#6b6f80;--red:#c2413b;--green:#16a34a;--wa:#1fa855;--blue:#2563eb;--purple:#7c3aed}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
 html[dir=rtl] body{font-family:'Noto Nastaliq Urdu','DM Sans',serif;line-height:2.05;font-size:15px}
@@ -46,21 +46,26 @@ html[dir=rtl] .brand small{font-size:12px;letter-spacing:0}
 
 /* layout */
 .shell{display:flex;min-height:calc(100vh - 60px)}
-nav.side{display:none;width:220px;flex:none;padding:16px 10px;border-inline-end:1px solid var(--line);flex-direction:column;gap:4px;position:sticky;top:60px;height:calc(100vh - 60px)}
-nav.side button{display:flex;gap:10px;align-items:center;border:0;background:transparent;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:start;font-size:15px}
-nav.side button.on{background:var(--ink);color:#fff}
+nav.side{display:none;width:228px;flex:none;padding:16px 12px;background:var(--side);border-inline-end:1px solid var(--line);flex-direction:column;gap:3px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+nav.side .nav-sec{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);padding:12px 12px 4px}
+nav.side .nav-sec:first-child{padding-top:2px}
+html[dir=rtl] nav.side .nav-sec{letter-spacing:0}
+nav.side button{display:flex;gap:10px;align-items:center;border:0;background:transparent;padding:9px 12px;border-radius:11px;cursor:pointer;text-align:start;font-size:14.5px;color:var(--ink)}
+nav.side button:hover{background:rgba(255,255,255,.55)}
+nav.side button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 2px 10px rgba(29,36,64,.08)}
 nav.side button.on svg{color:var(--gold)}
 nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
 nav.bottom button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:0;font-size:11px;color:var(--muted);padding:4px 8px;cursor:pointer;line-height:1.5}
 nav.bottom button.on{color:var(--ink);font-weight:700}
 nav.bottom button.on svg{color:var(--gold)}
-main{flex:1;padding:16px;max-width:1000px;margin:0 auto;width:100%;padding-bottom:100px}
+main{flex:1;padding:16px;max-width:1180px;margin:0 auto;width:100%;padding-bottom:100px}
 @media(min-width:900px){nav.side{display:flex}nav.bottom{display:none}main{padding:24px 28px 60px}}
 
 /* pieces */
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(29,36,64,.03)}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.hello{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.hello-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{border:0;border-radius:12px;padding:10px 14px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center;font-size:14px;line-height:1.6}
 .btn.gold{background:var(--gold);color:var(--ink)}
 .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
@@ -79,11 +84,47 @@ html[dir=rtl] .search input{padding:10px 42px 10px 16px}
 .search svg{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:14px;color:var(--muted)}
 .search input:focus,.f input:focus,.f select:focus,.f textarea:focus,.mf input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .alert{background:#fbe4e2;color:var(--red);border-radius:14px;padding:12px 14px;margin-bottom:14px;cursor:pointer;font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{cursor:pointer;position:relative;overflow:hidden}
-.stat .v{font-family:'DM Sans';font-size:26px;font-weight:700;line-height:1.2;margin-top:4px}
-.stat::after{content:"";position:absolute;inset-inline-end:-14px;top:-14px;width:54px;height:54px;border-radius:50%;background:var(--gold2);opacity:.7}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{cursor:pointer;position:relative;overflow:hidden;border-inline-start:4px solid var(--accent,var(--gold));padding:14px 16px}
+.stat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.stat-lbl{font-size:11.5px;font-weight:700;letter-spacing:.45px;text-transform:uppercase;color:var(--muted);line-height:1.4}
+html[dir=rtl] .stat-lbl{letter-spacing:0;font-size:12.5px}
+.stat-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--ic-bg,var(--gold2));color:var(--accent,var(--ink))}
+.stat .v{font-family:'DM Sans';font-size:24px;font-weight:700;line-height:1.2;margin-top:6px}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.dash2{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:860px){.dash2{grid-template-columns:1.05fr 1fr}}
+.dash3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:860px){.dash3{grid-template-columns:repeat(3,1fr)}}
+.dcard-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px}
+.dcard-t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px}
+.dcard-t svg{flex:none}
+.viewall{border:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 4px;border-radius:6px;white-space:nowrap}
+.viewall:hover{background:var(--cream)}
+.vchart{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:165px;padding-top:18px}
+.vbar-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.vbar-val{font-family:'DM Sans';font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.vbar{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#10b981,#059669);min-height:6px;transition:height .4s ease}
+.vbar.zero{background:#d8e8df;min-height:5px}
+.vbar-lbl{font-size:12px;color:var(--muted);font-weight:500}
+.sbars{display:flex;flex-direction:column;gap:10px}
+.srow{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;cursor:pointer;padding:2px 4px;border-radius:8px}
+.srow:hover{background:var(--cream)}
+.srow-lbl{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow-track{height:14px;background:#f2efe8;border-radius:999px;overflow:hidden}
+.srow-fill{height:100%;border-radius:999px;min-width:8px;transition:width .4s ease}
+.srow-val{font-family:'DM Sans';font-size:12.5px;color:var(--muted);white-space:nowrap;text-align:end}
+.srow-val b{color:var(--ink)}
+.dlist{display:flex;flex-direction:column;gap:8px}
+.ditem{border-radius:12px;padding:10px 12px;background:#faf9f6;border:1px solid #f0ece3;cursor:pointer;transition:transform .12s,box-shadow .15s}
+.ditem:hover{box-shadow:0 3px 10px rgba(29,36,64,.06)}
+.ditem.late{background:#fef2f2;border-color:#fecaca}
+.ditem.soon{background:#fffbeb;border-color:#fde68a}
+.ditem.ok{background:#f0fdf4;border-color:#bbf7d0}
+.ditem-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ditem-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:13px}
+.pill-sm{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
 .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
 .quick .btn{padding:14px}
 .list .row{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
@@ -126,8 +167,8 @@ html[dir=rtl] .search input{padding:10px 42px 10px 16px}
 .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sec{margin-bottom:12px}
 .sec h3{font-size:16px;padding-bottom:6px;margin-bottom:12px;border-bottom:2px dashed var(--gold);display:inline-block}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
-.mf label{font-size:12.5px;color:var(--muted);display:block;line-height:1.6;min-height:22px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.mf label{font-size:12px;color:var(--muted);display:flex;align-items:flex-end;line-height:1.35;min-height:32px;margin-bottom:4px}
 html[dir=rtl] .mf label{font-size:13px}
 .mf input{width:100%;padding:8px;border:1.5px solid var(--line);border-radius:10px;font-size:20px;font-weight:700;text-align:center;background:#fffdf8}
 .frac{display:flex;gap:4px;margin-top:4px}
@@ -169,7 +210,7 @@ td.n{font-family:'DM Sans';white-space:nowrap}
 .f label{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
 .f input,.f select,.f textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fffdf8}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 .total{background:var(--gold2);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;font-weight:700}
 #toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -179,6 +220,25 @@ td.n{font-family:'DM Sans';white-space:nowrap}
 .slip .sh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:8px;margin-bottom:8px}
 .slip .ln{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
 .slip .ln b{font-family:'DM Sans'}
+.wtag{padding:12px 14px}
+.wtag-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.wtag-lbl{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+html[dir=rtl] .wtag-lbl{letter-spacing:0;font-size:12.5px}
+.wtag-ids{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:var(--cream);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;flex-wrap:wrap}
+.wtag-cust{display:flex;align-items:center;gap:6px;font-size:14px}
+.wtag-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px}
+@media(max-width:460px){.wtag-meta{grid-template-columns:1fr 1fr}}
+.wtag-meta>div{background:#faf9f6;border:1px solid #eee9de;border-radius:8px;padding:6px 8px}
+.wtag-meta>div>span:first-child{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.wtag-note{margin-top:8px;padding:6px 10px;background:#fffdf6;border:1px dashed var(--gold);border-radius:8px;font-size:12.5px;color:var(--ink)}
+.washare{margin-top:12px;padding:12px;border-radius:14px;background:#f0fdf4;border:1px solid #bbf7d0}
+.washare-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:#166534;margin-bottom:6px}
+.washare-msg{font-size:12.5px;color:#14532d;margin-bottom:8px;line-height:1.5}
+.washare img{width:100%;max-height:240px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff;margin-bottom:8px}
+.washare-acts{display:flex;gap:6px;flex-wrap:wrap}
+.dev-credit{margin-top:10px;padding-top:7px;border-top:1px dashed #e5e7eb;display:flex;justify-content:center;direction:ltr}
+.dev-credit a{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#4b5563;text-decoration:underline;text-underline-offset:2px;font-family:'DM Sans',sans-serif;font-weight:500}
+.dev-credit a:hover{color:#1d2440}
 .cutline{text-align:center;color:#999;font-size:12px;margin:6px 0}
 .more-sec{margin-bottom:12px}
 .more-sec h3{font-size:16px;margin-bottom:8px}
@@ -206,6 +266,9 @@ td.n{font-family:'DM Sans';white-space:nowrap}
 .tilesNav button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px;display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700;font-size:15px}
 .tilesNav svg{color:var(--gold)}
 #scanVideo{width:100%;border-radius:14px;background:#000;aspect-ratio:1/1;object-fit:cover}
+.scan-res{max-height:220px;overflow-y:auto;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.scan-res:empty{display:none}
+.scan-res .row{padding:9px 12px}
 /* animations */
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -242,7 +305,7 @@ nav.side .dot{position:static;margin-inline-start:auto}
 .hist .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
 @media print{
   body *{visibility:hidden}
-  #printArea,#printArea *{visibility:visible}
+  #printArea,#printArea *{visibility:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #printArea{position:absolute;left:0;top:0;width:100%}
   .noprint{display:none!important}
 }
@@ -267,10 +330,10 @@ lateAlert:'order(s) late — tap to check',dueSoon:'Upcoming deliveries',newCust
 searchPh:'Search name, phone or Khata no. (e.g. 1474)',khataNo:'Khata #',height:'Height',weight:'Weight',kg:'kg',phone:'Phone / WhatsApp',name:'Name',
 cardNo:'Old paper card no. (optional)',cardHint:'If he already has a paper card, write that number. His khata number will stay the same.',notes:'Notes',save:'Save',cancel:'Cancel',close:'Close',
 measurements:'Measurements',khata:'Khata',call:'Call',whatsapp:'WhatsApp',edit:'Edit',lastUpdated:'Last updated',saved:'Saved ✓',
-sec_kameez:'Kameez',sec_collar:'Collar & Band (Bain)',sec_cuff:'Cuff',sec_patti:'Patti',sec_pocket:'Pockets',sec_buttons:'Buttons',sec_shalwar:'Shalwar & Paincha',
+sec_kameez:'Kameez (Qameez)',sec_collar:'Collar & Band (Collar aur Bain)',sec_cuff:'Cuff (Cuff)',sec_patti:'Patti (Patti)',sec_pocket:'Pockets (Jaibain / Pocket)',sec_buttons:'Buttons (Button)',sec_shalwar:'Shalwar & Paincha (Shalwar aur Paincha)',
 saveMeasure:'Save measurements',printCard:'Print card',totalBill:'Total bill',received:'Received',remaining:'Remaining',addPayment:'Receive payment',
 amount:'Amount (Rs)',orderCharge:'Order',advance:'Advance',payment:'Payment',date:'Date',detail:'Detail',bill:'Bill',paid:'Paid',balance:'Balance',
-all:'All',late:'Late',moveTo:'Move to',slip:'Slip',sendReady:'Send "Ready" on WhatsApp',dueOn:'Delivery',today:'Today',tomorrow:'Tomorrow',
+all:'All',late:'Late',moveTo:'Move to',slip:'Slip',sendReady:'Send "Ready" on WhatsApp',dueOn:'Delivery',expectedDelivery:'Expected Delivery',shareWA:'Share via WhatsApp',waImgCopied:'Receipt image copied — press Ctrl+V in WhatsApp chat',waImgSaved:'Receipt image downloaded — attach in WhatsApp chat',waBoxTitle:'Receipt Image Ready',waBoxCopied:'✅ Receipt image copied! Paste (Ctrl+V) in the WhatsApp chat to send.',waBoxSaved:'📥 Receipt image downloaded. Attach or drag it into the WhatsApp chat to send.',waOpenChat:'Open WhatsApp Chat',waCopyImg:'Copy Image',waSaveImg:'Download PNG',today:'Today',tomorrow:'Tomorrow',
 lateBy:'{n} day(s) late',inDays:'in {n} days',suits:'suits',type:'Dress type',qty:'Number of suits',price:'Price per suit (Rs)',
 deliveryDate:'Delivery date',assignTo:'Give work to',urgent:'Urgent',ownCloth:'Customer gave own cloth',designNote:'Design note (optional)',
 customer:'Customer',worker:'Worker',teamTitle:'Team — karigar & students',addWorker:'Add worker',openWorkerView:'Open their screen',activeJobs:'active jobs',
@@ -287,14 +350,14 @@ ordersOf:'Orders',measureFirst:'No measurements yet. Take them before cutting.',
 waMsg:'Assalam-o-Alaikum {name} sahab, your {n} suit(s) are ready (Order {id}). Remaining amount: Rs {bal}. You can collect any time. – {shop}',
 movedReady:'Marked Ready. Send the customer a WhatsApp.',moved:'Updated ✓',khataHint:'All bills and payments of this customer.',
 shopName:'Dress Valley',shopAddr:'Address: (shop address here)',protoNote:'Demo version — data is saved in this browser only. Download a backup now and then.',
-designs:'Designs',reports:'Reports',scanQR:'Scan QR',scanHint:'Hold the camera over the QR on the slip or card.',scanNo:'Camera scan does not work in this browser. Type the code below instead.',
-openBtn:'Open',notFound:'No customer with this code.',qrHint:'Scan this QR or tell us the code to find your record.',address:'Address',wage:'Wage per suit (Rs)',
+designs:'Designs',reports:'Reports',scanQR:'Scan QR',scanHint:'Hold the camera over the QR on the slip or card.',scanNo:'Camera scan does not work in this browser. Search by name, phone or code below.',
+openBtn:'Open',notFound:'No matching customer found.',qrHint:'Scan this QR or tell us the code to find your record.',address:'Address',wage:'Wage per suit (Rs)',
 earned:'Earned this month',doneMonth:'Done this month',method:'Method',month:'Month',ordersMonth:'Orders this month',orderValue:'Order value',income:'Money received',
 outstanding:'Total pending (udhaar)',wages:'Workers wages',afterWages:'After wages',byType:'By dress type',byStatus:'By status',topCust:'Customers with most udhaar',addDesign:'Add design',
 designName:'Design name',photo:'Photo (optional)',pickDesign:'Design (optional)',noDesign:'— No design —',history:'Old measurements',viewOld:'View',current:'Current',
-settings:'Shop settings',shopPhone:'Shop phone',delete:'Delete',confirmDel:'Are you sure? This cannot be undone.',deleted:'Deleted',sec_coat:'Coat & Pant',
+settings:'Shop settings',shopPhone:'Shop phone',delete:'Delete',confirmDel:'Are you sure? This cannot be undone.',deleted:'Deleted',sec_coat:'Coat & Pant (Coat aur Pant)',
 t_sh:'Sherwani',t_pc:'Pant Coat',t_prc:'Prince Coat',t_shirt:'Shirt',t_tr:'Trouser',useInOrder:'Use in new order',todayIncome:"Today's income",guarantee:'Perfect Fitting Guarantee',
-measDate:'Measurement of',shopLine:'Shop name',typeCode:'or type code',scanPh:'DV-1474',
+measDate:'Measurement of',shopLine:'Shop name',typeCode:'Search by name, phone or code',scanPh:'Ahmed, 0300... or DV-1474',
 needOk:'Waiting for your OK',needOkHint:'Your team did these while you were away. Check the cash in hand or your account, then confirm.',confirm:'Confirm',reject:'Reject',confirmAll:'Confirm all',
 pendingBadge:'⏳ waiting for owner',okDone:'Confirmed ✓',rejected:'Rejected — removed from khata',
 k_pay:'took Rs {amt} ({m}) from {name}',k_adv:'took Rs {amt} advance ({m}) on {id}',k_udh:'gave {id} to {name} with Rs {amt} still due',
@@ -326,6 +389,7 @@ restoreAsk:'All current data will be replaced with this backup file. Continue?',
 delCustDue:'{name} still owes Rs {bal}. His orders and khata will also be deleted.',delCustAll:'All orders and khata of {name} will also be deleted.',
 ft:'ft',inch:'in',waBad:'This phone number is not valid for WhatsApp.',errDesign:'Please write the design name and price.',errShop:'Please write the shop name.',unsaved:'You changed measurements but did not save. Leave without saving?',
 noChange:'Nothing changed.',yes:'Yes',noMeasOrder:'Saved. Note: this customer has no measurements yet.',
+navMain:'Main',navWorkshop:'Workshop',navFinance:'Finance',revThisMonth:'Revenue this month',subInProgress:'in progress',subReadyPickup:'ready for pickup',subToday:'today',subOutstanding:'outstanding udhaar',revTrend:'Revenue Trend',revTrendSub:'Last 6 months performance',ordByStatus:'Orders by Status',ordByStatusSub:'Current order distribution',viewAll:'View all',dueSoonSub:'Orders due soon',recentOrders:'Recent Orders',recentOrdersSub:'Latest order activity',recentPayments:'Recent Payments',recentPaymentsSub:'Money coming in',noPayments:'No payments yet.',
 roadmapItems:['Cloud sync — same data on owner + student phones (no data loss if phone is lost)','Auto WhatsApp reminder 1 day before delivery','QR opens a customer page: customer sees his own order status','Online booking link for new customers','Stock list (cloth, buttons, thread, lace)','Login with PIN for each student']},
 ur:{tagline:'کلاتھ اینڈ اسٹچنگ سینٹر',home:'ہوم',customers:'گاہک',orders:'آرڈرز',team:'ٹیم',more:'مزید',myWork:'میرا کام',
 salaam:'السلام علیکم',masterJi:'ماسٹر جی',activeOrders:'جاری آرڈرز',dueWeek:'7 دن میں ڈیلیوری',readyDeliver:'ڈیلیوری کے لیے تیار',toCollect:'وصول کرنے والی رقم',
@@ -336,7 +400,7 @@ measurements:'ناپ',khata:'کھاتہ',call:'کال',whatsapp:'واٹس ایپ
 sec_kameez:'قمیض',sec_collar:'کالر اور بین',sec_cuff:'کف',sec_patti:'پٹی',sec_pocket:'جیبیں / پاکٹ',sec_buttons:'بٹن',sec_shalwar:'شلوار اور پائنچہ',
 saveMeasure:'ناپ محفوظ کریں',printCard:'کارڈ پرنٹ کریں',totalBill:'کل بل',received:'وصول',remaining:'باقی',addPayment:'رقم وصول کریں',
 amount:'رقم (روپے)',orderCharge:'آرڈر',advance:'ایڈوانس',payment:'ادائیگی',date:'تاریخ',detail:'تفصیل',bill:'بل',paid:'ادا',balance:'بقایا',
-all:'سب',late:'لیٹ',moveTo:'آگے:',slip:'پرچی',sendReady:'واٹس ایپ پر "تیار ہے" بھیجیں',dueOn:'ڈیلیوری',today:'آج',tomorrow:'کل',
+all:'سب',late:'لیٹ',moveTo:'آگے:',slip:'پرچی',sendReady:'واٹس ایپ پر "تیار ہے" بھیجیں',dueOn:'ڈیلیوری',expectedDelivery:'متوقع ڈیلیوری',shareWA:'واٹس ایپ پر شیئر کریں',waImgCopied:'رسید کی تصویر کاپی ہو گئی — واٹس ایپ چیٹ میں پیسٹ (Ctrl+V) کریں',waImgSaved:'رسید کی تصویر ڈاؤن لوڈ ہو گئی — واٹس ایپ چیٹ میں بھیجیں',waBoxTitle:'رسید کی تصویر تیار ہے',waBoxCopied:'✅ تصویر کاپی ہو گئی! واٹس ایپ چیٹ میں Ctrl+V دبا کر بھیجیں۔',waBoxSaved:'📥 تصویر ڈاؤن لوڈ ہو گئی۔ واٹس ایپ چیٹ میں منسلک کر کے بھیجیں۔',waOpenChat:'واٹس ایپ چیٹ کھولیں',waCopyImg:'تصویر کاپی کریں',waSaveImg:'تصویر ڈاؤن لوڈ',today:'آج',tomorrow:'کل',
 lateBy:'{n} دن لیٹ',inDays:'{n} دن میں',suits:'سوٹ',type:'لباس کی قسم',qty:'سوٹ کی تعداد',price:'فی سوٹ قیمت (روپے)',
 deliveryDate:'ڈیلیوری کی تاریخ',assignTo:'کام کس کو دیں',urgent:'ارجنٹ',ownCloth:'کپڑا گاہک کا اپنا ہے',designNote:'ڈیزائن نوٹ (اختیاری)',
 customer:'گاہک',worker:'کاریگر',teamTitle:'ٹیم — کاریگر اور شاگرد',addWorker:'کاریگر شامل کریں',openWorkerView:'ان کی اسکرین کھولیں',activeJobs:'جاری کام',
@@ -353,14 +417,14 @@ ordersOf:'آرڈرز',measureFirst:'ابھی ناپ نہیں لیا۔ کٹائی
 waMsg:'السلام علیکم {name} صاحب، آپ کے {n} سوٹ تیار ہیں (آرڈر {id})۔ باقی رقم: {bal} روپے۔ جب چاہیں آ کر لے جائیں۔ – {shop}',
 movedReady:'تیار ہو گیا۔ گاہک کو واٹس ایپ کر دیں۔',moved:'اپڈیٹ ہو گیا ✓',khataHint:'اس گاہک کے سارے بل اور وصولیاں۔',
 shopName:'ڈریس ویلی',shopAddr:'پتہ: (دکان کا پتہ یہاں)',protoNote:'یہ ڈیمو ہے — ڈیٹا صرف اسی براؤزر میں محفوظ ہے۔ وقتاً فوقتاً بیک اپ ڈاؤن لوڈ کر لیں۔',
-designs:'ڈیزائن',reports:'رپورٹ',scanQR:'QR اسکین',scanHint:'کیمرہ پرچی یا کارڈ والے QR کے اوپر رکھیں۔',scanNo:'اس براؤزر میں کیمرہ اسکین نہیں چلتا۔ نیچے کوڈ لکھ دیں۔',
-openBtn:'کھولیں',notFound:'اس کوڈ کا کوئی گاہک نہیں۔',qrHint:'یہ QR اسکین کریں یا کوڈ بتائیں، آپ کا ریکارڈ کھل جائے گا۔',address:'پتہ',wage:'فی سوٹ مزدوری (روپے)',
+designs:'ڈیزائن',reports:'رپورٹ',scanQR:'QR اسکین',scanHint:'کیمرہ پرچی یا کارڈ والے QR کے اوپر رکھیں۔',scanNo:'اس براؤزر میں کیمرہ اسکین نہیں چلتا۔ نیچے نام، فون یا کوڈ لکھ کر تلاش کریں۔',
+openBtn:'کھولیں',notFound:'کوئی گاہک نہیں ملا۔',qrHint:'یہ QR اسکین کریں یا کوڈ بتائیں، آپ کا ریکارڈ کھل جائے گا۔',address:'پتہ',wage:'فی سوٹ مزدوری (روپے)',
 earned:'اس مہینے کی مزدوری',doneMonth:'اس مہینے مکمل',method:'طریقہ',month:'مہینہ',ordersMonth:'اس مہینے کے آرڈر',orderValue:'آرڈرز کی مالیت',income:'وصول شدہ رقم',
 outstanding:'کل ادھار (باقی)',wages:'کاریگروں کی مزدوری',afterWages:'مزدوری کے بعد',byType:'لباس کی قسم کے حساب سے',byStatus:'مرحلے کے حساب سے',topCust:'سب سے زیادہ ادھار والے گاہک',addDesign:'ڈیزائن شامل کریں',
 designName:'ڈیزائن کا نام',photo:'تصویر (اختیاری)',pickDesign:'ڈیزائن (اختیاری)',noDesign:'— کوئی ڈیزائن نہیں —',history:'پرانے ناپ',viewOld:'دیکھیں',current:'موجودہ',
 settings:'دکان کی سیٹنگ',shopPhone:'دکان کا فون',delete:'ڈیلیٹ',confirmDel:'کیا آپ کو یقین ہے؟ یہ واپس نہیں ہو گا۔',deleted:'ڈیلیٹ ہو گیا',sec_coat:'کوٹ اور پینٹ',
 t_sh:'شیروانی',t_pc:'پینٹ کوٹ',t_prc:'پرنس کوٹ',t_shirt:'شرٹ',t_tr:'ٹراؤزر',useInOrder:'نئے آرڈر میں لگائیں',todayIncome:'آج کی آمدنی',guarantee:'پرفیکٹ فٹنگ کی گارنٹی',
-measDate:'ناپ بتاریخ',shopLine:'دکان کا نام',typeCode:'یا کوڈ لکھیں',scanPh:'DV-1474',
+measDate:'ناپ بتاریخ',shopLine:'دکان کا نام',typeCode:'نام، فون یا کوڈ سے تلاش کریں',scanPh:'احمد، 0300 یا DV-1474',
 needOk:'آپ کی منظوری کا انتظار',needOkHint:'آپ کی غیر موجودگی میں ٹیم نے یہ کام کیے۔ ہاتھ والا نقد یا اپنا اکاؤنٹ چیک کریں، پھر منظور کریں۔',confirm:'منظور',reject:'رد کریں',confirmAll:'سب منظور',
 pendingBadge:'⏳ مالک کی منظوری باقی',okDone:'منظور ہو گیا ✓',rejected:'رد کر دیا — کھاتے سے نکال دیا',
 k_pay:'نے {name} سے {amt} روپے لیے ({m})',k_adv:'نے {id} پر {amt} روپے ایڈوانس لیا ({m})',k_udh:'نے {id} {name} کو دیا، {amt} روپے ابھی باقی',
@@ -392,32 +456,34 @@ restoreAsk:'موجودہ سارا ڈیٹا اس بیک اپ فائل سے بدل
 delCustDue:'{name} کے ذمے ابھی {bal} روپے ہیں۔ اس کے آرڈر اور کھاتہ بھی ڈیلیٹ ہو جائیں گے۔',delCustAll:'{name} کے سارے آرڈر اور کھاتہ بھی ڈیلیٹ ہو جائیں گے۔',
 ft:'فٹ',inch:'انچ',waBad:'یہ نمبر واٹس ایپ کے لیے درست نہیں۔',errDesign:'ڈیزائن کا نام اور قیمت لکھیں۔',errShop:'دکان کا نام لکھیں۔',unsaved:'آپ نے ناپ بدلا مگر محفوظ نہیں کیا۔ محفوظ کیے بغیر جائیں؟',
 noChange:'کوئی تبدیلی نہیں ہوئی۔',yes:'ہاں',noMeasOrder:'محفوظ ہو گیا۔ اس گاہک کا ابھی ناپ نہیں لیا گیا۔',
+navMain:'مین',navWorkshop:'ورکشاپ',navFinance:'مالیات',revThisMonth:'اس مہینے کی آمدنی',subInProgress:'جاری کام',subReadyPickup:'ڈیلیوری کے لیے تیار',subToday:'آج',subOutstanding:'باقی ادھار',revTrend:'آمدنی کا رجحان',revTrendSub:'پچھلے 6 ماہ کی کارکردگی',ordByStatus:'آرڈرز بلحاظ مرحلہ',ordByStatusSub:'موجودہ تقسیم',viewAll:'سب دیکھیں',dueSoonSub:'قریبی ڈیلیوریاں',recentOrders:'حالیہ آرڈرز',recentOrdersSub:'تازہ ترین آرڈر',recentPayments:'حالیہ وصولیاں',recentPaymentsSub:'آنے والی رقم',noPayments:'ابھی کوئی وصولی نہیں۔',
 roadmapItems:['کلاؤڈ سنک — مالک اور شاگرد کے فون پر ایک ہی ڈیٹا (فون گم ہو تو بھی ڈیٹا محفوظ)','ڈیلیوری سے 1 دن پہلے خودکار واٹس ایپ یاد دہانی','QR سے گاہک اپنا آرڈر خود دیکھ سکے','نئے گاہکوں کے لیے آن لائن بکنگ لنک','اسٹاک لسٹ (کپڑا، بٹن، دھاگہ، لیس)','ہر شاگرد کے لیے PIN سے لاگ ان']}
 };
 const MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ur:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر']};
+const WD={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ur:['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ']};
 
 /* option words used in measurement chips */
-const O={body:['Body','جسم سے'],sample:['Sample suit','نمونے والے سوٹ سے'],chorus:['Square','چورس'],gol:['Round','گول'],gum:['Hidden stitch','گم سلائی'],sada:['Plain','سادہ'],fancy:['Fancy','فینسی'],double:['Double','ڈبل'],
-cheer:['With slit','چیر والی'],cut:['Cut','کٹ'],gp:['Round sleeve + patti','گول بازو پٹی والے'],nokdar:['Pointed','نوک دار'],metal:['Metal','میٹل'],
-cloth:['Cloth','کپڑے والے'],glass:['Glass','شیشے والے'],pach:['Press (pach)','پچ بٹن'],wood:['Wooden','لکڑی والے'],contrast:['Contrast','کنٹراسٹ'],
-normal:['Gher normal','گھیر نارمل'],extra:['Gher extra','گھیرا ایکسٹرا'],trouser:['Trouser','ٹراؤزر'],kali:['With kali','کلی والی'],nokali:['Without kali','بنا کلی'],
-none:['None','کوئی نہیں'],qureshia:['Crochet picot','قریشیا پیکو'],sadaPiko:['Plain picot','سادہ پیکو'],collar:['Collar','کالر'],bain:['Band (Bain)','بین']};
+const O={body:['Body (Jism se)','جسم سے'],sample:['Sample Suit (Namoonay wala suit)','نمونے والے سوٹ سے'],chorus:['Square (Choras)','چورس'],gol:['Round (Gol)','گول'],gum:['Hidden Stitch (Gum silai)','گم سلائی'],sada:['Plain (Sada)','سادہ'],fancy:['Fancy (Fancy)','فینسی'],double:['Double (Double)','ڈبل'],
+cheer:['With Slit (Cheer wali)','چیر والی'],cut:['Cut (Cut)','کٹ'],gp:['Round Sleeve + Patti (Gol bazu patti wale)','گول بازو پٹی والے'],nokdar:['Pointed (Nokdar)','نوک دار'],metal:['Metal (Metal)','میٹل'],
+cloth:['Cloth (Kapray wale)','کپڑے والے'],glass:['Glass (Sheeshay wale)','شیشے والے'],pach:['Press Button (Pach button)','پچ بٹن'],wood:['Wooden (Lakri wale)','لکڑی والے'],contrast:['Contrast (Contrast)','کنٹراسٹ'],
+normal:['Gher Normal (Gher normal)','گھیر نارمل'],extra:['Gher Extra (Gher extra)','گھیرا ایکسٹرا'],trouser:['Trouser (Trouser)','ٹراؤزر'],kali:['With Kali (Shalwar kali wali)','کلی والی'],nokali:['Without Kali (Shalwar bina kali)','بنا کلی'],
+none:['None (Koi nahi)','کوئی نہیں'],qureshia:['Crochet Picot (Qureshia piko)','قریشیا پیکو'],sadaPiko:['Plain Picot (Sada piko)','سادہ پیکو'],karhai:['Embroidery (Karhai)','کڑھائی'],collar:['Collar (Kalar)','کالر'],bain:['Band (Bain)','بین']};
 
 /* measurement card — same order as his paper card */
 const MS=[
-{k:'kameez',c:[['source',['Measured from','ناپ کس سے لیا'],['body','sample']]],f:[['length','Length','لمبائی'],['shoulder','Shoulder (Teera)','تیرا'],['sleeve','Sleeve','بازو'],['chest','Chest (Seena)','سینہ'],['waistCurve','Waist curve','کمر کا خم'],['belly','Waist / Belly','کمر / پیٹ'],['chestS','Chest (single)','چیسٹ (سنگل)'],['waistS','Waist (single)','کمر (سنگل)'],['hip','Hip','کمر (ہپ)'],['daman','Daman (single)','دامن (سنگل)'],['elbow','Elbow','کہنی'],['armhole','Armhole','آرمول']]},
-{k:'collar',f:[['collarTip','Collar tip size','کالر کی نوک کا سائز'],['bainL','Band length','بین لمبائی'],['bainW','Band width','بین چوڑائی']],
- c:[['collarType',['Collar or band','کالر یا بین'],['collar','bain']],['neck',['Neck (Ghera)','گھیرا'],['chorus','gol','gum']],['bain',['Band style','بین کا ڈیزائن'],['chorus','gol','sada','fancy','double','cheer']]]},
-{k:'cuff',f:[['cuffL','Cuff length','کف لمبائی'],['cuffW','Cuff width','کف چوڑائی']],c:[['cuff',['Cuff style','کف کا ڈیزائن'],['double','chorus','gol','sada','cut','gp']]],
- x:[['noDabbu','No dabotay on cuff','کف کے ڈبوٹے نہ ہوں'],['kaaj','Buttonhole (kaaj) on patti','کاج پٹی پر کاج']]},
-{k:'patti',f:[['pattiL','Patti length','پٹی لمبائی'],['pattiW','Patti width','پٹی چوڑائی']],c:[['patti',['Patti style','پٹی کا ڈیزائن'],['chorus','double','nokdar']]]},
-{k:'pocket',f:[['frontL','Front pocket length','فرنٹ پاکٹ لمبائی'],['frontW','Front pocket width','فرنٹ پاکٹ چوڑائی'],['sideN','Side pockets (count)','سائیڈ پاکٹ (تعداد)'],['sideL','Side pocket length','سائیڈ پاکٹ لمبائی'],['sideW','Side pocket width','سائیڈ پاکٹ چوڑائی']],
- c:[['frontStyle',['Front pocket shape','فرنٹ پاکٹ'],['gol','chorus']]],x:[['shalwarPocket','Pocket in shalwar','شلوار میں پاکٹ']]},
-{k:'buttons',c:[['buttons',['Button type (choose any)','بٹن (ایک سے زیادہ چن سکتے ہیں)'],['sada','metal','fancy','cloth','glass','pach','wood','contrast'],1]]},
-{k:'shalwar',f:[['shalwarL','Shalwar length','شلوار لمبائی'],['gher','Gher','گھیر'],['painchaL','Paincha length','پائنچہ لمبائی'],['painchaW','Paincha width','پائنچہ چوڑائی']],
- c:[['shalwarType',['Shalwar type','شلوار کی قسم'],['normal','extra','trouser','kali','nokali']],['painchaWork',['Paincha work','پائنچہ کڑھائی'],['none','qureshia','sadaPiko']]],
- x:[['teen','3 stitch lines at bottom','تین سلائیاں نیچے']]},
-{k:'coat',f:[['neck_g','Neck (Gala)','گلا'],['coatL','Coat length','کوٹ لمبائی'],['coatChest','Coat chest','کوٹ چھاتی'],['coatWaist','Coat waist','کوٹ کمر'],['coatSleeve','Coat sleeve','کوٹ بازو'],['pantL','Pant length','پینٹ لمبائی'],['pantWaist','Pant waist','پینٹ کمر'],['pantBottom','Pant bottom','پینٹ پائنچہ'],['thigh','Thigh','ران']]}
+{k:'kameez',c:[['source',['Measured From (Naap kis se liya)','ناپ کس سے لیا'],['body','sample']]],f:[['length','Length (Lambai)','لمبائی'],['shoulder','Shoulder (Teera)','تیرا'],['sleeve','Sleeve (Bazu)','بازو'],['chest','Chest (Seena)','سینہ'],['waistCurve','Waist Curve (Kamar ka kham)','کمر کا خم'],['belly','Waist / Belly (Kamar / Pait)','کمر / پیٹ'],['chestS','Chest Single (Chest single)','چیسٹ (سنگل)'],['waistS','Waist Single (Kamar single)','کمر (سنگل)'],['hip','Hip (Kamar / Hip)','کمر (ہپ)'],['daman','Daman Single (Daman single)','دامن (سنگل)'],['elbow','Elbow (Kohni)','کہنی'],['armhole','Armhole (Armhole / Modha)','آرمول']]},
+{k:'collar',f:[['collarL','Collar Size (Kalar)','کالر سائز'],['collarTip','Collar Tip Size (Kalar ki nok)','کالر کی نوک کا سائز'],['bainL','Band Length (Bain lambai)','بین لمبائی'],['bainW','Band Width (Bain chorai)','بین چوڑائی']],
+ c:[['collarType',['Collar or Band (Kalar ya Bain)','کالر یا بین'],['collar','bain']],['neck',['Neck / Ghera (Ghera)','گھیرا'],['chorus','gol','gum']],['bain',['Band Style (Bain ka design)','بین کا ڈیزائن'],['chorus','gol','sada','fancy','double','cheer']]]},
+{k:'cuff',f:[['cuffL','Cuff Length (Cuff lambai)','کف لمبائی'],['cuffW','Cuff Width (Cuff chorai)','کف چوڑائی']],c:[['cuff',['Cuff Style (Cuff ka design)','کف کا ڈیزائن'],['double','chorus','gol','sada','cut','gp']]],
+ x:[['noDabbu','No Dabotay on Cuff (Cuff ke dabotay na hon)','کف کے ڈبوٹے نہ ہوں'],['kaaj','Buttonhole on Patti (Kaaj patti par kaaj)','کاج پٹی پر کاج']]},
+{k:'patti',f:[['pattiL','Patti Length (Patti lambai)','پٹی لمبائی'],['pattiW','Patti Width (Patti chorai)','پٹی چوڑائی']],c:[['patti',['Patti Style (Patti ka design)','پٹی کا ڈیزائن'],['chorus','double','nokdar']]]},
+{k:'pocket',f:[['frontL','Front Pocket Length (Front pocket lambai)','فرنٹ پاکٹ لمبائی'],['frontW','Front Pocket Width (Front pocket chorai)','فرنٹ پاکٹ چوڑائی'],['sideN','Side Pockets Count (Side pocket tadad)','سائیڈ پاکٹ (تعداد)'],['sideL','Side Pocket Length (Side pocket lambai)','سائیڈ پاکٹ لمبائی'],['sideW','Side Pocket Width (Side pocket chorai)','سائیڈ پاکٹ چوڑائی']],
+ c:[['frontStyle',['Front Pocket Shape (Front pocket)','فرنٹ پاکٹ'],['gol','chorus']]],x:[['shalwarPocket','Pocket in Shalwar (Shalwar mein pocket)','شلوار میں پاکٹ']]},
+{k:'buttons',c:[['buttons',['Button Type — choose any (Button — aik se zyada chunein)','بٹن (ایک سے زیادہ چن سکتے ہیں)'],['sada','metal','fancy','cloth','glass','pach','wood','contrast'],1]]},
+{k:'shalwar',f:[['shalwarL','Shalwar Length (Shalwar lambai)','شلوار لمبائی'],['gher','Gher (Gher)','گھیر'],['trouserGher','Trouser Gher (Trouser ke gher)','ٹراؤزر کے گھیر'],['painchaL','Paincha Length (Paincha lambai)','پائنچہ لمبائی'],['painchaW','Paincha Width (Paincha chorai)','پائنچہ چوڑائی']],
+ c:[['shalwarType',['Shalwar Type (Shalwar ki qism)','شلوار کی قسم'],['normal','extra','trouser','kali','nokali']],['painchaWork',['Paincha Work (Paincha karhai)','پائنچہ کڑھائی'],['none','qureshia','sadaPiko','karhai']]],
+ x:[['teen','3 Stitch Lines at Bottom (Teen silaiyan neeche)','تین سلائیاں نیچے']]},
+{k:'coat',f:[['neck_g','Neck (Gala)','گلا'],['coatL','Coat Length (Coat lambai)','کوٹ لمبائی'],['coatChest','Coat Chest (Coat chhati)','کوٹ چھاتی'],['coatWaist','Coat Waist (Coat kamar)','کوٹ کمر'],['coatSleeve','Coat Sleeve (Coat bazu)','کوٹ بازو'],['pantL','Pant Length (Pant lambai)','پینٹ لمبائی'],['pantWaist','Pant Waist (Pant kamar)','پینٹ کمر'],['pantBottom','Pant Bottom (Pant paincha)','پینٹ پائنچہ'],['thigh','Thigh (Raan)','ران']]}
 ];
 const TYPES=['sk','kp','ku','wc','sh','pc','prc','shirt','tr','alt'];
 const ST_C=['#5b6072','#2c6bb3','#7a4bc2','#b7700b','#2f8a5b','#8a8f9c'];
@@ -490,6 +556,8 @@ function money(n){n=Math.round(n);return U()?`<span class="num">${n.toLocaleStri
 function today0(){const d=new Date();d.setHours(0,0,0,0);return d}
 function days(s){return Math.round((new Date(s+'T00:00')-today0())/864e5)}
 function fdate(s){if(!s)return '—';const d=new Date(s+'T00:00');return `<span class="num">${d.getDate()}</span> ${MON[S.lang][d.getMonth()]}`}
+function fullDate(d){d=d||new Date();return `${WD[S.lang][d.getDay()]}${U()?'،':','} <span class="num">${d.getDate()}</span> ${MON[S.lang][d.getMonth()]} <span class="num">${d.getFullYear()}</span>`}
+function incomeMonth(mon){return S.db.orders.filter(o=>o.created.slice(0,7)===mon&&!o.advPending).reduce((a,o)=>a+o.adv,0)+S.db.payments.filter(p=>p.date.slice(0,7)===mon&&isIncome(p)).reduce((a,p)=>a+p.amt,0)}
 function dueLabel(o){
  if(o.st===5)return {cls:'done',txt:t('st5')};
  const n=days(o.due);
@@ -502,7 +570,7 @@ const oTotal=o=>o.qty*o.price;
 function bal(cid){const o=S.db.orders.filter(x=>x.cid===cid).reduce((a,x)=>a+oTotal(x)-x.adv,0);const p=S.db.payments.filter(x=>x.cid===cid).reduce((a,x)=>a+x.amt,0);return o-p}
 function initials(c){const n=typeof c.name==='string'?c.name:c.name.en;return n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
 function stBadge(i){return `<span class="badge" style="background:${ST_BG[i]};color:${ST_C[i]}">${t('st'+i)}</span>`}
-function waLink(phone,msg){if(!okPhone(phone))return 'javascript:toast(t(\'waBad\'))';const p='92'+normPhone(phone).slice(1);return `https://wa.me/${p}?text=${encodeURIComponent(msg)}`}
+function waLink(phone,msg){if(!okPhone(phone))return 'javascript:toast(t(\'waBad\'))';const p='92'+normPhone(phone).slice(1);return msg?`https://wa.me/${p}?text=${encodeURIComponent(msg)}`:`https://wa.me/${p}`}
 function normPhone(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('92')&&d.length===12)d='0'+d.slice(2);if(/^3\d{9}$/.test(d))d='0'+d;return d}
 const okPhone=p=>/^03\d{9}$/.test(normPhone(p));
 function fmtPhone(p){const d=normPhone(p);return /^03\d{9}$/.test(d)?d.slice(0,4)+'-'+d.slice(4):String(p||'')}
@@ -555,7 +623,13 @@ myWork:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2
 search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
 designs:'<path d="M8.5 3 4 6l2 4.5 2.2-1V21h7.6V9.5l2.2 1L20 6l-4.5-3c-.6 1.8-1.9 3-3.5 3s-2.9-1.2-3.5-3z"/>',
 reports:'<path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/>',
-qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/>'
+qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/>',
+trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
+alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+bag:'<path d="M6 7h12l1 13H5z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/>'
 };
 const svg=(k,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const LOGO=(s=42)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-label="Dress Valley logo">
@@ -589,13 +663,17 @@ function renderTop(){
  </div>`;
 }
 function renderNav(){
- const side=isOwner()?['home','customers','orders','designs','team','reports','more']:['myWork','customers','orders','more'];
- const bot=isOwner()?['home','customers','orders','designs','more']:['myWork','customers','orders','more'];
  const cur=S.view==='customer'?'customers':(!isOwner()&&S.view==='home'?'myWork':S.view);
  const pc=isOwner()?pendingItems().length:0;
- const mk=items=>items.map(k=>`<button class="${cur===k?'on':''}" style="position:relative" onclick="go('${k==='myWork'?'home':k}')">${svg(k)}<span>${t(k)}</span>${k==='home'&&pc?`<i class="dot">${pc}</i>`:''}</button>`).join('');
- document.getElementById('side').innerHTML=mk(side);
- document.getElementById('bottom').innerHTML=mk(bot);
+ const btn=k=>`<button class="${cur===k?'on':''}" style="position:relative" onclick="go('${k==='myWork'?'home':k}')">${svg(k)}<span>${t(k)}</span>${k==='home'&&pc?`<i class="dot">${pc}</i>`:''}</button>`;
+ if(isOwner()){
+  const groups=[['navMain',['home','customers','orders']],['navWorkshop',['designs','team']],['navFinance',['reports','more']]];
+  document.getElementById('side').innerHTML=groups.map(([g,ks])=>`<div class="nav-sec">${t(g)}</div>${ks.map(btn).join('')}`).join('');
+ }else{
+  document.getElementById('side').innerHTML=['myWork','customers','orders','more'].map(btn).join('');
+ }
+ const bot=isOwner()?['home','customers','orders','designs','more']:['myWork','customers','orders','more'];
+ document.getElementById('bottom').innerHTML=bot.map(btn).join('');
 }
 function leaveOk(){if(S.mDirty&&!confirm(t('unsaved')))return false;S.mDirty=false;return true}
 function go(v){if(!leaveOk())return;S.view=v;S.anim=true;render();window.scrollTo(0,0)}
@@ -605,33 +683,91 @@ function openCust(id){if(!leaveOk())return;S.cid=id;S.ctab='m';S.view='customer'
 
 /* ---------- HOME ---------- */
 function vHome(){
- const act=S.db.orders.filter(o=>o.st<5);
- const week=act.filter(o=>days(o.due)>=0&&days(o.due)<=7).length;
+ const now=new Date(),todayIso=iso(now),thisMon=todayIso.slice(0,7);
+ const allOrders=S.db.orders;
+ const act=allOrders.filter(o=>o.st<5);
  const ready=act.filter(o=>o.st===4).length;
  const late=act.filter(o=>days(o.due)<0&&o.st<4);
  const coll=S.db.customers.reduce((a,c)=>a+Math.max(0,bal(c.id)),0);
- const soon=[...act].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,6);
+ const revMonth=incomeMonth(thisMon),revToday=incomeOn(todayIso);
+ const soon=[...act].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
+ const recentOrd=[...allOrders].sort((a,b)=>b.created.localeCompare(a.created)).slice(0,5);
+ const recentPay=[
+  ...S.db.payments.filter(p=>p.method!=='Discount').map(p=>({cid:p.cid,amt:p.amt,date:p.date,m:p.method||'Cash',pend:!!p.pending})),
+  ...allOrders.filter(o=>o.adv>0).map(o=>({cid:o.cid,amt:o.adv,date:o.created,m:o.advMethod||'Cash',pend:!!o.advPending}))
+ ].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ const months=[...Array(6)].map((_,idx)=>{
+  const d=new Date(now.getFullYear(),now.getMonth()-(5-idx),1);
+  const ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  return {lbl:MON[S.lang][d.getMonth()],val:incomeMonth(ym)};
+ });
+ const maxM=Math.max(1,...months.map(m=>m.val));
+ const totalOrd=Math.max(1,allOrders.length);
+ const stBars=[0,1,2,3,4,5].map(i=>{
+  const n=allOrders.filter(o=>o.st===i).length;
+  const pct=allOrders.length?Math.round(n/totalOrd*100):0;
+  return `<div class="srow" onclick="S.filter='${i}';go('orders')"><span class="srow-lbl">${t('st'+i)}</span><div class="srow-track"><div class="srow-fill" style="width:${n?Math.max(8,n/totalOrd*100):0}%;background:${ST_C[i]}"></div></div><span class="srow-val"><b>${n}</b> (${pct}%)</span></div>`;
+ }).join('');
+ const nc=allOrders.filter(o=>o.st===4&&days(o.due)<=-10);
  return `
- <div class="hello"><div><div class="muted">${t('salaam')}</div><h1>${t('masterJi')} 👋</h1></div><div class="muted">${fdate(iso(new Date()))}</div></div>
+ <div class="hello">
+  <div><h1>${t('salaam')}, ${t('masterJi')}!</h1><div class="muted">${fullDate(now)}</div></div>
+  <div class="hello-acts">
+   <button class="btn ghost sm" onclick="mScan()">${svg('qr',17)} ${t('scanQR')}</button>
+   <button class="btn gold sm" onclick="mCustomer()">＋ ${t('newCustomer')}</button>
+   <button class="btn sm" onclick="mOrder()">＋ ${t('newOrder')}</button>
+  </div>
+ </div>
  <div class="search">${svg('search',18)}<input placeholder="${t('searchPh')}" onkeydown="if(event.key==='Enter'){S.q=this.value;go('customers')}"></div>
  ${late.length?`<div class="alert" onclick="S.filter='late';go('orders')">⚠️ <span class="num">${late.length}</span> ${t('lateAlert')}</div>`:''}
  <div class="stats">
-  <div class="card stat" onclick="S.filter='all';go('orders')"><div class="muted">${t('activeOrders')}</div><div class="v">${act.length}</div></div>
-  <div class="card stat" onclick="S.filter='all';go('orders')"><div class="muted">${t('dueWeek')}</div><div class="v">${week}</div></div>
-  <div class="card stat" onclick="S.filter='4';go('orders')"><div class="muted">${t('readyDeliver')}</div><div class="v" style="color:var(--green)">${ready}</div></div>
-  <div class="card stat" onclick="go('customers')"><div class="muted">${t('toCollect')}</div><div class="v" style="font-size:20px">${money(coll)}</div></div>
+  <div class="card stat" style="--accent:var(--purple);--ic-bg:#f3e8ff" onclick="S.filter='all';go('orders')">
+   <div class="stat-top"><span class="stat-lbl">${t('activeOrders')}</span><span class="stat-ic">${svg('orders',17)}</span></div>
+   <div class="v">${act.length}</div>
+   <div class="sub">${t('subInProgress')}</div>
+  </div>
+  <div class="card stat" style="--accent:var(--blue);--ic-bg:#dbeafe" onclick="S.filter='4';go('orders')">
+   <div class="stat-top"><span class="stat-lbl">${t('readyDeliver')}</span><span class="stat-ic">${svg('check',17)}</span></div>
+   <div class="v" style="color:var(--blue)">${ready}</div>
+   <div class="sub">${t('subReadyPickup')}</div>
+  </div>
+  <div class="card stat" style="--accent:var(--green);--ic-bg:#dcfce7" onclick="go('reports')">
+   <div class="stat-top"><span class="stat-lbl">${t('revThisMonth')}</span><span class="stat-ic">${svg('trend',17)}</span></div>
+   <div class="v" style="color:var(--green);font-size:21px">${money(revMonth)}</div>
+   <div class="sub">${t('subToday')}: ${money(revToday)}</div>
+  </div>
+  <div class="card stat" style="--accent:var(--red);--ic-bg:#fee2e2" onclick="go('customers')">
+   <div class="stat-top"><span class="stat-lbl">${t('toCollect')}</span><span class="stat-ic">${svg('alert',17)}</span></div>
+   <div class="v" style="color:var(--red);font-size:21px">${money(coll)}</div>
+   <div class="sub">${t('subOutstanding')}</div>
+  </div>
  </div>
- <div class="quick">
-  <button class="btn gold" onclick="mCustomer()">＋ ${t('newCustomer')}</button>
-  <button class="btn" onclick="mOrder()">＋ ${t('newOrder')}</button>
-  <button class="btn ghost" style="grid-column:1/-1" onclick="mScan()">${svg('qr',20)} ${t('scanQR')}</button>
- </div>
- <div class="muted" style="margin-top:10px">💵 ${t('todayIncome')}: <b>${money(incomeOn(iso(new Date())))}</b></div>
  ${pendingCard()}
- ${(()=>{const nc=S.db.orders.filter(o=>o.st===4&&days(o.due)<=-10);return nc.length?`<h2>📦 <span class="num">${nc.length}</span> ${t('notCollected')}</h2><div class="card list">${nc.map(o=>{const c=cust(o.cid);const msg=t('waRemind',{name:nm(c.name),id:o.id,date:fdate(o.due).replace(/<[^>]+>/g,''),shop:(S.db.settings||{}).shop||'Dress Valley'});return `<div class="row"><div class="grow"><b>${esc(nm(c.name))}</b> <span class="id">${o.id}</span><div class="due late">${t('dueOn')}: ${fdate(o.due)}</div></div><a class="btn sm wa" target="_blank" rel="noopener" href="${waLink(c.phone,msg)}">💬 ${t('remind')}</a></div>`}).join('')}</div>`:''})()}
- ${(()=>{const lg=(S.db.log||[]).filter(l=>l.by!=='owner').slice(0,8);return `<h2>👥 ${t('teamToday')}</h2><div class="card feed">${lg.map(l=>`<div class="row"><div class="avatar" style="width:30px;height:30px;font-size:13px">${esc(byName(l.by)[0])}</div><div class="grow"><b>${esc(byName(l.by))}</b> ${t('log_'+l.kind,{ref:l.ref,amt:Math.round(l.amt).toLocaleString('en-PK')})}<div class="muted">${ago(l.at)}</div></div></div>`).join('')||`<div class="muted">${t('noActivity')}</div>`}</div>`})()}
- <h2>${t('dueSoon')}</h2>
- <div class="ogrid">${soon.map(orderCard).join('')||`<div class="empty">${t('noOrders')}</div>`}</div>`;
+ ${nc.length?`<h2 style="margin-top:16px">📦 <span class="num">${nc.length}</span> ${t('notCollected')}</h2><div class="card list">${nc.map(o=>{const c=cust(o.cid);const msg=t('waRemind',{name:nm(c.name),id:o.id,date:fdate(o.due).replace(/<[^>]+>/g,''),shop:(S.db.settings||{}).shop||'Dress Valley'});return `<div class="row"><div class="grow"><b>${esc(nm(c.name))}</b> <span class="id">${o.id}</span><div class="due late">${t('dueOn')}: ${fdate(o.due)}</div></div><a class="btn sm wa" target="_blank" rel="noopener" href="${waLink(c.phone,msg)}">💬 ${t('remind')}</a></div>`}).join('')}</div>`:''}
+ <div class="dash2">
+  <div class="card">
+   <div class="dcard-h"><div><div class="dcard-t"><span style="color:var(--green)">${svg('trend',18)}</span> ${t('revTrend')}</div><div class="muted">${t('revTrendSub')}</div></div></div>
+   <div class="vchart">${months.map(m=>{const h=m.val?Math.max(12,Math.round(m.val/maxM*110)):5;const k=m.val>=1000?(m.val/1000).toFixed(m.val%1000>=100?1:0)+'k':(m.val||'');return `<div class="vbar-col" title="${m.lbl}: Rs ${Math.round(m.val).toLocaleString('en-PK')}"><span class="vbar-val">${k}</span><div class="vbar ${m.val?'':'zero'}" style="height:${h}px"></div><span class="vbar-lbl">${m.lbl}</span></div>`}).join('')}</div>
+  </div>
+  <div class="card">
+   <div class="dcard-h"><div><div class="dcard-t"><span style="color:var(--purple)">${svg('reports',18)}</span> ${t('ordByStatus')}</div><div class="muted">${t('ordByStatusSub')}</div></div><button class="viewall" onclick="S.filter='all';go('orders')">${t('viewAll')} ${arrow()}</button></div>
+   <div class="sbars">${stBars}</div>
+  </div>
+ </div>
+ <div class="dash3">
+  <div class="card">
+   <div class="dcard-h"><div><div class="dcard-t"><span style="color:var(--red)">${svg('cal',18)}</span> ${t('dueSoon')}</div><div class="muted">${t('dueSoonSub')}</div></div><button class="viewall" onclick="S.filter='all';go('orders')">${t('viewAll')} ${arrow()}</button></div>
+   <div class="dlist">${soon.map(o=>{const c=cust(o.cid),dl=dueLabel(o);return `<div class="ditem ${dl.cls}" onclick="openCust('${o.cid}');S.ctab='o';render()"><div class="ditem-top"><b class="num">${o.id}</b><span class="pill-sm" style="background:${dl.cls==='late'?'#fee2e2':dl.cls==='soon'?'#fef3c7':'#dcfce7'};color:${dl.cls==='late'?'var(--red)':dl.cls==='soon'?'#b45309':'#15803d'}">${dl.txt}</span></div><div class="ditem-sub"><span>${c?esc(nm(c.name)):'—'}</span><span class="muted">${t('t_'+o.type)} × ${o.qty}</span></div></div>`}).join('')||`<div class="empty">${t('noOrders')}</div>`}</div>
+  </div>
+  <div class="card">
+   <div class="dcard-h"><div><div class="dcard-t"><span style="color:var(--blue)">${svg('bag',18)}</span> ${t('recentOrders')}</div><div class="muted">${t('recentOrdersSub')}</div></div><button class="viewall" onclick="S.filter='all';go('orders')">${t('viewAll')} ${arrow()}</button></div>
+   <div class="dlist">${recentOrd.map(o=>{const c=cust(o.cid);return `<div class="ditem" onclick="openCust('${o.cid}');S.ctab='o';render()"><div class="ditem-top"><b class="num">${o.id}</b>${stBadge(o.st)}</div><div class="ditem-sub"><span>${c?esc(nm(c.name)):'—'}</span><b>${money(oTotal(o))}</b></div></div>`}).join('')||`<div class="empty">${t('noOrders')}</div>`}</div>
+  </div>
+  <div class="card">
+   <div class="dcard-h"><div><div class="dcard-t"><span style="color:var(--green)">${svg('card',18)}</span> ${t('recentPayments')}</div><div class="muted">${t('recentPaymentsSub')}</div></div></div>
+   <div class="dlist">${recentPay.map(p=>{const c=cust(p.cid);return `<div class="ditem" onclick="openCust('${p.cid}');S.ctab='k';render()"><div class="ditem-top"><b class="num" style="color:var(--green)">+${money(p.amt)}</b><span class="pill-sm" style="background:#f1f5f9;color:var(--ink)">${esc(p.m)}</span></div><div class="ditem-sub"><span>${c?esc(nm(c.name)):'—'}${p.pend?' ⏳':''}</span><span class="muted">${fdate(p.date)}</span></div></div>`}).join('')||`<div class="empty">${t('noPayments')}</div>`}</div>
+  </div>
+ </div>`;
 }
 
 /* ---------- ORDERS ---------- */
@@ -700,10 +836,12 @@ function vCustomers(){
  <div class="search">${svg('search',18)}<input id="cq" value="${esc(S.q)}" placeholder="${t('searchPh')}" oninput="S.q=this.value;document.getElementById('clist').innerHTML=custList()"></div>
  <div id="clist" class="card list">${custList()}</div>`;
 }
+function filterCusts(raw){
+ const q=(raw||'').trim().toLowerCase(),qd=q.replace(/\D/g,'');
+ return S.db.customers.filter(c=>{if(!q)return true;const hay=[c.id,typeof c.name==='string'?c.name:c.name.en+' '+c.name.ur].join(' ').toLowerCase();return hay.includes(q)||(qd.length>=3&&(normPhone(c.phone).includes(qd)||c.id.replace(/\D/g,'')===qd))});
+}
 function custList(){
- const q=S.q.trim().toLowerCase();
- const qd=q.replace(/\D/g,'');
- const arr=S.db.customers.filter(c=>{if(!q)return true;const hay=[c.id,typeof c.name==='string'?c.name:c.name.en+' '+c.name.ur].join(' ').toLowerCase();return hay.includes(q)||(qd.length>=3&&(normPhone(c.phone).includes(qd)||c.id.replace(/\D/g,'')===qd))});
+ const arr=filterCusts(S.q);
  if(!arr.length)return `<div class="empty">${t('noResults')}</div>`;
  return arr.map(c=>{const b=bal(c.id),act=S.db.orders.filter(o=>o.cid===c.id&&o.st<5).length;
   return `<div class="row" onclick="openCust('${c.id}')"><div class="avatar">${initials(c)}</div>
@@ -774,7 +912,7 @@ function sumM(m){let h='';
  MS.forEach(sec=>{
   const cells=[];
   (sec.f||[]).forEach(([k,en,ur])=>{if(m[k]!==undefined)cells.push(`<div><span>${two(en,ur)}</span><b class="num">${fmt(m[k])}</b></div>`)});
-  (sec.c||[]).forEach(([k,lab,opts,multi])=>{const v=m[k];if(v&&(!multi||v.length))cells.push(`<div><span>${two(lab[0],lab[1]).replace(/\s*\(.*\)/,'')}</span><b style="font-family:inherit;font-size:13px">${multi?v.map(ol).join('، '):ol(v)}</b></div>`)});
+  (sec.c||[]).forEach(([k,lab,opts,multi])=>{const v=m[k];if(v&&(!multi||v.length))cells.push(`<div><span>${two(lab[0],lab[1])}</span><b style="font-family:inherit;font-size:13px">${multi?v.map(ol).join('، '):ol(v)}</b></div>`)});
   (sec.x||[]).forEach(([k,en,ur])=>{if(m[k])cells.push(`<div><span>✔ ${two(en,ur)}</span></div>`)});
   if(cells.length)h+=`<div style="margin:10px 0 4px;font-weight:700">${t('sec_'+sec.k)}</div><div class="summary">${cells.join('')}</div>`;
  });
@@ -812,7 +950,8 @@ function vTeam(){
    <div class="muted"><span class="num">${jobs.length}</span> ${t('activeJobs')} · ${t('wage')}: ${money(w.wage||0)}</div></div></div>
    <div class="total" style="margin-top:8px;font-weight:500"><span>${t('doneMonth')}: <b class="num">${doneMonth(w.id)}</b></span><span>${t('earned')}: <b>${money(doneMonth(w.id)*(w.wage||0))}</b></span></div>
    <div class="chips" style="margin:10px 0">${[0,1,2,3,4].map(i=>{const n=jobs.filter(o=>o.st===i).length;return n?`<span class="badge" style="background:${ST_BG[i]};color:${ST_C[i]}">${t('st'+i)} <span class="num">${n}</span></span>`:''}).join('')}</div>
-   <div class="chips"><button class="btn sm ghost" onclick="S.wid='${w.id}';setRole('worker')">📱 ${t('openWorkerView')}</button><button class="btn sm ghost" onclick="mWorker('${w.id}')">✏️ ${t('edit')}</button></div></div>`}).join('')||`<div class="empty card">—</div>`}</div>`;
+   <div class="chips"><button class="btn sm ghost" onclick="S.wid='${w.id}';setRole('worker')">📱 ${t('openWorkerView')}</button><button class="btn sm ghost" onclick="mWorker('${w.id}')">✏️ ${t('edit')}</button></div></div>`}).join('')||`<div class="empty card">—</div>`}</div>
+ ${(()=>{const lg=(S.db.log||[]).filter(l=>l.by!=='owner').slice(0,10);return `<h2>👥 ${t('teamToday')}</h2><div class="card feed">${lg.map(l=>`<div class="row"><div class="avatar" style="width:30px;height:30px;font-size:13px">${esc(byName(l.by)[0])}</div><div class="grow"><b>${esc(byName(l.by))}</b> ${t('log_'+l.kind,{ref:l.ref,amt:Math.round(l.amt).toLocaleString('en-PK')})}<div class="muted">${ago(l.at)}</div></div></div>`).join('')||`<div class="muted">${t('noActivity')}</div>`}</div>`})()}`;
 }
 
 /* ---------- WORKER SCREEN ---------- */
@@ -998,11 +1137,14 @@ function saveWorker(id){
 function tryDelWorker(id){const w=worker(id),n=S.db.orders.filter(o=>o.wid===id&&o.st<5).length;
  if(n)return showErr('wErr',t('workerBusy',{name:esc(nm(w.name)),n}));mConfirm('delWorker',id)}
 
+const CM_ICON=(s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0f1b33"/><path d="M16 7.5 11.2 4.8 6 7.8v8.4l5.2 3 4.8-2.7" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m11.5 9.8 2.2 2.2-2.2 2.2M14.8 9.8 17 12l-2.2 2.2" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.2" cy="18.2" r="3.2" fill="#f59e0b"/><rect x="16.9" y="17.2" width="2.6" height="2" rx=".4" fill="#fff"/></svg>`;
+const devCredit=()=>`<div class="dev-credit"><a href="https://codingmoves.com/" target="_blank" rel="noopener noreferrer">${CM_ICON(15)}<span>Developed by Coding</span></a></div>`;
+
 function mMeasureView(cid,printable){
  const c=cust(cid);
  modal(`<div id="printArea"><div class="slip"><div class="sh"><div style="display:flex;gap:8px;align-items:center">${LOGO(36)}<b style="font-family:Fraunces">Dress Valley</b></div><div class="qrbox">${qr(c.id)}</div></div>
  <div><span class="id">${c.id}</span> <b>${esc(nm(c.name))}</b> · <span class="num">${esc(fmtPhone(c.phone))}</span> · ${t('height')}: <span class="num">${esc(c.height||'—')}</span> · ${t('weight')}: <span class="num">${c.weight||'—'}</span> ${t('kg')}</div>
- ${measureSummary(c)}</div></div>
+ ${measureSummary(c)}${printable?devCredit():''}</div></div>
  <div class="mbtns noprint">${printable?`<button class="btn ghost" onclick="window.print()">🖨 ${t('print')}</button>`:''}<button class="btn" onclick="closeM()">${t('close')}</button></div>`);
 }
 
@@ -1014,19 +1156,194 @@ function mSlip(oid){
  modal(`<div id="printArea">
   <div class="slip"><div class="muted" style="font-weight:700;margin-bottom:4px">${t('customerCopy')}</div>${head}
    ${ln(t('customer'),`<b>${esc(nm(c.name))}</b> <span class="id">${c.id}</span>`)}
-   ${ln(t('type'),`${t('t_'+o.type)} × <b>${o.qty}</b>`)}
-   ${ln(t('dueOn'),`<b>${fdate(o.due)}</b>`)}
+   ${ln(t('phone'),`<span class="num">${esc(fmtPhone(c.phone))}</span>`)}
+   ${ln(t('type'),`${t('t_'+o.type)} × <b>${o.qty}</b>${o.designId&&design(o.designId)?` · ${esc(nm(design(o.designId).name))}`:''}`)}
+   ${ln(t('expectedDelivery'),`<b>${fdate(o.due)}</b>`)}
    ${ln(t('total'),money(oTotal(o)))}${ln(t('advance'),money(o.adv))}${ln('<b>'+t('remaining')+'</b>','<b>'+money(oTotal(o)-o.adv)+'</b>')}
    ${oTotal(o)-o.adv>0?accBox(false):''}
-   <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div class="qrbox">${qr(c.id)}</div><div><b>${t('guarantee')}</b><div class="muted">${t('thanks')}</div><div class="muted">${t('qrHint')}</div></div></div></div>
+   <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div class="qrbox">${qr(c.id)}</div><div><b>${t('guarantee')}</b><div class="muted">${t('thanks')}</div><div class="muted">${t('qrHint')}</div></div></div>
+   ${devCredit()}</div>
   <div class="cutline">✂ - - - - - - - - - - - - - - - - - - - - - - -</div>
-  <div class="slip"><div class="muted" style="font-weight:700;margin-bottom:4px">${t('workerTag')}</div>
-   ${ln(`<span class="id" style="font-size:16px">${o.id}</span>`,`<span class="id">${c.id}</span>`)}
-   ${ln(t('type'),`${t('t_'+o.type)} × <b>${o.qty}</b>`)}${ln(t('dueOn'),`<b>${fdate(o.due)}</b>`)}${ln(t('worker'),esc(w?nm(w.name):t('unassigned')))}
-   ${o.urgent?`<div class="badge red">${t('urgent')}</div>`:''}${o.note?`<div class="muted">📝 ${esc(o.note)}</div>`:''}
-   ${measureSummary(c)}</div>
+  <div class="slip wtag">
+   <div class="wtag-top"><span class="wtag-lbl">${t('workerTag')}</span>${o.urgent?`<span class="badge red">${t('urgent')}</span>`:''}</div>
+   <div class="wtag-ids">
+    <div><span class="muted" style="font-size:11px">${t('orderNo')}</span><div><span class="id" style="font-size:15px">${o.id}</span></div></div>
+    <div style="text-align:end"><span class="muted" style="font-size:11px">${t('customer')}</span><div class="wtag-cust"><b>${esc(nm(c.name))}</b><span class="id">${c.id}</span></div></div>
+   </div>
+   <div class="wtag-meta">
+    <div><span>${t('type')}</span><b>${t('t_'+o.type)} × <span class="num">${o.qty}</span></b>${o.designId&&design(o.designId)?`<div class="muted" style="font-size:11.5px">${esc(nm(design(o.designId).name))}</div>`:''}</div>
+    <div><span>${t('expectedDelivery')}</span><b>${fdate(o.due)}</b></div>
+    <div><span>${t('worker')}</span><b>${esc(w?nm(w.name):t('unassigned'))}</b></div>
+   </div>
+   ${o.note?`<div class="wtag-note">📝 ${esc(o.note)}</div>`:''}
+   ${devCredit()}
+  </div>
  </div>
- <div class="mbtns noprint">${isOwner()?`<button class="btn red sm" style="margin-inline-end:auto" onclick="mConfirm('delOrder','${o.id}')">🗑 ${t('delete')}</button>`:''}<button class="btn ghost" onclick="window.print()">🖨 ${t('print')}</button><button class="btn" onclick="closeM()">${t('close')}</button></div>`);
+ <div class="mbtns noprint">${isOwner()?`<button class="btn red sm" style="margin-inline-end:auto" onclick="mConfirm('delOrder','${o.id}')">🗑 ${t('delete')}</button>`:''}<button class="btn wa" onclick="shareSlipWA('${o.id}')">💬 ${t('shareWA')}</button><button class="btn ghost" onclick="window.print()">🖨 ${t('print')}</button><button class="btn" onclick="closeM()">${t('close')}</button></div>
+ <div id="waShareBox" class="noprint"></div>`);
+}
+function plainDate(s){if(!s)return '—';const d=new Date(s+'T00:00');return `${d.getDate()} ${MON[S.lang][d.getMonth()]}`}
+function plainMoney(n){n=Math.round(n);return U()?`${n.toLocaleString('en-PK')} روپے`:`Rs ${n.toLocaleString('en-PK')}`}
+function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function wrapLines(ctx,txt,maxW){const words=String(txt||'').split(/\s+/),lines=[];let cur='';for(const w of words){const test=cur?cur+' '+w:w;if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w}else cur=test}if(cur)lines.push(cur);return lines}
+function renderSlipCanvas(o,c){
+ const st=S.db.settings||{},rtl=U(),W=480,pad=18,inPad=16,cw=W-pad*2,scale=2;
+ const rem=oTotal(o)-o.adv,acc=st.acc||{},accRows=[];
+ if(rem>0){
+  if(acc.jc)accRows.push(['JazzCash',acc.jc]);
+  if(acc.ep)accRows.push(['EasyPaisa',acc.ep]);
+  if(acc.bank||acc.iban)accRows.push([acc.bank||t('bankName'),acc.iban||'']);
+  if(acc.title&&accRows.length)accRows.push([t('accTitle'),acc.title]);
+ }
+ const dz=o.designId&&design(o.designId);
+ const typeTxt=`${t('t_'+o.type)} × ${o.qty}${dz?' · '+nm(dz.name):''}`;
+ const rows=[
+  [t('customer'),nm(c.name),c.id],
+  [t('phone'),fmtPhone(c.phone),null],
+  [t('type'),typeTxt,null],
+  [t('expectedDelivery'),plainDate(o.due),null,true],
+  [t('total'),plainMoney(oTotal(o)),null],
+  [t('advance'),plainMoney(o.adv),null],
+  [t('remaining'),plainMoney(rem),null,true,true]
+ ];
+ const tmp=document.createElement('canvas').getContext('2d');
+ tmp.font='12px "DM Sans",sans-serif';
+ const qTextW=cw-inPad*2-96;
+ const gLines1=wrapLines(tmp,t('thanks'),qTextW),gLines2=wrapLines(tmp,t('qrHint'),qTextW);
+ const footH=Math.max(88,24+(gLines1.length+gLines2.length)*16+8);
+ const accH=accRows.length?(28+accRows.length*20+12):0;
+ const H=pad*2+18+24+48+12+rows.length*26+(accH?accH+10:0)+footH+36;
+ const cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+ const ctx=cv.getContext('2d');ctx.scale(scale,scale);
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.strokeStyle='#999999';ctx.lineWidth=1.5;ctx.setLineDash([6,4]);rrect(ctx,pad,pad,cw,H-pad*2,12);ctx.stroke();ctx.restore();
+ const xL=pad+inPad,xR=W-pad-inPad,lx=rtl?xR:xL,rx=rtl?xL:xR;
+ ctx.direction=rtl?'rtl':'ltr';
+ let y=pad+inPad+10;
+ ctx.fillStyle='#6b6f80';ctx.font='700 11px "DM Sans",sans-serif';ctx.textAlign=rtl?'right':'left';ctx.fillText(t('customerCopy').toUpperCase(),lx,y);
+ y+=14;
+ const logoX=rtl?(xR-36):xL;
+ ctx.fillStyle='#c8963e';rrect(ctx,logoX,y,36,36,10);ctx.fill();
+ ctx.fillStyle='#1d2440';rrect(ctx,logoX+2,y+2,32,32,8);ctx.fill();
+ ctx.strokeStyle='#c8963e';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.beginPath();ctx.moveTo(logoX+18,y+15.5);ctx.lineTo(logoX+18,y+14);ctx.quadraticCurveTo(logoX+18,y+12.5,logoX+20.5,y+11.5);ctx.arc(logoX+18,y+9.5,2.4,0,Math.PI*1.3,true);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(logoX+18,y+15.5);ctx.lineTo(logoX+7,y+24);ctx.lineTo(logoX+29,y+24);ctx.closePath();ctx.stroke();
+ ctx.save();ctx.strokeStyle='#faf6ef';ctx.lineWidth=1.2;ctx.setLineDash([2,2]);ctx.beginPath();ctx.moveTo(logoX+9,y+28.5);ctx.quadraticCurveTo(logoX+18,y+26,logoX+27,y+28.5);ctx.stroke();ctx.restore();
+ const shopX=rtl?(xR-44):(xL+44);
+ ctx.fillStyle='#1d2440';ctx.font='700 17px Fraunces,Georgia,serif';ctx.textAlign=rtl?'right':'left';ctx.fillText(st.shop||'Dress Valley',shopX,y+16);
+ ctx.fillStyle='#6b6f80';ctx.font='11px "DM Sans",sans-serif';ctx.fillText([st.address,st.phone].filter(Boolean).join(' · '),shopX,y+32);
+ ctx.font='700 14px "DM Sans",sans-serif';
+ const oidW=ctx.measureText(o.id).width+18,oidX=rtl?xL:(xR-oidW);
+ ctx.fillStyle='#f1e3c6';rrect(ctx,oidX,y+4,oidW,26,6);ctx.fill();
+ ctx.fillStyle='#7a5418';ctx.textAlign='center';ctx.fillText(o.id,oidX+oidW/2,y+22);
+ y+=46;
+ ctx.strokeStyle='#dddddd';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xL,y);ctx.lineTo(xR,y);ctx.stroke();
+ y+=20;
+ for(const [lbl,val,tag,boldVal,boldLbl] of rows){
+  ctx.fillStyle='#1d2440';ctx.font=(boldLbl?'700 ':'400 ')+'13.5px "DM Sans",sans-serif';ctx.textAlign=rtl?'right':'left';ctx.fillText(lbl,lx,y);
+  ctx.font=(boldVal||tag?'700 ':'400 ')+'13.5px "DM Sans",sans-serif';
+  if(tag){
+   const tw=ctx.measureText(tag).width+14,tx=rtl?xL:(xR-tw);
+   ctx.fillStyle='#f1e3c6';rrect(ctx,tx,y-14,tw,20,5);ctx.fill();
+   ctx.fillStyle='#7a5418';ctx.textAlign='center';ctx.fillText(tag,tx+tw/2,y);
+   ctx.fillStyle='#1d2440';ctx.textAlign=rtl?'left':'right';ctx.fillText(val,rtl?(tx+tw+8):(tx-8),y);
+  }else{
+   ctx.fillStyle='#1d2440';ctx.textAlign=rtl?'left':'right';ctx.fillText(val,rx,y);
+  }
+  y+=26;
+ }
+ if(accRows.length){
+  ctx.save();ctx.strokeStyle='#999999';ctx.lineWidth=1.2;ctx.setLineDash([4,3]);rrect(ctx,xL,y-6,cw-inPad*2,accH,10);ctx.stroke();ctx.restore();
+  let ay=y+12;
+  ctx.fillStyle='#6b6f80';ctx.font='700 12px "DM Sans",sans-serif';ctx.textAlign=rtl?'right':'left';ctx.fillText('🏦 '+t('payTo'),lx+(rtl?-10:10),ay);
+  ay+=20;
+  for(const [k,v] of accRows){
+   ctx.fillStyle='#1d2440';ctx.font='400 12.5px "DM Sans",sans-serif';ctx.textAlign=rtl?'right':'left';ctx.fillText(k,lx+(rtl?-10:10),ay);
+   ctx.font='700 12.5px "DM Sans",sans-serif';ctx.textAlign=rtl?'left':'right';ctx.fillText(v,rx+(rtl?10:-10),ay);
+   ay+=20;
+  }
+  y+=accH+8;
+ }
+ const qrSize=84,qrX=rtl?(xR-qrSize):xL;
+ ctx.fillStyle='#ffffff';ctx.strokeStyle='#e7dfd0';ctx.lineWidth=1;rrect(ctx,qrX,y,qrSize,qrSize,10);ctx.fill();ctx.stroke();
+ try{
+  const q=qrcode(0,'M');q.addData(c.id);q.make();
+  const cnt=q.getModuleCount(),cell=(qrSize-12)/cnt,ox=qrX+6,oy=y+6;
+  ctx.fillStyle='#111111';
+  for(let r=0;r<cnt;r++)for(let col=0;col<cnt;col++)if(q.isDark(r,col))ctx.fillRect(ox+col*cell,oy+r*cell,Math.ceil(cell),Math.ceil(cell));
+ }catch(e){ctx.fillStyle='#1d2440';ctx.font='700 12px "DM Sans",sans-serif';ctx.textAlign='center';ctx.fillText(c.id,qrX+qrSize/2,y+qrSize/2)}
+ const gx=rtl?(xR-qrSize-12):(xL+qrSize+12);
+ let gy=y+18;
+ ctx.fillStyle='#1d2440';ctx.font='700 13.5px "DM Sans",sans-serif';ctx.textAlign=rtl?'right':'left';ctx.fillText(t('guarantee'),gx,gy);
+ gy+=18;ctx.fillStyle='#6b6f80';ctx.font='12px "DM Sans",sans-serif';
+ for(const l of gLines1){ctx.fillText(l,gx,gy);gy+=16}
+ for(const l of gLines2){ctx.fillText(l,gx,gy);gy+=16}
+ const fy=y+footH+4;
+ ctx.save();ctx.strokeStyle='#e5e7eb';ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(xL,fy);ctx.lineTo(xR,fy);ctx.stroke();ctx.restore();
+ ctx.save();ctx.direction='ltr';
+ const cTxt='Developed by Coding';
+ ctx.font='500 10.5px "DM Sans",sans-serif';
+ const cW=ctx.measureText(cTxt).width,icS=14,gap=6,totW=icS+gap+cW,sx=(W-totW)/2,iy=fy+7;
+ ctx.fillStyle='#0f1b33';rrect(ctx,sx,iy,icS,icS,3.5);ctx.fill();
+ const k=icS/24;
+ ctx.strokeStyle='#f59e0b';ctx.lineWidth=1.5;ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.beginPath();ctx.moveTo(sx+16*k,iy+7.5*k);ctx.lineTo(sx+11.2*k,iy+4.8*k);ctx.lineTo(sx+6*k,iy+7.8*k);ctx.lineTo(sx+6*k,iy+16.2*k);ctx.lineTo(sx+11.2*k,iy+19.2*k);ctx.lineTo(sx+16*k,iy+16.5*k);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(sx+11.5*k,iy+9.8*k);ctx.lineTo(sx+13.7*k,iy+12*k);ctx.lineTo(sx+11.5*k,iy+14.2*k);ctx.moveTo(sx+14.8*k,iy+9.8*k);ctx.lineTo(sx+17*k,iy+12*k);ctx.lineTo(sx+14.8*k,iy+14.2*k);ctx.stroke();
+ ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(sx+18.2*k,iy+18.2*k,3.2*k,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#ffffff';ctx.fillRect(sx+16.9*k,iy+17.2*k,2.6*k,2*k);
+ ctx.fillStyle='#4b5563';ctx.textAlign='left';ctx.fillText(cTxt,sx+icS+gap,iy+10.5);
+ const tx=sx+icS+gap;
+ ctx.strokeStyle='#4b5563';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(tx,iy+12.2);ctx.lineTo(tx+cW,iy+12.2);ctx.stroke();
+ ctx.restore();
+ return cv;
+}
+function dataUrlToBlob(u){const [h,b]=u.split(','),m=h.match(/:(.*?);/)[1],bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m})}
+function downloadBlob(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+let lastSlipShare=null;
+function showWaShareBox(o,c,dataUrl,blob,fname,copied){
+ lastSlipShare={blob,fname};
+ const box=document.getElementById('waShareBox');if(!box)return;
+ box.innerHTML=`<div class="washare">
+  <div class="washare-h"><span>💬 ${t('waBoxTitle')} (${o.id})</span><span class="num">${esc(fmtPhone(c.phone))}</span></div>
+  <div class="washare-msg">${copied?t('waBoxCopied'):t('waBoxSaved')}</div>
+  <img src="${dataUrl}" alt="${o.id}">
+  <div class="washare-acts">
+   <a class="btn sm wa" target="_blank" rel="noopener" href="${waLink(c.phone)}">💬 ${t('waOpenChat')}</a>
+   <button class="btn sm ghost" onclick="copyLastSlip()">📋 ${t('waCopyImg')}</button>
+   <button class="btn sm ghost" onclick="downloadBlob(lastSlipShare.blob,lastSlipShare.fname)">⬇ ${t('waSaveImg')}</button>
+  </div>
+ </div>`;
+}
+function copyLastSlip(){
+ if(!lastSlipShare)return;
+ if(navigator.clipboard&&window.ClipboardItem){
+  navigator.clipboard.write([new ClipboardItem({'image/png':lastSlipShare.blob})]).then(()=>toast(t('waImgCopied'))).catch(()=>toast(t('waImgSaved')));
+ }else{downloadBlob(lastSlipShare.blob,lastSlipShare.fname);toast(t('waImgSaved'))}
+}
+function shareSlipWA(oid){
+ const o=S.db.orders.find(x=>x.id===oid),c=o&&cust(o.cid);
+ if(!o||!c||!okPhone(c.phone))return toast(t('waBad'));
+ const st=S.db.settings||{},shop=st.shop||'Dress Valley';
+ const cv=renderSlipCanvas(o,c),dataUrl=cv.toDataURL('image/png'),blob=dataUrlToBlob(dataUrl),fname=`DressValley-${o.id}.png`;
+ const file=typeof File!=='undefined'?new File([blob],fname,{type:'image/png'}):null;
+ const isMobile=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||'');
+ if(isMobile&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
+  navigator.share({files:[file],title:`${shop} — ${o.id}`}).catch(err=>{
+   if(err&&err.name==='AbortError')return;
+   downloadBlob(blob,fname);showWaShareBox(o,c,dataUrl,blob,fname,false);window.open(waLink(c.phone),'_blank','noopener');toast(t('waImgSaved'));
+  });
+  return;
+ }
+ window.open(waLink(c.phone),'_blank','noopener');
+ if(navigator.clipboard&&window.ClipboardItem){
+  navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>{
+   showWaShareBox(o,c,dataUrl,blob,fname,true);toast(t('waImgCopied'));
+  }).catch(()=>{
+   downloadBlob(blob,fname);showWaShareBox(o,c,dataUrl,blob,fname,false);toast(t('waImgSaved'));
+  });
+ }else{
+  downloadBlob(blob,fname);showWaShareBox(o,c,dataUrl,blob,fname,false);toast(t('waImgSaved'));
+ }
 }
 
 /* ============ ADDED: QR, scan, designs, reports, delete ============ */
@@ -1068,7 +1385,7 @@ function vReports(){
  const mon=repMonth||iso(new Date()).slice(0,7);
  const os=S.db.orders.filter(o=>o.created.slice(0,7)===mon);
  const value=os.reduce((a,o)=>a+oTotal(o),0);
- const income=os.filter(o=>!o.advPending).reduce((a,o)=>a+o.adv,0)+S.db.payments.filter(p=>p.date.slice(0,7)===mon&&isIncome(p)).reduce((a,p)=>a+p.amt,0);
+ const income=incomeMonth(mon);
  const pending=S.db.customers.reduce((a,c)=>a+Math.max(0,bal(c.id)),0);
  const wages=S.db.workers.reduce((a,w)=>a+doneMonth(w.id,mon)*(w.wage||0),0);
  const byT=TYPES.map(k=>[t('t_'+k),os.filter(o=>o.type===k).reduce((a,o)=>a+o.qty,0)]).filter(x=>x[1]);
@@ -1090,9 +1407,16 @@ let scanStream=null,scanTimer=null;
 function mScan(){
  modal(`<h2>${svg('qr',22)} ${t('scanQR')}</h2>
  <video id="scanVideo" playsinline muted></video><div class="muted" id="scanMsg" style="margin:6px 0">${t('scanHint')}</div>
- <div class="f"><label>${t('typeCode')}</label><div style="display:flex;gap:6px"><input id="scanCode" placeholder="${t('scanPh')}" style="text-transform:uppercase" onkeydown="if(event.key==='Enter')openCode(this.value)"><button class="btn gold" onclick="openCode(document.getElementById('scanCode').value)">${t('openBtn')}</button></div></div>
+ <div class="f"><label>${t('typeCode')}</label><div style="display:flex;gap:6px"><input id="scanCode" placeholder="${t('scanPh')}" oninput="scanSearch(this.value)" onkeydown="if(event.key==='Enter')openCode(this.value)"><button class="btn gold" onclick="openCode(document.getElementById('scanCode').value)">${t('openBtn')}</button></div>
+ <div id="scanRes" class="list scan-res"></div></div>
  <div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('close')}</button></div>`);
  startScan();
+}
+function scanSearch(val){
+ const box=document.getElementById('scanRes');if(!box)return;
+ const q=(val||'').trim();if(!q){box.innerHTML='';return}
+ const arr=filterCusts(q).slice(0,8);
+ box.innerHTML=arr.length?arr.map(c=>`<div class="row" onclick="openCode('${c.id}')"><div class="avatar" style="width:34px;height:34px;font-size:13px">${initials(c)}</div><div class="grow"><div class="ell"><b>${esc(nm(c.name))}</b> <span class="id">${c.id}</span></div><div class="muted num">${esc(fmtPhone(c.phone))}</div></div></div>`).join(''):`<div class="empty" style="padding:12px">${t('noResults')}</div>`;
 }
 async function startScan(){
  const v=document.getElementById('scanVideo'),msg=document.getElementById('scanMsg');
@@ -1105,10 +1429,17 @@ async function startScan(){
  }catch(e){v.style.display='none';msg.textContent=t('scanNo')}
 }
 function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;if(scanStream)scanStream.getTracks().forEach(x=>x.stop());scanStream=null}
-function openCode(code){
- code=(code||'').trim().toUpperCase();if(/^\d+$/.test(code))code='DV-'+code;
- if(!cust(code)){toast(t('notFound'));return}
- closeM();if(S.role!=='owner'){mMeasureView(code);return}openCust(code);
+function openCode(raw){
+ const s=(raw||'').trim();if(!s)return toast(t('notFound'));
+ const up=s.toUpperCase(),byId=/^\d+$/.test(up)?'DV-'+up:up;
+ let target=cust(byId);
+ if(!target){
+  const matches=filterCusts(s);
+  if(matches.length===1)target=matches[0];
+  else if(matches.length>1){scanSearch(s);return}
+ }
+ if(!target){toast(t('notFound'));return}
+ closeM();if(S.role!=='owner'){mMeasureView(target.id);return}openCust(target.id);
 }
 function mOldMeasure(cid,i){const c=cust(cid),h=c.mHist[i];
  modal(`<h2>🕘 ${t('measDate')} ${fdate(h.date)}</h2><div><span class="id">${c.id}</span> <b>${esc(nm(c.name))}</b></div>${sumM(h.m)}<div class="mbtns"><button class="btn" onclick="closeM()">${t('close')}</button></div>`)}

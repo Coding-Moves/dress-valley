@@ -16,7 +16,7 @@ The prototype saves its sample data in the current browser with localStorage. It
 
 ## Brand assets
 
-The supplied logo and icon set lives in the [Dress Valley brand kit](dress-valley-brand-kit/README.md). The root app uses the compact favicon mark in tight spaces, the full logo mark at larger sizes, a web manifest, social preview artwork, and the animated loading screen. Keep the root index.html as the app entry point; the brand folder supplies assets and references.
+The supplied logo and icon set lives in the [Dress Valley brand kit](dress-valley-brand-kit/README.md). The header uses the supplied English or Urdu wordmark, switching to the compact favicon mark on very narrow screens. Print and shop views use the supplied mark, alongside the web manifest, social preview artwork, and animated loading screen. Keep the root index.html as the app entry point; the brand folder supplies assets and references.
 
 ## The launch version
 

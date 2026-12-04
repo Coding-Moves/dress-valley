@@ -44,16 +44,14 @@ html[dir=rtl] h1{font-size:22px}
 
 /* top bar */
 #top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
-.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
-.brand-mark{display:block;object-fit:contain;flex:none}
-.brand .wm{font-family:'Fraunces',serif;font-size:21px;font-weight:700;letter-spacing:.2px;line-height:1.1;color:#fff;white-space:nowrap}
-@media(max-width:420px){#top{padding:8px 10px;gap:6px}.brand{gap:7px;min-width:0}.brand svg,.brand-mark{width:36px;height:36px;flex:none}.brand .wm{font-size:17px}.brand small{font-size:8.5px;letter-spacing:.3px}
+.brand{display:flex;align-items:center;min-width:0;cursor:pointer}
+.brand-picture{display:block;width:180px;flex:none}
+.brand-lockup{display:block;width:100%;max-height:48px;object-fit:contain}
+@media(max-width:420px){#top{padding:8px 10px;gap:6px}.brand-picture{width:145px}
  .topr{gap:5px;flex:none}.rolesel{max-width:92px;padding:5px 4px;font-size:11.5px}.lang button{padding:3px 8px}}
-@media(max-width:350px){.brand small{display:none}}
+@media(max-width:350px){.brand-picture{width:140px}.rolesel{max-width:76px;padding:4px 2px;font-size:10.5px}.lang button{padding:2px 5px;font-size:11.5px}}
+@media(max-width:320px){.brand-picture{width:36px}}
 main,.ocard,.card,.job{min-width:0}.ocard .muted,.job .muted{overflow-wrap:anywhere}
-.brand .wm span{color:var(--gold)}
-.brand small{display:block;color:var(--gold);font-size:11px;letter-spacing:.6px;line-height:1.3}
-html[dir=rtl] .brand small{font-size:12px;letter-spacing:0}
 .topr{display:flex;gap:8px;align-items:center}
 .lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
 .lang button{border:0;background:transparent;color:#d9dcea;padding:4px 12px;border-radius:999px;cursor:pointer;font-size:13px;line-height:1.6}
@@ -681,7 +679,7 @@ function render(){
 }
 function renderTop(){
  document.getElementById('top').innerHTML=`
- <div class="brand" onclick="go('home')">${LOGO()}<div><div class="wm">Dress <span>Valley</span></div><small>${t('tagline')}</small></div></div>
+ <div class="brand" onclick="go('home')"><picture class="brand-picture"><source media="(max-width:320px)" srcset="dress-valley-brand-kit/favicon/favicon.svg"><img class="brand-lockup" src="dress-valley-brand-kit/logo/svg/${U()?'dress-valley-logo-urdu-dark.svg':'dress-valley-logo-horizontal-dark.svg'}" alt="${U()?'ڈریس ویلی':'Dress Valley'}"></picture></div>
  <div class="topr">
   <select class="rolesel" title="${t('viewAs')}" onchange="setRole(this.value)">
    <option value="owner" ${S.role==='owner'?'selected':''}>👑 ${t('ownerView')}</option>

@@ -2,7 +2,7 @@
 
 This folder keeps the supplied logo, icon, social-preview, loader, and brand-guide assets with the repository.
 
-The application entry point remains the root index.html. It uses the logo mark, favicon set, web manifest, social preview, and loader assets from this folder. The guide and preview files are references; the application should be changed in the root file rather than replaced by a second site snapshot.
+The application entry point remains the root index.html. Its header uses the English or Urdu wordmark, with the compact favicon mark on very narrow screens. Shop details and printed slips use the supplied logo mark. The app also uses the favicon set, web manifest, social preview, and loader assets from this folder. The guide and preview files are references; change the root file rather than replacing it with a second site snapshot.
 
 ## Contents
 

@@ -38,6 +38,5 @@ html.dv-loading{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .dv-coin,.dv-float,.dv-shadow,.dv-front::after{animation:none}
   .dv-coin{transform:rotateX(-8deg) rotateY(-18deg)}
-  .dv-sewn{animation:dv-pulse 1.6s ease-in-out infinite;width:100%}
-  @keyframes dv-pulse{50%{opacity:.35}}
+  .dv-sewn{animation:none;width:100%;opacity:1}
 }

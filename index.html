@@ -362,7 +362,7 @@ lateAlert:'order(s) late — tap to check',dueSoon:'Upcoming deliveries',newCust
 searchPh:'Search name, phone or Khata no. (e.g. 1474)',khataNo:'Khata #',height:'Height',weight:'Weight',kg:'kg',phone:'Phone / WhatsApp',name:'Name',
 cardNo:'Old paper card no. (optional)',cardHint:'If he already has a paper card, write that number. His khata number will stay the same.',notes:'Notes',save:'Save',cancel:'Cancel',close:'Close',
 measurements:'Measurements',khata:'Khata',call:'Call',whatsapp:'WhatsApp',edit:'Edit',lastUpdated:'Last updated',saved:'Saved ✓',
-sec_kameez:'Kameez (Qameez)',sec_collar:'Collar & Band (Collar aur Bain)',sec_cuff:'Cuff (Cuff)',sec_patti:'Patti (Patti)',sec_pocket:'Pockets (Jaibain / Pocket)',sec_buttons:'Buttons (Button)',sec_shalwar:'Shalwar & Paincha (Shalwar aur Paincha)',
+sec_kameez:'Kameez (Qameez)',sec_collar:'Collar & Band (Collar aur Bain)',sec_cuff:'Cuff (Cuff)',sec_patti:'Front Patti (Patti)',sec_pocket:'Pockets (Jaibain / Pocket)',sec_buttons:'Buttons (Button)',sec_shalwar:'Shalwar & Paincha (Shalwar aur Paincha)',
 saveMeasure:'Save measurements',printCard:'Print card',totalBill:'Total bill',received:'Received',remaining:'Remaining',addPayment:'Receive payment',
 amount:'Amount (Rs)',orderCharge:'Order',advance:'Advance',payment:'Payment',date:'Date',detail:'Detail',bill:'Bill',paid:'Paid',balance:'Balance',
 all:'All',late:'Late',moveTo:'Move to',slip:'Slip',sendReady:'Send "Ready" on WhatsApp',dueOn:'Delivery',expectedDelivery:'Expected Delivery',shareWA:'Share via WhatsApp',waImgCopied:'Receipt image copied — press Ctrl+V in WhatsApp chat',waImgSaved:'Receipt image downloaded — attach in WhatsApp chat',waBoxTitle:'Receipt Image Ready',waBoxCopied:'✅ Receipt image copied! Paste (Ctrl+V) in the WhatsApp chat to send.',waBoxSaved:'📥 Receipt image downloaded. Attach or drag it into the WhatsApp chat to send.',waOpenChat:'Open WhatsApp Chat',waCopyImg:'Copy Image',waSaveImg:'Download PNG',today:'Today',tomorrow:'Tomorrow',
@@ -496,25 +496,31 @@ const WD={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Satur
 
 /* option words used in measurement chips */
 const O={body:['Body (Jism se)','جسم سے'],sample:['Sample Suit (Namoonay wala suit)','نمونے والے سوٹ سے'],chorus:['Square (Choras)','چورس'],gol:['Round (Gol)','گول'],gum:['Hidden Stitch (Gum silai)','گم سلائی'],sada:['Plain (Sada)','سادہ'],fancy:['Fancy (Fancy)','فینسی'],double:['Double (Double)','ڈبل'],
-cheer:['With Slit (Cheer wali)','چیر والی'],cut:['Cut (Cut)','کٹ'],gp:['Round Sleeve + Patti (Gol bazu patti wale)','گول بازو پٹی والے'],nokdar:['Pointed (Nokdar)','نوک دار'],metal:['Metal (Metal)','میٹل'],
-cloth:['Cloth (Kapray wale)','کپڑے والے'],glass:['Glass (Sheeshay wale)','شیشے والے'],pach:['Press Button (Pach button)','پچ بٹن'],wood:['Wooden (Lakri wale)','لکڑی والے'],contrast:['Contrast (Contrast)','کنٹراسٹ'],
+cheer:['With Slit (Cheer wali)','چیر والی'],cut:['Cut (Cut)','کٹ'],gp:['Round Sleeve + Patti (Gol bazu patti wale)','گول بازو پٹی والے'],nokdar:['Pointed (Nokdar)','نوک دار'],collarSquare:['Square (Nokdar)','نوک دار'],metal:['Metal (Metal)','میٹل'],
+ cloth:['Cloth (Kapray wale)','کپڑے والے'],glass:['Glass (Sheeshay wale)','شیشے والے'],pach:['Press Button (Pach button)','پچ بٹن'],wood:['Wooden (Lakri wale)','لکڑی والے'],contrast:['Contrast (Contrast)','کنٹراسٹ'],buttonSada:['Sada','سادہ'],china4:['China (4 Hole)','چائنا (4 ہول)'],buttonFancy:['Fancy','فینسی'],buttonMetal:['Metal','میٹل'],hadi:['Hadi Wala','ہڈی والا'],titch:['Titch Button','ٹچ بٹن'],
 normal:['Gher Normal (Gher normal)','گھیر نارمل'],extra:['Gher Extra (Gher extra)','گھیرا ایکسٹرا'],trouser:['Trouser (Trouser)','ٹراؤزر'],kali:['With Kali (Shalwar kali wali)','کلی والی'],nokali:['Without Kali (Shalwar bina kali)','بنا کلی'],
-none:['None (Koi nahi)','کوئی نہیں'],qureshia:['Crochet Picot (Qureshia piko)','قریشیا پیکو'],sadaPiko:['Plain Picot (Sada piko)','سادہ پیکو'],karhai:['Embroidery (Karhai)','کڑھائی'],collar:['Collar (Kalar)','کالر'],bain:['Band (Bain)','بین']};
+none:['None (Koi nahi)','کوئی نہیں'],qureshia:['Crochet Picot (Qureshia piko)','قریشیا پیکو'],sadaPiko:['Plain Picot (Sada piko)','سادہ پیکو'],karhai:['Embroidery (Karhai)','کڑھائی'],collar:['Collar (Kalar)','کالر'],bain:['Band (Bain)','بین'],bandSquare:['Square (Choras Band)','چورس بین'],bandRound:['Round (Gol Band)','گول بین'],yes:['Yes','ہاں'],no:['No','نہیں'],kaliWali:['Kali Wali','کلی والی'],baghairKali:['Baghair Kali Wali','بغیر کلی والی'],simple:['Simple','سادہ'],jali:['Jali','جالی'],machhliKaanta:['Machhli kaanta','مچھلی کانٹا']};
 
 /* measurement card — same order as his paper card */
 const MS=[
-{k:'kameez',c:[['source',['Measured From (Naap kis se liya)','ناپ کس سے لیا'],['body','sample']]],f:[['length','Length (Lambai)','لمبائی'],['shoulder','Shoulder (Teera)','تیرا'],['sleeve','Sleeve (Bazu)','بازو'],['chest','Chest (Seena)','سینہ'],['waistCurve','Waist Curve (Kamar ka kham)','کمر کا خم'],['belly','Waist / Belly (Kamar / Pait)','کمر / پیٹ'],['chestS','Chest Single (Chest single)','چیسٹ (سنگل)'],['waistS','Waist Single (Kamar single)','کمر (سنگل)'],['hip','Hip (Kamar / Hip)','کمر (ہپ)'],['daman','Daman Single (Daman single)','دامن (سنگل)'],['elbow','Elbow (Kohni)','کہنی'],['armhole','Armhole (Armhole / Modha)','آرمول']]},
-{k:'collar',f:[['collarL','Collar Size (Kalar)','کالر سائز'],['collarTip','Collar Tip Size (Kalar ki nok)','کالر کی نوک کا سائز'],['bainL','Band Length (Bain lambai)','بین لمبائی'],['bainW','Band Width (Bain chorai)','بین چوڑائی']],
- c:[['collarType',['Collar or Band (Kalar ya Bain)','کالر یا بین'],['collar','bain']],['neck',['Neck / Ghera (Ghera)','گھیرا'],['chorus','gol','gum']],['bain',['Band Style (Bain ka design)','بین کا ڈیزائن'],['chorus','gol','sada','fancy','double','cheer']]]},
+{k:'kameez',c:[['damanShape',['Daman (Ghera)','دامن (گھیرا)'],['gol','chorus'],1],['source',['Measured From (Naap kis se liya)','ناپ کس سے لیا'],['body','sample']]],f:[['length','Length (Lambai)','لمبائی'],['shoulder','Shoulder (Teera)','تیرا'],['sleeve','Sleeve (Bazu)','بازو'],['chest','Chest (Seena)','سینہ'],['waistCurve','Waist Curve (Kamar ka kham)','کمر کا خم'],['belly','Waist / Belly (Kamar / Pait)','کمر / پیٹ'],['chestS','Chest Single (Chest single)','چیسٹ (سنگل)'],['waistS','Waist Single (Kamar single)','کمر (سنگل)'],['hip','Hip (Kamar / Hip)','کمر (ہپ)'],['armhole','Armhole (Armhole / Modha)','آرمول'],['elbow','Elbow (Kohni)','کہنی']]},
+{k:'collar',g:[
+ {f:[['collarLength','Collar Length (Lambai)','کالر لمبائی'],['collarWidth','Collar Width (Chorai)','کالر چوڑائی']]},
+ {c:[['collarStyle',['Collar Style','کالر اسٹائل'],['collarSquare','gol']] ]},
+ {f:[['bainL','Band Length (Lambai)','بین لمبائی'],['bainW','Band Width (Chorai)','بین چوڑائی']]},
+ {c:[['bainStyle',['Band Style','بین کا اسٹائل'],['bandSquare','bandRound']],['hiddenStitch',['Hidden Stitch (Gum Silai)','گم سلائی'],['yes','no']] ]}
+]},
 {k:'cuff',f:[['cuffL','Cuff Length (Cuff lambai)','کف لمبائی'],['cuffW','Cuff Width (Cuff chorai)','کف چوڑائی']],c:[['cuff',['Cuff Style (Cuff ka design)','کف کا ڈیزائن'],['double','chorus','gol','sada','cut','gp']]],
  x:[['noDabbu','No Dabotay on Cuff (Cuff ke dabotay na hon)','کف کے ڈبوٹے نہ ہوں'],['kaaj','Buttonhole on Patti (Kaaj patti par kaaj)','کاج پٹی پر کاج']]},
 {k:'patti',f:[['pattiL','Patti Length (Patti lambai)','پٹی لمبائی'],['pattiW','Patti Width (Patti chorai)','پٹی چوڑائی']],c:[['patti',['Patti Style (Patti ka design)','پٹی کا ڈیزائن'],['chorus','double','nokdar']]]},
 {k:'pocket',f:[['frontL','Front Pocket Length (Front pocket lambai)','فرنٹ پاکٹ لمبائی'],['frontW','Front Pocket Width (Front pocket chorai)','فرنٹ پاکٹ چوڑائی'],['sideN','Side Pockets Count (Side pocket tadad)','سائیڈ پاکٹ (تعداد)'],['sideL','Side Pocket Length (Side pocket lambai)','سائیڈ پاکٹ لمبائی'],['sideW','Side Pocket Width (Side pocket chorai)','سائیڈ پاکٹ چوڑائی']],
  c:[['frontStyle',['Front Pocket Shape (Front pocket)','فرنٹ پاکٹ'],['gol','chorus']]],x:[['shalwarPocket','Pocket in Shalwar (Shalwar mein pocket)','شلوار میں پاکٹ']]},
-{k:'buttons',c:[['buttons',['Button Type — choose any (Button — aik se zyada chunein)','بٹن (ایک سے زیادہ چن سکتے ہیں)'],['sada','metal','fancy','cloth','glass','pach','wood','contrast'],1]]},
-{k:'shalwar',f:[['shalwarL','Shalwar Length (Shalwar lambai)','شلوار لمبائی'],['gher','Gher (Gher)','گھیر'],['trouserGher','Trouser Gher (Trouser ke gher)','ٹراؤزر کے گھیر'],['painchaL','Paincha Length (Paincha lambai)','پائنچہ لمبائی'],['painchaW','Paincha Width (Paincha chorai)','پائنچہ چوڑائی']],
- c:[['shalwarType',['Shalwar Type (Shalwar ki qism)','شلوار کی قسم'],['normal','extra','trouser','kali','nokali']],['painchaWork',['Paincha Work (Paincha karhai)','پائنچہ کڑھائی'],['none','qureshia','sadaPiko','karhai']]],
- x:[['teen','3 Stitch Lines at Bottom (Teen silaiyan neeche)','تین سلائیاں نیچے']]},
+{k:'buttons',c:[['buttons',['Button Type — choose any (Button — aik se zyada chunein)','بٹن (ایک سے زیادہ چن سکتے ہیں)'],['buttonSada','china4','buttonFancy','buttonMetal','hadi','titch'],1]]},
+{k:'shalwar',g:[
+ {title:['Shalwar','شلوار'],f:[['shalwarL','Shalwar Length (Lambai)','شلوار لمبائی'],['shalwarW','Shalwar Width (Chorai)','شلوار چوڑائی'],['shalwarAasan','Shalwar Aasan','شلوار آسان']],c:[['shalwarType',['Shalwar Type (Qism)','شلوار کی قسم'],['normal','extra','kaliWali','baghairKali'],1,'checkbox']]},
+ {title:['Trouser','ٹراؤزر'],f:[['trouserL','Trouser Length (Lambai)','ٹراؤزر لمبائی'],['trouserW','Trouser Width (Chorai)','ٹراؤزر چوڑائی'],['trouserThigh','Trouser Thigh','ٹراؤزر ران'],['trouserPajcha','Trouser Bottom (Paincha)','ٹراؤزر کا پائنچہ']]},
+ {title:['Bottom (Paincha)','نیچے پائنچہ'],f:[['painchaL','Bottom (Paincha) Length (Lambai)','نیچے پائنچہ لمبائی'],['painchaW','Bottom (Paincha) Width (Chorai)','نیچے پائنچہ چوڑائی']],c:[['painchaStyle',['Bottom (Paincha) Style','نیچے پائنچہ اسٹائل'],['simple','jali','machhliKaanta'],1,'checkbox']]}
+],x:[['teen','3 Stitch Lines at Bottom (Teen silaiyan neeche)','تین سلائیاں نیچے']]},
 {k:'coat',f:[['neck_g','Neck (Gala)','گلا'],['coatL','Coat Length (Coat lambai)','کوٹ لمبائی'],['coatChest','Coat Chest (Coat chhati)','کوٹ چھاتی'],['coatWaist','Coat Waist (Coat kamar)','کوٹ کمر'],['coatSleeve','Coat Sleeve (Coat bazu)','کوٹ بازو'],['pantL','Pant Length (Pant lambai)','پینٹ لمبائی'],['pantWaist','Pant Waist (Pant kamar)','پینٹ کمر'],['pantBottom','Pant Bottom (Pant paincha)','پینٹ پائنچہ'],['thigh','Thigh (Raan)','ران']]}
 ];
 const TYPES=['sk','kp','ku','wc','sh','pc','prc','shirt','tr','alt'];
@@ -599,7 +605,28 @@ function dueLabel(o){
  return {cls:'ok',txt:t('inDays',{n})};
 }
 const oTotal=o=>o.qty*o.price;
-function bal(cid){const o=S.db.orders.filter(x=>x.cid===cid).reduce((a,x)=>a+oTotal(x)-x.adv,0);const p=S.db.payments.filter(x=>x.cid===cid).reduce((a,x)=>a+x.amt,0);return o-p}
+const discounts=()=>[...(S.db.discounts||[]),...S.db.payments.filter(p=>p.method==='Discount')];
+const orderDiscounts=o=>discounts().filter(d=>d.oid===o.id);
+const discountTotal=o=>orderDiscounts(o).reduce((sum,d)=>sum+(d.orderAmount??d.amt),0);
+const accountDiscountTotal=o=>orderDiscounts(o).reduce((sum,d)=>sum+d.amt-(d.orderAmount??d.amt),0);
+const discountLabel=(en,ur)=>U()?ur:en;
+const originalPrice=()=>discountLabel('Original price','اصل قیمت');
+const finalPayable=()=>discountLabel('Final payable','رعایت کے بعد رقم');
+const approvalLabel=()=>discountLabel('Discount approval note','رعایت کی منظوری کا نوٹ');
+const accountDiscountLabel=()=>discountLabel('Customer balance discount','گاہک کے بقایا کھاتے پر رعایت');
+const approvalNote=d=>d.note?`<div style="white-space:pre-wrap;overflow-wrap:anywhere"><b>${approvalLabel()}</b> ${esc(d.note)}</div>`:'';
+function discountSummary(o){
+ const amount=discountTotal(o),accountAmount=accountDiscountTotal(o);
+ return amount||accountAmount?`<div class="muted">${originalPrice()} ${money(oTotal(o))} · ${t('discount')} ${money(amount)} · ${finalPayable()} ${money(oTotal(o)-amount)}${accountAmount?`<div>${accountDiscountLabel()} ${money(accountAmount)}</div>`:''}${orderDiscounts(o).map(approvalNote).join('')}</div>`:'';
+}
+const deliveryPaid=o=>S.db.payments.filter(p=>p.oid===o.id&&p.method!=='Discount').reduce((sum,p)=>sum+(p.orderAmount||0),0);
+const orderRemaining=o=>oTotal(o)-discountTotal(o)-o.adv-deliveryPaid(o);
+function bal(cid){
+ const billed=S.db.orders.filter(o=>o.cid===cid).reduce((a,o)=>a+oTotal(o)-o.adv,0);
+ const paid=S.db.payments.filter(p=>p.cid===cid&&p.method!=='Discount').reduce((a,p)=>a+p.amt,0);
+ const discount=discounts().filter(d=>d.cid===cid).reduce((a,d)=>a+d.amt,0);
+ return billed-paid-discount;
+}
 function initials(c){const n=typeof c.name==='string'?c.name:c.name.en;return n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()}
 function stBadge(i){return `<span class="badge" style="background:${ST_BG[i]};color:${ST_C[i]}">${t('st'+i)}</span>`}
 function waLink(phone,msg){if(!okPhone(phone))return 'javascript:toast(t(\'waBad\'))';const p='92'+normPhone(phone).slice(1);return msg?`https://wa.me/${p}?text=${encodeURIComponent(msg)}`:`https://wa.me/${p}`}
@@ -811,6 +838,7 @@ function orderCard(o){
   <div class="otop"><span class="id">${o.id}</span>${o.urgent&&o.st<5?`<span class="badge red">${t('urgent')}</span>`:''}<span class="sp"></span>${stBadge(o.st)}</div>
   <div class="oname" onclick="openCust('${c.id}')"><b>${esc(nm(c.name))}</b> <span class="id">${c.id}</span></div>
   <div class="muted">${t('t_'+o.type)} × <span class="num">${o.qty}</span>${o.designId&&design(o.designId)?' · 👔 '+esc(nm(design(o.designId).name)):''} · ✂ ${esc(w?nm(w.name):t('unassigned'))}${o.note?' · '+esc(o.note):''}${o.by&&o.by!=='owner'?` · ${t('addedBy',{name:esc(byName(o.by))})}`:''}</div>
+  ${discountSummary(o)}
   <div class="due ${dl.cls}">${t('dueOn')}: ${fdate(o.due)} · ${dl.txt}</div>
   <div class="steps">${[0,1,2,3,4,5].map(i=>`<i class="${i<=o.st?'on':''}"></i>`).join('')}</div>
   <div class="oact">${next}
@@ -854,7 +882,13 @@ function mDeliver(oid){const o=S.db.orders.find(x=>x.id===oid),c=cust(o.cid),b=b
  <button class="btn ghost" onclick="finishDeliver('${oid}')">${isOwner()?t('deliverUdhaar'):'⏳ '+t('udhaarWorker')}</button>
  ${!isOwner()&&okPhone((S.db.settings||{}).phone)?`<a class="btn ghost" href="tel:${normPhone(S.db.settings.phone)}">📞 ${t('callOwner')}</a>`:''}
  <button class="btn ghost" onclick="closeM()">${t('cancel')}</button></div>`)}
-function finishDeliver(oid){const o=S.db.orders.find(x=>x.id===oid);if(!o)return;o.st=5;o.deliveredBy=me();{const left=bal(o.cid);if(!isOwner()&&left>0){o.udhaarPending=true;o.udhaarAmt=left}}addLog('deliver',o.id);persist();closeM();render();toast(t('delivered'))}
+function markDelivered(o){
+ o.st=5;o.deliveredBy=me();
+ const left=bal(o.cid);
+ if(!isOwner()&&left>0){o.udhaarPending=true;o.udhaarAmt=left}
+ addLog('deliver',o.id);
+}
+function finishDeliver(oid){const o=S.db.orders.find(x=>x.id===oid);if(!o)return;markDelivered(o);persist();closeM();render();toast(t('delivered'))}
 
 /* ---------- CUSTOMERS ---------- */
 function vCustomers(){
@@ -900,15 +934,13 @@ function vCustomer(){
  <div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${S.ctab===k?'on':''}" onclick="if(leaveOk()){S.ctab='${k}';render()}">${l}</button>`).join('')}</div>
  ${S.ctab==='m'?measureForm(c):S.ctab==='o'?custOrders(c):khataView(c)}`;
 }
+function measureFieldsHtml(fields,m){return `<div class="mgrid">${fields.map(([k,en,ur])=>`<div class="mf"><label>${two(en,ur)}</label><input type="number" inputmode="decimal" step="0.25" min="0" data-k="${k}" value="${m[k]??''}" placeholder="—"><div class="frac">${['¼','½','¾'].map((f,i)=>`<button type="button" onclick="addFrac(this,${(i+1)/4})">${f}</button>`).join('')}</div></div>`).join('')}</div>`}
+function measureChoicesHtml(choices,m){return choices.map(([k,lab,opts,multi,mode])=>`<div class="choice"><div class="clabel">${two(lab[0],lab[1])}</div>${k==='damanShape'||mode==='checkbox'?`<div class="chips">${opts.map(o=>{let values=Array.isArray(m[k])?m[k]:(m[k]?[m[k]]:[]);if(k==='shalwarType')values=values.map(v=>v==='kali'?'kaliWali':v==='nokali'?'baghairKali':v);return `<label class="check"><input type="checkbox" ${k==='damanShape'?`data-shape="${k}"`:`data-checkgroup="${k}"`} value="${o}" ${values.includes(o)?'checked':''}> ${ol(o)}</label>`}).join('')}</div>`:`<div class="chips">${opts.map(o=>{const on=multi?(m[k]||[]).includes(o):m[k]===o;return `<button type="button" class="chip ${on?'on':''}" data-ck="${k}" data-o="${o}" data-multi="${multi?1:0}" onclick="pick(this)">${ol(o)}</button>`}).join('')}</div>`}</div>`).join('')}
 function measureForm(c){
  const m=c.m||{};const empty=!Object.keys(m).length;
  return `${empty?`<div class="alert" style="background:var(--gold2);color:#7a5418;cursor:default">📏 ${t('measureFirst')}</div>`:`<div class="muted" style="margin-bottom:8px">${t('lastUpdated')}: ${fdate(c.mUpd)}</div>`}
  <div id="mform" oninput="S.mDirty=true" onclick="if(event.target.classList.contains('chip')||event.target.closest('.frac'))S.mDirty=true">${MS.map(sec=>`<div class="sec card"><h3>${t('sec_'+sec.k)}</h3>
-  ${sec.f?`<div class="mgrid">${sec.f.map(([k,en,ur])=>`<div class="mf"><label>${two(en,ur)}</label>
-    <input type="number" inputmode="decimal" step="0.25" min="0" data-k="${k}" value="${m[k]??''}" placeholder="—">
-    <div class="frac">${['¼','½','¾'].map((f,i)=>`<button type="button" onclick="addFrac(this,${(i+1)/4})">${f}</button>`).join('')}</div></div>`).join('')}</div>`:''}
-  ${(sec.c||[]).map(([k,lab,opts,multi])=>`<div class="choice"><div class="clabel">${two(lab[0],lab[1])}</div><div class="chips">${opts.map(o=>{const on=multi?(m[k]||[]).includes(o):m[k]===o;
-    return `<button type="button" class="chip ${on?'on':''}" data-ck="${k}" data-o="${o}" data-multi="${multi?1:0}" onclick="pick(this)">${ol(o)}</button>`}).join('')}</div></div>`).join('')}
+  ${sec.g?sec.g.map(g=>`${g.title?`<h4 style="margin:12px 0 8px;color:var(--ink)">${two(g.title[0],g.title[1])}</h4>`:''}${g.f?measureFieldsHtml(g.f,m):''}${g.c?measureChoicesHtml(g.c,m):''}`).join(''):`${sec.f?measureFieldsHtml(sec.f,m):''}${measureChoicesHtml(sec.c||[],m)}`}
   ${(sec.x||[]).map(([k,en,ur])=>`<label class="check"><input type="checkbox" data-x="${k}" ${m[k]?'checked':''}> ${two(en,ur)}</label>`).join('')}
  </div>`).join('')}</div>
  ${(c.mHist||[]).length?`<div class="card hist" style="margin-top:4px"><h3 style="font-size:16px;margin-bottom:4px">🕘 ${t('history')}</h3>${c.mHist.map((h,i)=>`<div class="row"><span>${t('measDate')} ${fdate(h.date)}</span><button class="btn sm ghost" onclick="mOldMeasure('${c.id}',${i})">${t('viewOld')}</button></div>`).join('')}</div>`:''}
@@ -923,12 +955,18 @@ function pick(el){
 }
 function saveMeasure(){
  const c=cust(S.cid),m={},f=document.getElementById('mform');let bad=null;
+ ['collarL','collarTip','collarType','neck','bain'].forEach(k=>{if(c.m&&c.m[k]!==undefined)m[k]=c.m[k]});
+ ['gher','trouserGher','painchaWork'].forEach(k=>{if(c.m&&c.m[k]!==undefined)m[k]=c.m[k]});
+ if(c.m&&c.m.shalwarType==='trouser')m.shalwarTypeLegacy='trouser';
  f.querySelectorAll('input[data-k]').forEach(i=>{i.classList.remove('bad');if(i.value==='')return;const v=+i.value,k=i.dataset.k;
   const ok=k==='sideN'?(Number.isInteger(v)&&v>=0&&v<=6):(isFinite(v)&&v>0&&v<=80);
   if(!ok){i.classList.add('bad');bad=bad||i}else m[k]=Math.round(v*100)/100});
  if(bad){bad.scrollIntoView({block:'center'});bad.focus();toast(t('errMeasure'));return}
  f.querySelectorAll('.chip.on').forEach(ch=>{const k=ch.dataset.ck;if(ch.dataset.multi==='1'){(m[k]=m[k]||[]).push(ch.dataset.o)}else m[k]=ch.dataset.o});
  f.querySelectorAll('input[data-x]').forEach(i=>{if(i.checked)m[i.dataset.x]=true});
+ const damanShape=[...f.querySelectorAll('input[data-shape]:checked')].map(i=>i.value);
+ if(damanShape.length)m.damanShape=damanShape;else delete m.damanShape;
+ f.querySelectorAll('input[data-checkgroup]').forEach(i=>{const k=i.dataset.checkgroup;if(i.checked)(m[k]=m[k]||[]).push(i.value)});
  if(sameM(c.m,m)){S.mDirty=false;toast(t('noChange'));return}
  if(c.m&&Object.keys(c.m).length)(c.mHist=c.mHist||[]).unshift({date:c.mUpd||iso(new Date()),m:c.m});
  c.m=m;c.mUpd=iso(new Date());c.mBy=me();S.mDirty=false;if(!isOwner())addLog('meas',c.id);persist();render();toast(t('saved'));
@@ -937,8 +975,9 @@ function measureSummary(c){return sumM(c.m||{})}
 function sumM(m){let h='';
  MS.forEach(sec=>{
   const cells=[];
-  (sec.f||[]).forEach(([k,en,ur])=>{if(m[k]!==undefined)cells.push(`<div><span>${two(en,ur)}</span><b class="num">${fmt(m[k])}</b></div>`)});
-  (sec.c||[]).forEach(([k,lab,opts,multi])=>{const v=m[k];if(v&&(!multi||v.length))cells.push(`<div><span>${two(lab[0],lab[1])}</span><b style="font-family:inherit;font-size:13px">${multi?v.map(ol).join('، '):ol(v)}</b></div>`)});
+  const addFields=fs=>(fs||[]).forEach(([k,en,ur])=>{if(m[k]!==undefined)cells.push(`<div><span>${two(en,ur)}</span><b class="num">${fmt(m[k])}</b></div>`)});
+  const addChoices=cs=>(cs||[]).forEach(([k,lab,opts,multi])=>{const v=m[k];if(v&&(!multi||v.length))cells.push(`<div><span>${two(lab[0],lab[1])}</span><b style="font-family:inherit;font-size:13px">${multi?v.map(ol).join('، '):ol(v)}</b></div>`)});
+  if(sec.g)sec.g.forEach(g=>{addFields(g.f);addChoices(g.c)});else{addFields(sec.f);addChoices(sec.c)}
   (sec.x||[]).forEach(([k,en,ur])=>{if(m[k])cells.push(`<div><span>✔ ${two(en,ur)}</span></div>`)});
   if(cells.length)h+=`<div style="margin:10px 0 4px;font-weight:700">${t('sec_'+sec.k)}</div><div class="summary">${cells.join('')}</div>`;
  });
@@ -954,15 +993,17 @@ function khataView(c){
   ent.push({d:o.created,txt:`${t('orderCharge')} <span class="id">${o.id}</span> — ${t('t_'+o.type)} × <span class="num">${o.qty}</span>`,dr:oTotal(o)});
   if(o.adv)ent.push({d:o.created,txt:`${t('advance')} <span class="id">${o.id}</span>${o.advMethod&&o.advMethod!=='Cash'?` <span class="badge green">${esc(o.advMethod)}</span>`:''}${o.advBy&&o.advBy!=='owner'?` <span class="muted">${t('addedBy',{name:esc(byName(o.advBy))})}</span>`:''}${o.advPending?` <span class="badge" style="background:#fbf0dc;color:#b7700b">${t('pendingBadge')}</span>`:''}`,cr:o.adv});
  });
- S.db.payments.filter(p=>p.cid===c.id).forEach(p=>ent.push({d:p.date,txt:`${p.method==='Discount'?'🏷 '+t('discount'):t('payment')+` <span class="badge green">${esc(p.method||'Cash')}</span>`}${p.by&&p.by!=='owner'?` <span class="muted">${t('addedBy',{name:esc(byName(p.by))})}</span>`:''}${p.pending?` <span class="badge" style="background:#fbf0dc;color:#b7700b">${t('pendingBadge')}</span>`:''}${p.note?' — '+esc(p.note):''}`,cr:p.amt}));
+ S.db.payments.filter(p=>p.cid===c.id&&p.method!=='Discount').forEach(p=>ent.push({d:p.date,txt:`${t('payment')} <span class="badge green">${esc(p.method||'Cash')}</span>${p.by&&p.by!=='owner'?` <span class="muted">${t('addedBy',{name:esc(byName(p.by))})}</span>`:''}${p.pending?` <span class="badge" style="background:#fbf0dc;color:#b7700b">${t('pendingBadge')}</span>`:''}${p.note?' — '+esc(p.note):''}`,cr:p.amt}));
+ discounts().filter(d=>d.cid===c.id).forEach(d=>ent.push({d:d.date,txt:`🏷 ${t('discount')}${d.oid?` <span class="id">${esc(d.oid)}</span>`:''}${d.by?` <span class="muted">${t('addedBy',{name:esc(byName(d.by))})}</span>`:''}${approvalNote(d)}`,disc:d.amt}));
  ent.sort((a,b)=>a.d.localeCompare(b.d)||(a.dr?-1:1));
- let run=0;const billed=ent.reduce((a,e)=>a+(e.dr||0),0),rec=ent.reduce((a,e)=>a+(e.cr||0),0);
+ let run=0;const billed=ent.reduce((a,e)=>a+(e.dr||0),0),rec=ent.reduce((a,e)=>a+(e.cr||0),0),discount=ent.reduce((a,e)=>a+(e.disc||0),0),left=billed-discount-rec;
  return `<div class="k3"><div class="card"><div class="muted">${t('totalBill')}</div><div class="v">${money(billed)}</div></div>
   <div class="card"><div class="muted">${t('received')}</div><div class="v cr">${money(rec)}</div></div>
-  <div class="card"><div class="muted">${t('remaining')}</div><div class="v ${billed-rec>0?'dr':'cr'}">${money(billed-rec)}</div></div></div>
+  <div class="card"><div class="muted">${t('remaining')}</div><div class="v ${left>0?'dr':'cr'}">${money(left)}</div></div></div>
  <div class="card" style="margin-top:10px"><div class="head" style="margin-bottom:6px"><div class="muted">${t('khataHint')}</div><button class="btn gold sm" onclick="mPay('${c.id}')">＋ ${t('addPayment')}</button></div>
- <div style="overflow-x:auto"><table><tr><th>${t('date')}</th><th>${t('detail')}</th><th>${t('bill')}</th><th>${t('paid')}</th><th>${t('balance')}</th></tr>
- ${ent.map(e=>{run+=(e.dr||0)-(e.cr||0);return `<tr><td>${fdate(e.d)}</td><td>${e.txt}</td><td class="n dr">${e.dr?e.dr.toLocaleString():''}</td><td class="n cr">${e.cr?e.cr.toLocaleString():''}</td><td class="n"><b>${run.toLocaleString()}</b></td></tr>`}).join('')}
+ ${discount?`<div class="muted">${t('discount')} <b>${money(discount)}</b> · ${finalPayable()} <b>${money(billed-discount)}</b></div>`:''}
+ <div style="overflow-x:auto"><table><tr><th>${t('date')}</th><th>${t('detail')}</th><th>${t('bill')}</th>${discount?`<th>${t('discount')}</th>`:''}<th>${t('paid')}</th><th>${t('balance')}</th></tr>
+ ${ent.map(e=>{run+=(e.dr||0)-(e.cr||0)-(e.disc||0);return `<tr><td>${fdate(e.d)}</td><td>${e.txt}</td><td class="n dr">${e.dr?e.dr.toLocaleString():''}</td>${discount?`<td class="n">${e.disc?e.disc.toLocaleString():''}</td>`:''}<td class="n cr">${e.cr?e.cr.toLocaleString():''}</td><td class="n"><b>${run.toLocaleString()}</b></td></tr>`}).join('')}
  </table></div></div>`;
 }
 
@@ -1111,7 +1152,8 @@ function saveOrder(oid){
  if(days(due)>183)return showErr('oErr',t('errDateFar'),'oD');
  const data={designId:g('oDs').value||null,type,qty,price:Math.round(price),adv:Math.round(adv),advMethod:g('oAM').value,due,wid:g('oW').value||null,urgent:g('oU').checked,own:g('oO').checked,note:g('oN').value.trim()};
  if(old){if(!isOwner())return showErr('oErr',t('ownerOnly'));
-  const nb=bal(old.cid)-(oTotal(old)-old.adv)+(qty*price-adv);if(nb<0)return showErr('oErr',t('errPaidMore'),'oP');
+  const newDue=data.qty*data.price-data.adv,nb=bal(old.cid)-(oTotal(old)-old.adv)+newDue;
+  if(nb<0||newDue<discountTotal(old)+deliveryPaid(old))return showErr('oErr',t('errPaidMore'),'oP');
   Object.assign(old,data);persist();closeM();render();return toast(t('saved'))}
  const o={id:'ORD-'+(S.db.seq.o++),cid:g('oC').value,...data,st:0,created:iso(new Date()),by:me(),advBy:me(),advPending:!isOwner()&&adv>0};
  S.db.orders.unshift(o);addLog('order',o.id);persist();closeM();render();
@@ -1119,26 +1161,75 @@ function saveOrder(oid){
 }
 
 function mPay(cid,oid){
- const b=bal(cid);
+ const b=bal(cid),o=oid&&S.db.orders.find(x=>x.id===oid&&x.cid===cid);
+ if(oid&&(!o||o.st!==4))return;
  if(b<=0){toast(t('nothingDue'));if(oid)finishDeliver(oid);return}
  modal(`<h2>💵 ${t('addPayment')}</h2>
- <div class="total" style="margin-bottom:10px"><span>${t('remaining')}</span><span>${money(b)}</span></div>
- ${fld(t('amount'),`<input id="pA" type="number" min="1" inputmode="numeric" value="${Math.round(b)}">`)}
- <div class="f"><label>${t('method')}</label><div class="chips" id="pM">${[...payMethods(),...(isOwner()?['Discount']:[])].map((x,i)=>`<button type="button" class="chip ${i?'':'on'}" onclick="this.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));this.classList.add('on')" data-o="${x}">${x==='Discount'?'🏷 '+t('discount'):x}</button>`).join('')}</div><div class="muted" style="margin-top:4px">${isOwner()?'🏷 '+t('discountHint'):t('cashOnly')}</div>${isOwner()?'':accBox(true)}</div>
- ${fld(t('notes'),`<input id="pN" maxlength="100">`)}
+ ${o?`<div class="muted">${originalPrice()} <b>${money(oTotal(o))}</b> · ${t('discount')} <b id="pDT">${money(discountTotal(o))}</b> · ${finalPayable()} <b id="pFinal">${money(oTotal(o)-discountTotal(o))}</b></div>`:''}
+ <div class="total" style="margin-bottom:10px"><span>${t('remaining')}</span><span id="pRemaining">${money(b)}</span></div>
+ ${o?fld(discountLabel('Discount (Rs)','رعایت (روپے)'),`<input id="pD" aria-label="${t('discount')}" type="number" min="0" max="${b}" inputmode="numeric" placeholder="0" oninput="updatePayForm('${cid}','${oid}',true)">`):''}
+ <div id="pApproval" ${o?'':'hidden'}>${fld(discountLabel('Additional note (optional)','اضافی نوٹ (اختیاری)'),`<textarea id="pDN" aria-label="${discountLabel('Additional note','اضافی نوٹ')}" rows="2" maxlength="300" placeholder="${discountLabel('Discount reason and who approved it','رعایت کی وجہ اور منظوری دینے والے کا نام')}"></textarea>`)}</div>
+ ${o?`<div id="pAccountDiscount" class="muted" hidden></div>`:''}
+ ${fld(t('amount'),`<input id="pA" type="number" min="1" max="${b}" inputmode="numeric" value="${Math.round(b)}">`)}
+ <div class="f" id="pMethods"><label>${t('method')}</label><div class="chips" id="pM">${[...payMethods(),...(!o&&isOwner()?['Discount']:[])].map((x,i)=>`<button type="button" class="chip ${i?'':'on'}" onclick="this.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));this.classList.add('on');updatePayForm('${cid}','${oid||''}')" data-o="${x}">${x==='Discount'?'🏷 '+t('discount'):x}</button>`).join('')}</div>${isOwner()?'':`<div class="muted" style="margin-top:4px">${t('cashOnly')}</div>${accBox(true)}`}</div>
+ <div id="pNotes">${fld(t('notes'),`<input id="pN" maxlength="100">`)}</div>
  <div class="err" id="pErr"></div>
- <div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="savePay('${cid}'${oid?`,'${oid}'`:''})">${oid?t('recvDeliver'):t('save')}</button></div>`);
+ <div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button id="pSave" class="btn gold" onclick="savePay('${cid}'${oid?`,'${oid}'`:''})">${oid?t('recvDeliver'):t('save')}</button></div>`);
+}
+const payField=id=>document.getElementById(id);
+const selectedMethod=()=>document.querySelector('#pM .chip.on').dataset.o;
+function updatePayForm(cid,oid,discountChanged){
+ const o=oid&&S.db.orders.find(x=>x.id===oid),input=payField('pD'),b=bal(cid);
+ const discount=input&&input.validity.valid?+input.value:0;
+ const accountDiscount=selectedMethod()==='Discount',fullyDiscounted=discount>0&&discount===b;
+ payField('pApproval').hidden=!(o||accountDiscount);
+ payField('pNotes').hidden=accountDiscount||fullyDiscounted;
+ payField('pMethods').hidden=fullyDiscounted;
+ payField('pSave').textContent=fullyDiscounted?discountLabel('Apply discount & deliver','رعایت دیں اور سوٹ حوالے کریں'):o?t('recvDeliver'):accountDiscount?discountLabel('Apply discount','رعایت دیں'):t('save');
+ if(o){
+  const orderAmount=Math.min(discount,Math.max(0,orderRemaining(o))),accountAmount=discount-orderAmount;
+  const total=discountTotal(o)+orderAmount,payment=payField('pA'),remaining=b-discount;
+  payField('pDT').innerHTML=money(total);
+  payField('pFinal').innerHTML=money(oTotal(o)-total);
+  payField('pRemaining').innerHTML=money(remaining);
+  payField('pAccountDiscount').hidden=!accountAmount;
+  payField('pAccountDiscount').innerHTML=accountAmount?accountDiscountLabel()+' '+money(accountAmount):'';
+  if(discountChanged&&(+payment.value===+payment.max||+payment.value>remaining))payment.value=remaining;
+  payment.max=remaining;
+  payment.min=discount?'0':'1';
+  payment.disabled=fullyDiscounted;
+ }
 }
 function savePay(cid,oid){
- const raw=document.getElementById('pA').value,a=+raw,b=bal(cid);
- if(raw===''||!(a>0))return showErr('pErr',t('errAmt'),'pA');
- if(a>b)return showErr('pErr',t('errAmtMore',{bal:Math.round(b).toLocaleString('en-PK')}),'pA');
- const method=(document.querySelector('#pM .chip.on')||{dataset:{o:'Cash'}}).dataset.o;
- if(!isOwner()&&method==='Discount')return showErr('pErr',t('ownerOnly'));
- S.db.payments.push({pid:'P'+Date.now(),cid,amt:Math.round(a),date:iso(new Date()),note:document.getElementById('pN').value.trim(),method,by:me(),pending:!isOwner()});
- addLog(method==='Discount'?'disc':'pay',cid,a);
- if(oid){const o=S.db.orders.find(x=>x.id===oid);if(o){o.st=5;o.deliveredBy=me();const left=bal(cid);if(!isOwner()&&left>0){o.udhaarPending=true;o.udhaarAmt=left}addLog('deliver',o.id)}}
- persist();closeM();render();toast(oid?t('delivered'):t('saved'));
+ const o=oid&&S.db.orders.find(x=>x.id===oid&&x.cid===cid),input=payField('pA');
+ if(!input||(oid&&(!o||o.st!==4)))return;
+ const method=selectedMethod(),accountDiscount=method==='Discount',b=bal(cid);
+ if(accountDiscount&&(!isOwner()||o))return showErr('pErr',t('ownerOnly'));
+ const d=payField('pD'),discount=+(d?.value||0),max=o?b:0;
+ if(d?.validity.badInput||!Number.isInteger(discount)||discount<0)return showErr('pErr',t('errAmt'),'pD');
+ if(discount>max)return showErr('pErr',t('errAmtMore',{bal:max.toLocaleString('en-PK')}),'pD');
+ const raw=+input.value;
+ if(input.value===''||!Number.isFinite(raw)||raw<(discount?0:1))return showErr('pErr',t('errAmt'),'pA');
+ if(raw>b-discount)return showErr('pErr',t('errAmtMore',{bal:(b-discount).toLocaleString('en-PK')}),'pA');
+ const discountAmount=accountDiscount?Math.round(raw):discount,paymentAmount=accountDiscount?0:Math.round(raw);
+ const note=payField('pDN').value.trim();
+ const date=iso(new Date()),by=me();
+ const previousDb=S.db;
+ S.db=structuredClone(previousDb);
+ if(discountAmount){
+  const allocation=o?{oid,orderAmount:Math.min(discountAmount,Math.max(0,orderRemaining(o)))}:{};
+  (S.db.discounts||=[]).push({cid,amt:discountAmount,date,note,by,...allocation});
+  addLog('disc',cid,discountAmount);
+ }
+ if(paymentAmount){
+  const allocation=o?{oid,orderAmount:Math.min(paymentAmount,Math.max(0,orderRemaining(o)))}:{};
+  const paymentNote=payField('pN').value.trim();
+  S.db.payments.push({pid:'P'+Date.now(),cid,amt:paymentAmount,date,note:discountAmount?paymentNote:[paymentNote,note].filter(Boolean).join(' — '),method,by,pending:!isOwner(),...allocation});
+  addLog('pay',cid,paymentAmount);
+ }
+ if(o)markDelivered(S.db.orders.find(x=>x.id===oid));
+ if(!persist()){S.db=previousDb;return}
+ closeM();render();toast(oid?t('delivered'):t('saved'));
 }
 
 function mWorker(id){
@@ -1176,7 +1267,7 @@ function mMeasureView(cid,printable){
 
 function mSlip(oid){
  const o=S.db.orders.find(x=>x.id===oid),c=cust(o.cid),w=worker(o.wid);
- const st=S.db.settings||{};
+ const st=S.db.settings||{},discount=discountTotal(o),accountDiscount=accountDiscountTotal(o),paid=deliveryPaid(o),rem=orderRemaining(o);
  const head=`<div class="sh"><div style="display:flex;gap:8px;align-items:center">${LOGO(36)}<div><b style="font-family:Fraunces;font-size:17px">${esc(st.shop||'Dress Valley')}</b><div class="muted" style="font-size:11px">${esc(st.address||'')} · <span class="num">${esc(st.phone||'')}</span></div></div></div><div style="text-align:end"><div class="id" style="font-size:15px">${o.id}</div></div></div>`;
  const ln=(a,b)=>`<div class="ln"><span>${a}</span><span>${b}</span></div>`;
  modal(`<div id="printArea">
@@ -1185,8 +1276,12 @@ function mSlip(oid){
    ${ln(t('phone'),`<span class="num">${esc(fmtPhone(c.phone))}</span>`)}
    ${ln(t('type'),`${t('t_'+o.type)} × <b>${o.qty}</b>${o.designId&&design(o.designId)?` · ${esc(nm(design(o.designId).name))}`:''}`)}
    ${ln(t('expectedDelivery'),`<b>${fdate(o.due)}</b>`)}
-   ${ln(t('total'),money(oTotal(o)))}${ln(t('advance'),money(o.adv))}${ln('<b>'+t('remaining')+'</b>','<b>'+money(oTotal(o)-o.adv)+'</b>')}
-   ${oTotal(o)-o.adv>0?accBox(false):''}
+   ${ln(discount?originalPrice():t('total'),money(oTotal(o)))}
+   ${discount?ln(t('discount'),money(discount))+ln(finalPayable(),money(oTotal(o)-discount)):''}
+   ${accountDiscount?ln(accountDiscountLabel(),money(accountDiscount)):''}
+   ${ln(t('advance'),money(o.adv))}${paid?ln(t('received'),money(paid)):''}${ln('<b>'+t('remaining')+'</b>','<b>'+money(rem)+'</b>')}
+   ${orderDiscounts(o).map(approvalNote).join('')}
+   ${rem>0?accBox(false):''}
    <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div class="qrbox">${qr(c.id)}</div><div><b>${t('guarantee')}</b><div class="muted">${t('thanks')}</div><div class="muted">${t('qrHint')}</div></div></div>
    ${devCredit()}</div>
   <div class="cutline">✂ - - - - - - - - - - - - - - - - - - - - - - -</div>
@@ -1214,7 +1309,7 @@ function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,
 function wrapLines(ctx,txt,maxW){const words=String(txt||'').split(/\s+/),lines=[];let cur='';for(const w of words){const test=cur?cur+' '+w:w;if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w}else cur=test}if(cur)lines.push(cur);return lines}
 function renderSlipCanvas(o,c){
  const st=S.db.settings||{},rtl=U(),W=480,pad=18,inPad=16,cw=W-pad*2,scale=2;
- const rem=oTotal(o)-o.adv,acc=st.acc||{},accRows=[];
+ const rem=orderRemaining(o),discount=discountTotal(o),accountDiscount=accountDiscountTotal(o),paid=deliveryPaid(o),acc=st.acc||{},accRows=[];
  if(rem>0){
   if(acc.jc)accRows.push(['JazzCash',acc.jc]);
   if(acc.ep)accRows.push(['EasyPaisa',acc.ep]);
@@ -1228,17 +1323,21 @@ function renderSlipCanvas(o,c){
   [t('phone'),fmtPhone(c.phone),null],
   [t('type'),typeTxt,null],
   [t('expectedDelivery'),plainDate(o.due),null,true],
-  [t('total'),plainMoney(oTotal(o)),null],
+  [discount?originalPrice():t('total'),plainMoney(oTotal(o)),null],
+  ...(discount?[[t('discount'),plainMoney(discount)],[finalPayable(),plainMoney(oTotal(o)-discount)]]:[]),
+  ...(accountDiscount?[[accountDiscountLabel(),plainMoney(accountDiscount)]]:[]),
   [t('advance'),plainMoney(o.adv),null],
+  ...(paid?[[t('received'),plainMoney(paid)]]:[]),
   [t('remaining'),plainMoney(rem),null,true,true]
  ];
  const tmp=document.createElement('canvas').getContext('2d');
  tmp.font='12px "DM Sans",sans-serif';
+ const noteLines=orderDiscounts(o).filter(d=>d.note).flatMap(d=>wrapLines(tmp,approvalLabel()+' '+d.note,cw-inPad*2));
  const qTextW=cw-inPad*2-96;
  const gLines1=wrapLines(tmp,t('thanks'),qTextW),gLines2=wrapLines(tmp,t('qrHint'),qTextW);
  const footH=Math.max(88,24+(gLines1.length+gLines2.length)*16+8);
  const accH=accRows.length?(28+accRows.length*20+12):0;
- const H=pad*2+18+24+48+12+rows.length*26+(accH?accH+10:0)+footH+36;
+ const H=pad*2+18+24+48+12+rows.length*26+noteLines.length*17+(noteLines.length?8:0)+(accH?accH+10:0)+footH+36;
  const cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
  const ctx=cv.getContext('2d');ctx.scale(scale,scale);
  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
@@ -1277,6 +1376,11 @@ function renderSlipCanvas(o,c){
    ctx.fillStyle='#1d2440';ctx.textAlign=rtl?'left':'right';ctx.fillText(val,rx,y);
   }
   y+=26;
+ }
+ if(noteLines.length){
+  ctx.fillStyle='#1d2440';ctx.font='12px "DM Sans",sans-serif';ctx.textAlign=rtl?'right':'left';
+  for(const line of noteLines){ctx.fillText(line,lx,y,cw-inPad*2);y+=17}
+  y+=8;
  }
  if(accRows.length){
   ctx.save();ctx.strokeStyle='#999999';ctx.lineWidth=1.2;ctx.setLineDash([4,3]);rrect(ctx,xL,y-6,cw-inPad*2,accH,10);ctx.stroke();ctx.restore();
@@ -1477,9 +1581,9 @@ let pendingRestore=null;
 function restoreFile(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.customers)||!Array.isArray(d.orders)||!Array.isArray(d.workers)||!Array.isArray(d.payments)||!d.seq)throw 0;pendingRestore=d;mConfirm('doRestore','x',t('restoreAsk'),t('restore'))}catch(e){toast(t('restoreBad'))}};r.readAsText(f)}
 function doRestore(){if(!pendingRestore)return;const def=demo();for(const k in def)if(pendingRestore[k]===undefined)pendingRestore[k]=def[k];S.db=pendingRestore;pendingRestore=null;persist();closeM();S.view='home';render();toast(t('restoreOk'))}
-function delOrder(id){S.db.orders=S.db.orders.filter(o=>o.id!==id);persist();closeM();render();toast(t('deleted'))}
+function delOrder(id){S.db.orders=S.db.orders.filter(o=>o.id!==id);if(S.db.discounts)S.db.discounts=S.db.discounts.filter(d=>d.oid!==id);persist();closeM();render();toast(t('deleted'))}
 function delDesign(id){S.db.designs=S.db.designs.filter(d=>d.id!==id);persist();closeM();render();toast(t('deleted'))}
-function delCustomer(id){S.db.customers=S.db.customers.filter(c=>c.id!==id);S.db.orders=S.db.orders.filter(o=>o.cid!==id);S.db.payments=S.db.payments.filter(p=>p.cid!==id);persist();closeM();go('customers');toast(t('deleted'))}
+function delCustomer(id){S.db.customers=S.db.customers.filter(c=>c.id!==id);S.db.orders=S.db.orders.filter(o=>o.cid!==id);S.db.payments=S.db.payments.filter(p=>p.cid!==id);if(S.db.discounts)S.db.discounts=S.db.discounts.filter(d=>d.cid!==id);persist();closeM();go('customers');toast(t('deleted'))}
 function saveSettings(){const g=x=>document.getElementById(x);const shop=g('sS').value.trim(),ph=g('sP').value.trim();
  g('sS').classList.toggle('bad',!shop);g('sP').classList.toggle('bad',!!ph&&!okPhone(ph));
  if(!shop)return toast(t('errShop'));if(ph&&!okPhone(ph))return toast(t('errPhone'));

@@ -63,6 +63,15 @@ main{flex:1;padding:16px;max-width:1180px;margin:0 auto;width:100%;padding-botto
 
 /* pieces */
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(29,36,64,.03)}
+.role-notice{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-start;background:#fff9ec;border:1px solid #ead7b3;border-radius:12px;padding:10px 12px;margin-bottom:14px;color:#5c4a2b;font-size:12.5px}
+.access-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.access-card{background:#faf9f6;border:1px solid var(--line);border-radius:13px;padding:13px}
+.access-card h3{font-size:15px;margin-bottom:6px}
+.access-card ul{padding-inline-start:19px;color:var(--muted);font-size:13px}
+.access-card li+li{margin-top:4px}
+.customer-access{max-width:760px;margin:0 auto}
+.customer-access .card+.card{margin-top:12px}
+@media(min-width:760px){.access-grid{grid-template-columns:repeat(3,1fr)}}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .hello{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .hello-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -337,18 +346,29 @@ all:'All',late:'Late',moveTo:'Move to',slip:'Slip',sendReady:'Send "Ready" on Wh
 lateBy:'{n} day(s) late',inDays:'in {n} days',suits:'suits',type:'Dress type',qty:'Number of suits',price:'Price per suit (Rs)',
 deliveryDate:'Delivery date',assignTo:'Give work to',urgent:'Urgent',ownCloth:'Customer gave own cloth',designNote:'Design note (optional)',
 customer:'Customer',worker:'Worker',teamTitle:'Team — karigar & students',addWorker:'Add worker',openWorkerView:'Open their screen',activeJobs:'active jobs',
-ownerView:'Owner',workerView:'Worker',loggedAs:'Logged in as',seeMeasure:'See measurements',noJobs:'Nothing pending right now. Ask Master ji for the next suit.',
+ownerView:'Owner',workerView:'Worker',customerAccess:'Customer link',loggedAs:'Logged in as',seeMeasure:'See measurements',noJobs:'Nothing pending right now. Ask Master ji for the next suit.',
+rolePreviewTitle:'Prototype access preview',rolePreviewNote:'The role selector is for preview only. Owners and workers use verified Supabase email sessions, server checks and database policies; customer forms use private profile-bound links. A four-digit PIN only unlocks a trusted device.',
+accessMapTitle:'Who can access what',ownerAccessTitle:'Owner',workerAccessTitle:'Workshop worker / student',customerAccessTitle:'Customer form link',
+ownerAccessBody:'Only the three configured owner emails can manage this workshop: customer profiles, orders, team invitations, service prices, payments and approvals, reports, settings, backups and measurement-form sharing for existing customers. Their access is limited to Dress Valley.',
+workerAccessBody:'A worker sees only items assigned to their own account, the measurements needed for those items, and the production status they can update. They cannot browse customers or all orders, view finances, invite people, change prices or manage settings.',
+customerAccessBody:'Customers do not get a workshop account in this release. The owner selects an existing customer profile and shares its private form link. The link shows only requested size fields for that profile; the customer cannot browse the workshop or other profiles, and the owner reviews the response before it becomes measurement history.',
+customerFormTitle:'Private size request',customerFormIntro:'This preview represents the customer page opened from a private Dress Valley link. The owner must first select an existing customer profile and share a separate link for that person.',
+customerFormScope:'Only the size fields requested by the workshop are available here. The response is tied to one customer profile and stays pending until the owner reviews it.',
+customerFormLimit:'This is not a customer dashboard or a general sign-up page. A customer cannot search for profiles, open other orders, view workshop finances or change saved measurements directly.',
+customerFormFuture:'In the live app, each link will expire or be revocable and will stop working after its allowed submission. The owner can share it through WhatsApp.',
+customerLinkRulesTitle:'Private link rules',
+readyForOwner:'Your assigned work is ready. The owner handles customer handover and payment.',
 onlyOwnerDeliver:'✔ Ready. Master ji will hand it over.',language:'Language',installTitle:'Use it like a mobile app',
 installAndroid:'Android (Chrome): open the site → tap ⋮ menu → “Add to Home screen”.',installIos:'iPhone (Safari): open the site → tap Share → “Add to Home Screen”.',
 installNote:'A Dress Valley icon will show on the phone screen. Tap it and it opens like a normal app.',backup:'Backup',download:'Download backup file',reset:'Reset demo data',
 shopInfo:'Shop info',roadmap:'Ideas for next version',print:'Print',customerCopy:'CUSTOMER COPY',workerTag:'WORKER TAG — attach to cloth',
 thanks:'Please bring this slip when you come to collect.',orderNo:'Order #',noOrders:'No orders here.',paidUp:'Paid',due:'Due',
 role_master:'Karigar',role_student:'Student',total:'Total',teamHint:'Each karigar and student has his own screen. He sees only his own suits and taps one button when a step is done. You see the update here straight away.',
-viewAs:'Demo: switch view',created:'Created',st0:'Received',st1:'Cutting',st2:'Stitching',st3:'Kaaj & Button',st4:'Ready',st5:'Delivered',
+viewAs:'Demo: preview role',created:'Created',st0:'Received',st1:'Cutting',st2:'Stitching',st3:'Kaaj & Button',st4:'Ready',st5:'Delivered',
 t_sk:'Shalwar Kameez',t_kp:'Kurta Pajama',t_wc:'Waistcoat',t_ku:'Kurta only',t_alt:'Alteration',noResults:'No customer found. Check the spelling or number.',
 ordersOf:'Orders',measureFirst:'No measurements yet. Take them before cutting.',since:'Customer since',
 waMsg:'Assalam-o-Alaikum {name} sahab, your {n} suit(s) are ready (Order {id}). Remaining amount: Rs {bal}. You can collect any time. – {shop}',
-movedReady:'Marked Ready. Send the customer a WhatsApp.',moved:'Updated ✓',khataHint:'All bills and payments of this customer.',
+movedReady:'Marked ready. The owner can notify the customer.',moved:'Updated ✓',khataHint:'All bills and payments of this customer.',
 shopName:'Dress Valley',shopAddr:'Address: (shop address here)',protoNote:'Demo version — data is saved in this browser only. Download a backup now and then.',
 designs:'Designs',reports:'Reports',scanQR:'Scan QR',scanHint:'Hold the camera over the QR on the slip or card.',scanNo:'Camera scan does not work in this browser. Search by name, phone or code below.',
 openBtn:'Open',notFound:'No matching customer found.',qrHint:'Scan this QR or tell us the code to find your record.',address:'Address',wage:'Wage per suit (Rs)',
@@ -373,7 +393,7 @@ waRemind:'Assalam-o-Alaikum {name} sahab, your suit(s) (Order {id}) are ready si
 capWarn:'Already {n} suits due on this day (your limit is {cap}). Pick another day if possible.',capacity:'Suits you can finish per day',discount:'Discount',
 errPaidMore:'The customer has already paid more than this new bill.',advMethod:'Advance paid by',takeJob:'I will do this',ownerOnly:'Only the owner can do this.',
 udhaarOwner:'Only the owner can give a suit on udhaar. Please call him first.',callOwner:'Call owner',errFullPay:'Take the full Rs {bal}, or call the owner.',
-workerHello:'Owner is away? You can still add customers, take orders and hand over suits. Everything is saved with your name.',
+workerHello:'You see only work assigned to your own account and update its production steps. Customer lists, other orders, prices, payments, invitations and shop settings stay with the owner.',
 allOrders:'Track all orders',noActivity:'Nothing yet today.',discountHint:'Discount is only for the owner. It is not counted as income.',
 measSource:'Measured from',justNow:'just now',hoursAgo:'{n}h ago',minsAgo:'{n} min ago',
 active:'In progress',errName:'Please write the name.',errPhone:'Mobile number looks wrong. Write it like 0300-1234567.',
@@ -404,18 +424,29 @@ all:'سب',late:'لیٹ',moveTo:'آگے:',slip:'پرچی',sendReady:'واٹس ا
 lateBy:'{n} دن لیٹ',inDays:'{n} دن میں',suits:'سوٹ',type:'لباس کی قسم',qty:'سوٹ کی تعداد',price:'فی سوٹ قیمت (روپے)',
 deliveryDate:'ڈیلیوری کی تاریخ',assignTo:'کام کس کو دیں',urgent:'ارجنٹ',ownCloth:'کپڑا گاہک کا اپنا ہے',designNote:'ڈیزائن نوٹ (اختیاری)',
 customer:'گاہک',worker:'کاریگر',teamTitle:'ٹیم — کاریگر اور شاگرد',addWorker:'کاریگر شامل کریں',openWorkerView:'ان کی اسکرین کھولیں',activeJobs:'جاری کام',
-ownerView:'مالک',workerView:'کاریگر',loggedAs:'لاگ ان:',seeMeasure:'ناپ دیکھیں',noJobs:'ابھی کوئی کام نہیں۔ اگلے سوٹ کے لیے ماسٹر جی سے پوچھیں۔',
+ownerView:'مالک',workerView:'کاریگر',customerAccess:'گاہک کا لنک',loggedAs:'لاگ ان:',seeMeasure:'ناپ دیکھیں',noJobs:'ابھی کوئی کام نہیں۔ اگلے سوٹ کے لیے ماسٹر جی سے پوچھیں۔',
+rolePreviewTitle:'نمونہ رسائی کی وضاحت',rolePreviewNote:'یہ رول مینو صرف نمونہ دکھانے کے لیے ہے۔ مالکان اور کاریگر تصدیق شدہ Supabase ای میل، سرور چیکس اور ڈیٹابیس پالیسی استعمال کریں گے؛ گاہک کا فارم نجی پروفائل لنک سے کھلے گا۔ چار ہندسوں کا PIN صرف قابلِ اعتماد ڈیوائس کھولے گا۔',
+accessMapTitle:'کسے کیا رسائی ہے',ownerAccessTitle:'مالک',workerAccessTitle:'دکان کا کاریگر / شاگرد',customerAccessTitle:'گاہک کا فارم لنک',
+ownerAccessBody:'صرف تین مقررہ مالک ای میل اس دکان کے گاہک پروفائل، آرڈر، ٹیم کی دعوت، سروس قیمت، ادائیگی اور منظوری، رپورٹ، سیٹنگ، بیک اپ اور موجودہ گاہکوں کے ناپ فارم بھیج سکتے ہیں۔ رسائی صرف Dress Valley تک محدود ہے۔',
+workerAccessBody:'کاریگر صرف اپنے اکاؤنٹ کو دیے گئے کام، ان کے لیے ضروری ناپ اور کام کی حالت دیکھ سکتا ہے۔ وہ تمام گاہک یا آرڈر، مالی معلومات نہیں دیکھ سکتا، لوگوں کو دعوت نہیں دے سکتا، قیمت یا سیٹنگ نہیں بدل سکتا۔',
+customerAccessBody:'اس ریلیز میں گاہک کو ورکشاپ اکاؤنٹ نہیں ملے گا۔ مالک موجودہ گاہک پروفائل منتخب کر کے اس کا نجی فارم لنک بھیجے گا۔ لنک صرف اسی پروفائل کے مطلوبہ ناپ دکھائے گا؛ گاہک ورکشاپ یا دوسری پروفائلیں نہیں دیکھ سکتا، اور جواب ناپ کی تاریخ میں شامل ہونے سے پہلے مالک کی منظوری کا انتظار کرے گا۔',
+customerFormTitle:'نجی ناپ کا فارم',customerFormIntro:'یہ نمونہ Dress Valley کے نجی لنک سے کھلنے والا گاہک کا صفحہ دکھاتا ہے۔ پہلے مالک موجودہ گاہک پروفائل منتخب کرتا ہے، پھر اسی شخص کو الگ لنک بھیجتا ہے۔',
+customerFormScope:'یہاں صرف ورکشاپ کے مانگے گئے ناپ درج ہوں گے۔ جواب ایک ہی گاہک پروفائل سے منسلک ہو گا اور مالک کے جائزے تک زیرِ التوا رہے گا۔',
+customerFormLimit:'یہ گاہکوں کا ڈیش بورڈ یا عام سائن اپ صفحہ نہیں ہے۔ گاہک پروفائل تلاش نہیں کر سکتا، دوسرے آرڈر نہیں دیکھ سکتا، مالی معلومات تک نہیں جا سکتا یا محفوظ ناپ خود نہیں بدل سکتا۔',
+customerFormFuture:'لائیو ایپ میں ہر لنک کی میعاد ختم کی جا سکے گی یا اسے منسوخ کیا جا سکے گا، اور اجازت شدہ جمع کرانے کے بعد یہ بند ہو گا۔ مالک اسے WhatsApp پر بھیج سکے گا۔',
+customerLinkRulesTitle:'نجی لنک کی پابندیاں',
+readyForOwner:'آپ کا دیا گیا کام تیار ہے۔ گاہک کو دینا اور ادائیگی مالک سنبھالے گا۔',
 onlyOwnerDeliver:'✔ تیار ہے۔ ماسٹر جی گاہک کو دیں گے۔',language:'زبان',installTitle:'اسے موبائل ایپ کی طرح استعمال کریں',
 installAndroid:'اینڈرائیڈ (کروم): ویب سائٹ کھولیں ← ⋮ مینو دبائیں ← "ہوم اسکرین پر شامل کریں"',installIos:'آئی فون (سفاری): ویب سائٹ کھولیں ← شیئر دبائیں ← "Add to Home Screen"',
 installNote:'فون کی اسکرین پر ڈریس ویلی کا آئیکن آ جائے گا۔ اسے دبائیں تو یہ عام ایپ کی طرح کھلے گا۔',backup:'بیک اپ',download:'بیک اپ فائل ڈاؤن لوڈ کریں',reset:'ڈیمو ڈیٹا دوبارہ شروع',
 shopInfo:'دکان کی معلومات',roadmap:'اگلے ورژن کے آئیڈیاز',print:'پرنٹ',customerCopy:'گاہک کی کاپی',workerTag:'کاریگر ٹیگ — کپڑے کے ساتھ لگائیں',
 thanks:'سوٹ لینے آئیں تو یہ پرچی ساتھ لائیں۔',orderNo:'آرڈر نمبر',noOrders:'یہاں کوئی آرڈر نہیں۔',paidUp:'ادا شدہ',due:'باقی',
 role_master:'کاریگر',role_student:'شاگرد',total:'کل',teamHint:'ہر کاریگر اور شاگرد کی اپنی اسکرین ہے۔ وہ صرف اپنے سوٹ دیکھتا ہے اور ایک مرحلہ ختم ہونے پر ایک بٹن دباتا ہے۔ آپ کو یہاں فوراً پتا چل جاتا ہے۔',
-viewAs:'ڈیمو: اسکرین بدلیں',created:'بنایا گیا',st0:'موصول',st1:'کٹائی',st2:'سلائی',st3:'کاج بٹن',st4:'تیار',st5:'ڈیلیور',
+viewAs:'ڈیمو: رول دیکھیں',created:'بنایا گیا',st0:'موصول',st1:'کٹائی',st2:'سلائی',st3:'کاج بٹن',st4:'تیار',st5:'ڈیلیور',
 t_sk:'شلوار قمیض',t_kp:'کرتا پاجامہ',t_wc:'واسکٹ',t_ku:'صرف کرتا',t_alt:'آلٹریشن',noResults:'کوئی گاہک نہیں ملا۔ نام یا نمبر دوبارہ دیکھیں۔',
 ordersOf:'آرڈرز',measureFirst:'ابھی ناپ نہیں لیا۔ کٹائی سے پہلے ناپ لے لیں۔',since:'گاہک از',
 waMsg:'السلام علیکم {name} صاحب، آپ کے {n} سوٹ تیار ہیں (آرڈر {id})۔ باقی رقم: {bal} روپے۔ جب چاہیں آ کر لے جائیں۔ – {shop}',
-movedReady:'تیار ہو گیا۔ گاہک کو واٹس ایپ کر دیں۔',moved:'اپڈیٹ ہو گیا ✓',khataHint:'اس گاہک کے سارے بل اور وصولیاں۔',
+movedReady:'تیار ہے۔ مالک گاہک کو اطلاع دے سکتا ہے۔',moved:'اپڈیٹ ہو گیا ✓',khataHint:'اس گاہک کے سارے بل اور وصولیاں۔',
 shopName:'ڈریس ویلی',shopAddr:'پتہ: (دکان کا پتہ یہاں)',protoNote:'یہ ڈیمو ہے — ڈیٹا صرف اسی براؤزر میں محفوظ ہے۔ وقتاً فوقتاً بیک اپ ڈاؤن لوڈ کر لیں۔',
 designs:'ڈیزائن',reports:'رپورٹ',scanQR:'QR اسکین',scanHint:'کیمرہ پرچی یا کارڈ والے QR کے اوپر رکھیں۔',scanNo:'اس براؤزر میں کیمرہ اسکین نہیں چلتا۔ نیچے نام، فون یا کوڈ لکھ کر تلاش کریں۔',
 openBtn:'کھولیں',notFound:'کوئی گاہک نہیں ملا۔',qrHint:'یہ QR اسکین کریں یا کوڈ بتائیں، آپ کا ریکارڈ کھل جائے گا۔',address:'پتہ',wage:'فی سوٹ مزدوری (روپے)',
@@ -440,7 +471,7 @@ waRemind:'السلام علیکم {name} صاحب، آپ کے سوٹ (آرڈر {
 capWarn:'اس دن پہلے ہی {n} سوٹ دینے ہیں (آپ کی حد {cap} ہے)۔ ہو سکے تو کوئی اور دن رکھیں۔',capacity:'روزانہ کتنے سوٹ تیار ہو سکتے ہیں',discount:'رعایت',
 errPaidMore:'گاہک اس نئے بل سے زیادہ رقم پہلے ہی دے چکا ہے۔',advMethod:'ایڈوانس کیسے دیا',takeJob:'یہ کام میں کروں گا',ownerOnly:'یہ صرف مالک کر سکتا ہے۔',
 udhaarOwner:'ادھار پر سوٹ صرف مالک دے سکتا ہے۔ پہلے انہیں کال کریں۔',callOwner:'مالک کو کال کریں',errFullPay:'پوری رقم {bal} روپے لیں، یا مالک کو کال کریں۔',
-workerHello:'مالک دکان پر نہیں؟ آپ پھر بھی گاہک شامل کر سکتے ہیں، آرڈر لے سکتے ہیں اور سوٹ دے سکتے ہیں۔ ہر کام آپ کے نام سے محفوظ ہوتا ہے۔',
+workerHello:'آپ صرف اپنے اکاؤنٹ کو دیے گئے کام دیکھ سکتے ہیں اور ان کے مرحلے اپڈیٹ کر سکتے ہیں۔ گاہکوں کی فہرست، دوسرے آرڈر، قیمت، ادائیگی، دعوت اور دکان کی سیٹنگ مالک کے پاس رہتی ہے۔',
 allOrders:'سارے آرڈر دیکھیں',noActivity:'آج ابھی کچھ نہیں ہوا۔',discountHint:'رعایت صرف مالک دے سکتا ہے۔ یہ آمدنی میں شامل نہیں ہوتی۔',
 measSource:'ناپ کس سے لیا',justNow:'ابھی',hoursAgo:'{n} گھنٹے پہلے',minsAgo:'{n} منٹ پہلے',
 active:'جاری',errName:'نام لکھیں۔',errPhone:'موبائل نمبر درست نہیں۔ ایسے لکھیں: 0300-1234567',
@@ -577,6 +608,10 @@ function fmtPhone(p){const d=normPhone(p);return /^03\d{9}$/.test(d)?d.slice(0,4
 function sameM(a,b){const k=o=>JSON.stringify(Object.keys(o||{}).sort().map(x=>[x,Array.isArray(o[x])?[...o[x]].sort():o[x]]));return k(a)===k(b)}
 function showErr(id,msg,field){const e=document.getElementById(id);if(e)e.innerHTML=msg;document.querySelectorAll('.sheet .bad').forEach(x=>x.classList.remove('bad'));if(field){const f=document.getElementById(field);if(f){f.classList.add('bad');f.focus()}}return false}
 const isOwner=()=>S.role==='owner';
+const isWorker=()=>S.role==='worker';
+const isCustomerLink=()=>S.role==='customer';
+const isAssignedWorkerOrder=o=>isWorker()&&o&&o.wid===S.wid&&o.st<5;
+const requireOwner=()=>{if(isOwner())return true;toast(t('ownerOnly'));return false};
 const me=()=>isOwner()?'owner':S.wid;
 function byName(by){return !by||by==='owner'?t('ownerView'):(worker(by)?nm(worker(by).name):'—')}
 function addLog(kind,ref,amt){S.db.log=S.db.log||[];S.db.log.unshift({at:new Date().toISOString(),by:me(),kind,ref,amt:amt||0});if(S.db.log.length>300)S.db.log.length=300}
@@ -585,12 +620,13 @@ function pendingItems(){const L=[];
  S.db.payments.forEach(p=>{if(p.pending)L.push({k:'pay',ref:p.pid,by:p.by,amt:p.amt,m:p.method,cid:p.cid})});
  S.db.orders.forEach(o=>{if(o.advPending)L.push({k:'adv',ref:o.id,by:o.advBy,amt:o.adv,m:o.advMethod||'Cash',cid:o.cid});if(o.udhaarPending)L.push({k:'udh',ref:o.id,by:o.deliveredBy,amt:o.udhaarAmt||0,cid:o.cid})});
  return L}
-function okItem(k,ref,silent){if(k==='pay'){const p=S.db.payments.find(x=>x.pid===ref);if(p)p.pending=false}else{const o=S.db.orders.find(x=>x.id===ref);if(o){if(k==='adv')o.advPending=false;else o.udhaarPending=false}}if(!silent){persist();render();toast(t('okDone'))}}
+function okItem(k,ref,silent){if(!requireOwner())return;if(k==='pay'){const p=S.db.payments.find(x=>x.pid===ref);if(p)p.pending=false}else{const o=S.db.orders.find(x=>x.id===ref);if(o){if(k==='adv')o.advPending=false;else o.udhaarPending=false}}if(!silent){persist();render();toast(t('okDone'))}}
 function rejItem(k,ref){
+ if(!requireOwner())return;
  if(k==='pay')S.db.payments=S.db.payments.filter(x=>x.pid!==ref);
  else{const o=S.db.orders.find(x=>x.id===ref);if(o){if(k==='adv'){o.adv=0;o.advPending=false}else{o.udhaarPending=false;o.st=4;o.deliveredBy=null}}}
  persist();closeM();render();toast(t('rejected'))}
-function okAll(){pendingItems().forEach(i=>okItem(i.k,i.ref,true));persist();render();toast(t('okDone'))}
+function okAll(){if(!requireOwner())return;pendingItems().forEach(i=>okItem(i.k,i.ref,true));persist();render();toast(t('okDone'))}
 function pendingCard(){const L=pendingItems();if(!L.length)return '';
  return `<h2>⏳ ${t('needOk')} <span class="badge red num">${L.length}</span></h2><div class="card"><div class="muted" style="margin-bottom:6px">${t('needOkHint')}</div>
  ${L.map(i=>{const c=cust(i.cid),nmC=c?esc(nm(c.name)):'—',amt=Math.round(i.amt).toLocaleString('en-PK');
@@ -599,7 +635,7 @@ function pendingCard(){const L=pendingItems();if(!L.length)return '';
  ${L.length>1?`<button class="btn sm" style="margin-top:8px" onclick="okAll()">✔✔ ${t('confirmAll')}</button>`:''}</div>`}
 function rejItem_pay(r){rejItem('pay',r)}function rejItem_adv(r){rejItem('adv',r)}function rejItem_udh(r){rejItem('udh',r)}
 function cashWith(wid){return S.db.payments.filter(p=>p.by===wid&&p.method==='Cash'&&!p.settled).reduce((a,p)=>a+p.amt,0)+S.db.orders.filter(o=>o.advBy===wid&&o.advMethod==='Cash'&&!o.advSettled&&o.adv>0).reduce((a,o)=>a+o.adv,0)}
-function settleCash(wid){S.db.payments.forEach(p=>{if(p.by===wid&&p.method==='Cash')p.settled=true});S.db.orders.forEach(o=>{if(o.advBy===wid)o.advSettled=true});persist();render();toast(t('cashSettled',{name:byName(wid)}))}
+function settleCash(wid){if(!requireOwner())return;S.db.payments.forEach(p=>{if(p.by===wid&&p.method==='Cash')p.settled=true});S.db.orders.forEach(o=>{if(o.advBy===wid)o.advSettled=true});persist();render();toast(t('cashSettled',{name:byName(wid)}))}
 function dueOnDay(day,except){return S.db.orders.filter(o=>o.st<5&&o.due===day&&o.id!==except).reduce((a,o)=>a+o.qty,0)}
 const isIncome=p=>p.method!=='Discount'&&!p.pending;
 const payMethods=()=>['Cash','JazzCash','EasyPaisa','Bank'];
@@ -646,10 +682,11 @@ function render(){
  document.documentElement.dir=U()?'rtl':'ltr';
  renderTop();renderNav();
  const ownerViews={home:vHome,customers:vCustomers,customer:vCustomer,orders:vOrders,team:vTeam,more:vMore,designs:vDesigns,reports:vReports};
- const workerViews={home:vWorker,customers:vCustomers,customer:vCustomer,orders:vOrders,more:vMore};
- const map=isOwner()?ownerViews:workerViews;
+ const workerViews={home:vWorker,more:vMore};
+ const customerViews={home:vCustomerFormPreview};
+ const map=isOwner()?ownerViews:isWorker()?workerViews:customerViews;
  const v=(map[S.view]||map.home)();
- const m=document.getElementById('main');m.classList.toggle('anim',!!S.anim);m.innerHTML=v;S.anim=false;
+ const m=document.getElementById('main');m.classList.toggle('anim',!!S.anim);m.innerHTML=`<aside class="role-notice" role="note"><strong>ⓘ ${t('rolePreviewTitle')}</strong><span>${t('rolePreviewNote')}</span></aside>${v}`;S.anim=false;
 }
 function renderTop(){
  document.getElementById('top').innerHTML=`
@@ -658,28 +695,55 @@ function renderTop(){
   <select class="rolesel" title="${t('viewAs')}" onchange="setRole(this.value)">
    <option value="owner" ${S.role==='owner'?'selected':''}>👑 ${t('ownerView')}</option>
    <option value="worker" ${S.role==='worker'?'selected':''}>🧵 ${t('workerView')}</option>
+   <option value="customer" ${S.role==='customer'?'selected':''}>👤 ${t('customerAccess')}</option>
   </select>
   <div class="lang"><button class="${!U()?'on':''}" onclick="setLang('en')">EN</button><button class="ur ${U()?'on':''}" onclick="setLang('ur')">اردو</button></div>
  </div>`;
 }
 function renderNav(){
- const cur=S.view==='customer'?'customers':(!isOwner()&&S.view==='home'?'myWork':S.view);
+ const cur=S.view==='customer'?'customers':(isWorker()&&S.view==='home'?'myWork':S.view);
  const pc=isOwner()?pendingItems().length:0;
  const btn=k=>`<button class="${cur===k?'on':''}" style="position:relative" onclick="go('${k==='myWork'?'home':k}')">${svg(k)}<span>${t(k)}</span>${k==='home'&&pc?`<i class="dot">${pc}</i>`:''}</button>`;
  if(isOwner()){
+  document.getElementById('side').style.display='';document.getElementById('bottom').style.display='';
   const groups=[['navMain',['home','customers','orders']],['navWorkshop',['designs','team']],['navFinance',['reports','more']]];
   document.getElementById('side').innerHTML=groups.map(([g,ks])=>`<div class="nav-sec">${t(g)}</div>${ks.map(btn).join('')}`).join('');
+  document.getElementById('bottom').innerHTML=['home','customers','orders','designs','more'].map(btn).join('');
+ }else if(isWorker()){
+  document.getElementById('side').style.display='';document.getElementById('bottom').style.display='';
+  document.getElementById('side').innerHTML=['myWork','more'].map(btn).join('');
+  document.getElementById('bottom').innerHTML=['myWork','more'].map(btn).join('');
  }else{
-  document.getElementById('side').innerHTML=['myWork','customers','orders','more'].map(btn).join('');
+  document.getElementById('side').style.display='none';document.getElementById('bottom').style.display='none';
+  document.getElementById('side').innerHTML='';
+  document.getElementById('bottom').innerHTML='';
  }
- const bot=isOwner()?['home','customers','orders','designs','more']:['myWork','customers','orders','more'];
- document.getElementById('bottom').innerHTML=bot.map(btn).join('');
 }
 function leaveOk(){if(S.mDirty&&!confirm(t('unsaved')))return false;S.mDirty=false;return true}
-function go(v){if(!leaveOk())return;S.view=v;S.anim=true;render();window.scrollTo(0,0)}
+function go(v){
+ const allowed=isOwner()?['home','customers','customer','orders','team','more','designs','reports']:isWorker()?['home','more']:['home'];
+ if(!allowed.includes(v)){toast(t('ownerOnly'));return}
+ if(!leaveOk())return;S.view=v;S.anim=true;render();window.scrollTo(0,0)
+}
 function setLang(l){S.lang=l;try{localStorage.setItem(KEY+'_lang',l)}catch(e){}render()}
-function setRole(r){if(!leaveOk()){renderTop();return}S.role=r;S.view='home';S.anim=true;render()}
-function openCust(id){if(!leaveOk())return;S.cid=id;S.ctab='m';S.view='customer';S.anim=true;render();window.scrollTo(0,0)}
+function setRole(r){if(!['owner','worker','customer'].includes(r))return;if(!leaveOk()){renderTop();return}S.role=r;S.view='home';S.anim=true;render()}
+function openCust(id){if(!isOwner()){toast(t('ownerOnly'));return}if(!leaveOk())return;S.cid=id;S.ctab='m';S.view='customer';S.anim=true;render();window.scrollTo(0,0)}
+
+function roleAccessMap(){
+ return `<section class="card more-sec"><h2>${t('accessMapTitle')}</h2><div class="access-grid">
+  <article class="access-card"><h3>👑 ${t('ownerAccessTitle')}</h3><p class="muted">${t('ownerAccessBody')}</p></article>
+  <article class="access-card"><h3>🧵 ${t('workerAccessTitle')}</h3><p class="muted">${t('workerAccessBody')}</p></article>
+  <article class="access-card"><h3>📏 ${t('customerAccessTitle')}</h3><p class="muted">${t('customerAccessBody')}</p></article>
+ </div></section>`;
+}
+function vCustomerFormPreview(){
+ return `<div class="customer-access"><div class="card">
+  <div class="head"><div><span class="badge" style="background:#e9f1fb;color:#24518a">🔒 ${t('customerAccessTitle')}</span><h1 style="margin-top:8px">${t('customerFormTitle')}</h1></div></div>
+  <p>${t('customerFormIntro')}</p>
+  <div class="access-card" style="margin-top:14px"><h3>📏 ${t('customerFormScope')}</h3><p class="muted">${t('customerFormLimit')}</p></div>
+  <div class="access-card" style="margin-top:10px"><h3>🔗 ${t('customerLinkRulesTitle')}</h3><p class="muted">${t('customerFormFuture')}</p></div>
+ </div></div>`;
+}
 
 /* ---------- HOME ---------- */
 function vHome(){
@@ -794,7 +858,7 @@ function orderCard(o){
    ${o.st===4?`<a class="btn sm wa" target="_blank" rel="noopener" href="${waLink(c.phone,msg)}">💬 ${t('sendReady')}</a>`:''}
   </div></div>`;
 }
-function takeJob(id){const o=S.db.orders.find(x=>x.id===id);if(!o||o.wid)return;o.wid=S.wid;persist();render();toast(t('saved'))}
+function takeJob(id){if(!requireOwner())return;const o=S.db.orders.find(x=>x.id===id);if(!o||o.wid)return;o.wid=S.wid;persist();render();toast(t('saved'))}
 function vOrders(){
  const os=S.db.orders;
  const isLate=o=>o.st<4&&days(o.due)<0;
@@ -812,23 +876,23 @@ function vOrders(){
 }
 function advance(id){
  const o=S.db.orders.find(x=>x.id===id);if(!o||o.st>=5)return;
- if(!isOwner()&&o.st<4&&o.wid!==S.wid)return toast(t('ownerOnly'));
+ if(!isOwner()&&(!isAssignedWorkerOrder(o)||o.st>=4))return toast(t('ownerOnly'));
  if(o.st===4){const b=bal(o.cid);if(b>0)return mDeliver(id);return finishDeliver(id)}
  o.st++;persist();render();flash(id);toast(o.st===4?t('movedReady'):t('moved'));
 }
 function flash(id){const el=document.getElementById('oc-'+id)||document.getElementById('job-'+id);if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
 function back(id){
  const o=S.db.orders.find(x=>x.id===id);if(!o||o.st<=0)return;
- if(!isOwner()&&(o.st>4||o.wid!==S.wid))return toast(t('ownerOnly'));
+ if(!isOwner()&&(!isAssignedWorkerOrder(o)||o.st>=4))return toast(t('ownerOnly'));
  o.st--;persist();render();flash(id);toast(t('undone',{st:t('st'+o.st)}));
 }
-function mDeliver(oid){const o=S.db.orders.find(x=>x.id===oid),c=cust(o.cid),b=bal(o.cid);
+function mDeliver(oid){if(!requireOwner())return;const o=S.db.orders.find(x=>x.id===oid),c=cust(o.cid),b=bal(o.cid);
  modal(`<h2>🤝 ${t('deliverTitle')}</h2><div class="total" style="margin-bottom:12px;font-weight:500"><span>${t('deliverDue',{name:esc(nm(c.name)),bal:Math.round(b).toLocaleString('en-PK')})}</span></div>
  <div style="display:grid;gap:8px"><button class="btn gold" onclick="mPay('${c.id}','${oid}')">💵 ${t('recvDeliver')}</button>
  <button class="btn ghost" onclick="finishDeliver('${oid}')">${isOwner()?t('deliverUdhaar'):'⏳ '+t('udhaarWorker')}</button>
  ${!isOwner()&&okPhone((S.db.settings||{}).phone)?`<a class="btn ghost" href="tel:${normPhone(S.db.settings.phone)}">📞 ${t('callOwner')}</a>`:''}
  <button class="btn ghost" onclick="closeM()">${t('cancel')}</button></div>`)}
-function finishDeliver(oid){const o=S.db.orders.find(x=>x.id===oid);if(!o)return;o.st=5;o.deliveredBy=me();{const left=bal(o.cid);if(!isOwner()&&left>0){o.udhaarPending=true;o.udhaarAmt=left}}addLog('deliver',o.id);persist();closeM();render();toast(t('delivered'))}
+function finishDeliver(oid){if(!requireOwner())return;const o=S.db.orders.find(x=>x.id===oid);if(!o)return;o.st=5;o.deliveredBy=me();addLog('deliver',o.id);persist();closeM();render();toast(t('delivered'))}
 
 /* ---------- CUSTOMERS ---------- */
 function vCustomers(){
@@ -896,6 +960,7 @@ function pick(el){
  if(!was)el.classList.add('on');
 }
 function saveMeasure(){
+ if(!requireOwner())return;
  const c=cust(S.cid),m={},f=document.getElementById('mform');let bad=null;
  f.querySelectorAll('input[data-k]').forEach(i=>{i.classList.remove('bad');if(i.value==='')return;const v=+i.value,k=i.dataset.k;
   const ok=k==='sideN'?(Number.isInteger(v)&&v>=0&&v<=6):(isFinite(v)&&v>0&&v<=80);
@@ -959,7 +1024,6 @@ function vWorker(){
  const w=worker(S.wid)||S.db.workers[0];if(!w)return `<div class="empty card">${t('noJobs')}</div>`;
  S.wid=w.id;
  const jobs=S.db.orders.filter(o=>o.wid===w.id&&o.st<5).sort((a,b)=>(b.urgent-a.urgent)||a.due.localeCompare(b.due));
- const free=S.db.orders.filter(o=>!o.wid&&o.st<4);
  const job=o=>{const c=cust(o.cid);if(!c)return '';const dl=dueLabel(o);
   return `<div class="job" id="job-${o.id}" ${o.urgent?'style="border:2px solid var(--red)"':''}>
    <div class="otop"><span class="id" style="font-size:14px">${o.id}</span>${o.urgent?`<span class="badge red">${t('urgent')}</span>`:''}<span class="sp"></span><span class="due ${dl.cls}">${fdate(o.due)} · ${dl.txt}</span></div>
@@ -967,22 +1031,13 @@ function vWorker(){
    <div class="muted">${t('customer')}: ${esc(nm(c.name))} <span class="id">${c.id}</span>${o.note?' · '+esc(o.note):''}</div>
    <div class="stbig" style="background:${ST_BG[o.st]};color:${ST_C[o.st]}">${t('st'+o.st)}</div>
    <div class="steps">${[0,1,2,3,4,5].map(i=>`<i class="${i<=o.st?'on':''}"></i>`).join('')}</div>
-   <div class="chips" style="margin:8px 0"><button class="btn sm ghost" onclick="mMeasureView('${c.id}')">📏 ${t('seeMeasure')}</button><button class="btn sm ghost" onclick="mSlip('${o.id}')">🧾 ${t('slip')}</button>${o.st>0?`<button class="btn sm ghost" onclick="back('${o.id}')">↩ ${t('undo')}</button>`:''}</div>
-   ${o.wid===w.id||o.st===4?`<button class="btn big ${o.st===4?'':'gold'}" onclick="advance('${o.id}')">✔ ${t('moveTo')} ${t('st'+(o.st+1))} ${arrow()}</button>`:`<button class="btn big gold" onclick="takeJob('${o.id}')">✋ ${t('takeJob')}</button>`}
+   <div class="chips" style="margin:8px 0"><button class="btn sm ghost" onclick="mMeasureView('${c.id}')">📏 ${t('seeMeasure')}</button>${o.st>0&&o.st<4?`<button class="btn sm ghost" onclick="back('${o.id}')">↩ ${t('undo')}</button>`:''}</div>
+   ${o.st<4?`<button class="btn big gold" onclick="advance('${o.id}')">✔ ${t('moveTo')} ${t('st'+(o.st+1))} ${arrow()}</button>`:`<div class="whello">${t('readyForOwner')}</div>`}
   </div>`};
- return `<div class="wbar"><div>${t('loggedAs')} <b>${esc(nm(w.name))}</b> · ${t('role_'+w.role)}</div>
-  <select onchange="S.wid=this.value;S.anim=true;render()">${S.db.workers.map(x=>`<option value="${x.id}" ${x.id===w.id?'selected':''}>${esc(nm(x.name))}</option>`).join('')}</select></div>
+ return `<div class="wbar"><div>${t('loggedAs')} <b>${esc(nm(w.name))}</b> · ${t('role_'+w.role)}</div></div>
  <div class="whello">🙋 ${t('workerHello')}</div>
- <div class="search">${svg('search',18)}<input placeholder="${t('searchPh')}" onkeydown="if(event.key==='Enter'){S.q=this.value;go('customers')}"></div>
- <div class="quick" style="margin-bottom:6px">
-  <button class="btn gold" onclick="mCustomer()">＋ ${t('newCustomer')}</button>
-  <button class="btn" onclick="mOrder()">＋ ${t('newOrder')}</button>
-  <button class="btn ghost" onclick="mScan()">${svg('qr',20)} ${t('scanQR')}</button>
-  <button class="btn ghost" onclick="S.filter='all';go('orders')">📋 ${t('allOrders')}</button>
- </div>
  <h2>${t('myWork')} <span class="muted num">(${jobs.length})</span></h2>
- <div>${jobs.map(job).join('')||`<div class="empty card">${t('noJobs')}</div>`}</div>
- ${free.length?`<h2>✋ ${t('unassigned').replace(/—/g,'').trim()} <span class="muted num">(${free.length})</span></h2><div>${free.map(job).join('')}</div>`:''}`;
+ <div>${jobs.map(job).join('')||`<div class="empty card">${t('noJobs')}</div>`}</div>`;
 }
 
 /* ---------- MORE ---------- */
@@ -990,6 +1045,7 @@ function vMore(){
  const st=S.db.settings||{};
  return `<h1 style="margin-bottom:14px">${t('more')}</h1>
  ${S.role==='owner'?`<div class="tilesNav"><button onclick="go('team')">${svg('team',26)} ${t('team')}</button><button onclick="go('reports')">${svg('reports',26)} ${t('reports')}</button></div>`:''}
+ ${roleAccessMap()}
  <div class="card more-sec"><h3>🌐 ${t('language')}</h3><div class="chips"><button class="chip ${!U()?'on':''}" onclick="setLang('en')">English</button><button class="chip ${U()?'on':''}" style="font-family:'Noto Nastaliq Urdu'" onclick="setLang('ur')">اردو</button></div></div>
  <div class="card more-sec"><h3>📱 ${t('installTitle')}</h3><ol class="steps-install"><li>${t('installAndroid')}</li><li>${t('installIos')}</li></ol><div class="muted" style="margin-top:6px">${t('installNote')}</div></div>
  ${S.role==='owner'?`<div class="card more-sec"><h3>⚙️ ${t('settings')}</h3>
@@ -1001,11 +1057,11 @@ function vMore(){
   ${fld(t('iban'),`<input id="aI" maxlength="34" style="text-transform:uppercase" placeholder="PK36SCBL0000001123456702" value="${esc((st.acc||{}).iban||'')}">`)}
   <button class="btn sm gold" onclick="saveSettings()">${t('save')}</button></div>`:''}
  <div class="card more-sec"><h3>🏪 ${t('shopInfo')}</h3><div style="display:flex;gap:12px;align-items:center">${LOGO(54)}<div><b>${esc(st.shop||t('shopName'))}</b><div class="muted">${esc(st.address||'')} · <span class="num">${esc(st.phone||'')}</span></div><div class="muted">facebook.com/DressValley</div></div></div></div>
- <div class="card more-sec"><h3>💾 ${t('backup')}</h3><div class="chips"><button class="btn sm" onclick="backup()">⬇ ${t('download')}</button>${isOwner()?`<label class="btn sm ghost">⬆ ${t('restore')}<input type="file" accept=".json,application/json" hidden onchange="restoreFile(this)"></label><button class="btn sm ghost" onclick="mConfirm('resetDemo','x','','${t('reset')}')">↺ ${t('reset')}</button>`:''}</div><div class="muted" style="margin-top:8px">${t('protoNote')}</div></div>
+ ${isOwner()?`<div class="card more-sec"><h3>💾 ${t('backup')}</h3><div class="chips"><button class="btn sm" onclick="backup()">⬇ ${t('download')}</button><label class="btn sm ghost">⬆ ${t('restore')}<input type="file" accept=".json,application/json" hidden onchange="restoreFile(this)"></label><button class="btn sm ghost" onclick="mConfirm('resetDemo','x','','${t('reset')}')">↺ ${t('reset')}</button></div><div class="muted" style="margin-top:8px">${t('protoNote')}</div></div>`:''}
  <div class="card more-sec"><h3>🚀 ${t('roadmap')}</h3><ul class="roadmap">${t('roadmapItems').map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 }
-function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.db,null,2)],{type:'application/json'}));a.download='dress-valley-backup-'+iso(new Date())+'.json';a.click()}
-function resetDemo(){S.db=demo();persist();closeM();S.view='home';render();toast('✓')}
+function backup(){if(!requireOwner())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.db,null,2)],{type:'application/json'}));a.download='dress-valley-backup-'+iso(new Date())+'.json';a.click()}
+function resetDemo(){if(!requireOwner())return;S.db=demo();persist();closeM();S.view='home';render();toast('✓')}
 
 /* ============ MODALS ============ */
 function modal(html){document.getElementById('modal').innerHTML=`<div class="overlay" onclick="if(event.target===this)closeM()"><div class="sheet">${html}</div></div>`}
@@ -1013,6 +1069,7 @@ function closeM(){stopScan();document.getElementById('modal').innerHTML=''}
 const fld=(lab,inner)=>`<div class="f"><label>${lab}</label>${inner}</div>`;
 
 function mCustomer(id){
+ if(!requireOwner())return;
  const c=id?cust(id):null;
  const hm=c&&c.height?String(c.height).match(/(\d)\D+(\d{1,2})/):null;
  modal(`<h2>${c?'✏️ '+t('edit'):'＋ '+t('newCustomer')}</h2>
@@ -1028,6 +1085,7 @@ function mCustomer(id){
  setTimeout(()=>document.getElementById('cName')?.focus(),50);
 }
 function saveCustomer(id,force){
+ if(!requireOwner())return;
  const v=x=>(document.getElementById(x)?.value||'').trim();
  const name=v('cName').replace(/\s+/g,' '),phone=normPhone(v('cPhone')),w=v('cW'),card=v('cCard');
  if(name.length<2)return showErr('cErr',t('errName'),'cName');
@@ -1047,6 +1105,7 @@ function saveCustomer(id,force){
 }
 
 function mOrder(cid,did,oid){
+ if(!requireOwner())return;
  if(!S.db.customers.length){toast(t('noCustYet'));return mCustomer()}
  const o=oid?S.db.orders.find(x=>x.id===oid):null;
  const dz=did?design(did):(o&&o.designId?design(o.designId):null);
@@ -1074,6 +1133,7 @@ function oDesign(){const d=design(document.getElementById('oDs').value);if(!d)re
 function oCalc(){const q=+document.getElementById('oQ').value||0,p=+document.getElementById('oP').value||0,a=+document.getElementById('oA').value||0,r=q*p-a;
  document.getElementById('oTot').innerHTML=`<span>${t('total')}: ${money(q*p)}</span><span ${r<0?'style="color:var(--red)"':''}>${t('remaining')}: ${money(r)}</span>`}
 function saveOrder(oid){
+ if(!requireOwner())return;
  const g=x=>document.getElementById(x),old=oid?S.db.orders.find(x=>x.id===oid):null;
  const qty=+g('oQ').value,price=+g('oP').value,adv=g('oA').value===''?0:+g('oA').value,due=g('oD').value,type=g('oT').value;
  if(!Number.isInteger(qty)||qty<1||qty>50)return showErr('oErr',t('errQty'),'oQ');
@@ -1093,6 +1153,7 @@ function saveOrder(oid){
 }
 
 function mPay(cid,oid){
+ if(!requireOwner())return;
  const b=bal(cid);
  if(b<=0){toast(t('nothingDue'));if(oid)finishDeliver(oid);return}
  modal(`<h2>💵 ${t('addPayment')}</h2>
@@ -1104,6 +1165,7 @@ function mPay(cid,oid){
  <div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="savePay('${cid}'${oid?`,'${oid}'`:''})">${oid?t('recvDeliver'):t('save')}</button></div>`);
 }
 function savePay(cid,oid){
+ if(!requireOwner())return;
  const raw=document.getElementById('pA').value,a=+raw,b=bal(cid);
  if(raw===''||!(a>0))return showErr('pErr',t('errAmt'),'pA');
  if(a>b)return showErr('pErr',t('errAmtMore',{bal:Math.round(b).toLocaleString('en-PK')}),'pA');
@@ -1116,6 +1178,7 @@ function savePay(cid,oid){
 }
 
 function mWorker(id){
+ if(!requireOwner())return;
  const w=id?worker(id):null;
  modal(`<h2>${w?'✏️ '+t('editWorker'):'＋ '+t('addWorker')}</h2>
  ${fld(t('name')+' *',`<input id="wN" maxlength="40" value="${w?esc(nm(w.name)):''}">`)}
@@ -1126,6 +1189,7 @@ function mWorker(id){
  <div class="mbtns">${w?`<button class="btn red" style="margin-inline-end:auto" onclick="tryDelWorker('${w.id}')">🗑 ${t('delete')}</button>`:''}<button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="saveWorker(${w?`'${w.id}'`:''})">${t('save')}</button></div>`);
 }
 function saveWorker(id){
+ if(!requireOwner())return;
  const g=x=>document.getElementById(x),n=g('wN').value.trim(),ph=g('wP').value.trim(),wg=g('wG').value===''?0:+g('wG').value;
  if(n.length<2)return showErr('wErr',t('errName'),'wN');
  if(ph&&!okPhone(ph))return showErr('wErr',t('errPhone'),'wP');
@@ -1134,7 +1198,7 @@ function saveWorker(id){
  if(id)Object.assign(worker(id),data);else S.db.workers.push({id:'W'+Date.now(),...data});
  persist();closeM();render();toast(t('saved'));
 }
-function tryDelWorker(id){const w=worker(id),n=S.db.orders.filter(o=>o.wid===id&&o.st<5).length;
+function tryDelWorker(id){if(!requireOwner())return;const w=worker(id),n=S.db.orders.filter(o=>o.wid===id&&o.st<5).length;
  if(n)return showErr('wErr',t('workerBusy',{name:esc(nm(w.name)),n}));mConfirm('delWorker',id)}
 
 const CM_ICON=(s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0f1b33"/><path d="M16 7.5 11.2 4.8 6 7.8v8.4l5.2 3 4.8-2.7" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m11.5 9.8 2.2 2.2-2.2 2.2M14.8 9.8 17 12l-2.2 2.2" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.2" cy="18.2" r="3.2" fill="#f59e0b"/><rect x="16.9" y="17.2" width="2.6" height="2" rx=".4" fill="#fff"/></svg>`;
@@ -1142,13 +1206,17 @@ const devCredit=()=>`<div class="dev-credit"><a href="https://codingmoves.com/" 
 
 function mMeasureView(cid,printable){
  const c=cust(cid);
+ if(!c)return;
+ if(isWorker()&&!S.db.orders.some(o=>o.cid===cid&&isAssignedWorkerOrder(o)))return toast(t('ownerOnly'));
+ if(isCustomerLink())return toast(t('ownerOnly'));
  modal(`<div id="printArea"><div class="slip"><div class="sh"><div style="display:flex;gap:8px;align-items:center">${LOGO(36)}<b style="font-family:Fraunces">Dress Valley</b></div><div class="qrbox">${qr(c.id)}</div></div>
- <div><span class="id">${c.id}</span> <b>${esc(nm(c.name))}</b> · <span class="num">${esc(fmtPhone(c.phone))}</span> · ${t('height')}: <span class="num">${esc(c.height||'—')}</span> · ${t('weight')}: <span class="num">${c.weight||'—'}</span> ${t('kg')}</div>
+ <div><span class="id">${c.id}</span> <b>${esc(nm(c.name))}</b>${isOwner()?` · <span class="num">${esc(fmtPhone(c.phone))}</span>`:''} · ${t('height')}: <span class="num">${esc(c.height||'—')}</span> · ${t('weight')}: <span class="num">${c.weight||'—'}</span> ${t('kg')}</div>
  ${measureSummary(c)}${printable?devCredit():''}</div></div>
  <div class="mbtns noprint">${printable?`<button class="btn ghost" onclick="window.print()">🖨 ${t('print')}</button>`:''}<button class="btn" onclick="closeM()">${t('close')}</button></div>`);
 }
 
 function mSlip(oid){
+ if(!requireOwner())return;
  const o=S.db.orders.find(x=>x.id===oid),c=cust(o.cid),w=worker(o.wid);
  const st=S.db.settings||{};
  const head=`<div class="sh"><div style="display:flex;gap:8px;align-items:center">${LOGO(36)}<div><b style="font-family:Fraunces;font-size:17px">${esc(st.shop||'Dress Valley')}</b><div class="muted" style="font-size:11px">${esc(st.address||'')} · <span class="num">${esc(st.phone||'')}</span></div></div></div><div style="text-align:end"><div class="id" style="font-size:15px">${o.id}</div></div></div>`;
@@ -1367,12 +1435,14 @@ function mDesignView(id){const d=design(id);if(!isOwner())return;
  <h2 style="margin-top:12px">${esc(nm(d.name))}</h2><div class="muted">${t('t_'+d.type)}</div><div class="total" style="margin-top:8px"><span>${t('price')}</span><span>${money(d.price)}</span></div>
  <div class="mbtns"><button class="btn red sm" style="margin-inline-end:auto" onclick="mConfirm('delDesign','${d.id}')">🗑 ${t('delete')}</button><button class="btn ghost" onclick="closeM()">${t('close')}</button><button class="btn gold" onclick="closeM();mOrder(null,'${d.id}')">${t('useInOrder')}</button></div>`)}
 function mDesign(){
+ if(!requireOwner())return;
  modal(`<h2>＋ ${t('addDesign')}</h2>
  ${fld(t('designName'),`<input id="dN">`)}
  <div class="f2">${fld(t('type'),`<select id="dT">${TYPES.map(k=>`<option value="${k}">${t('t_'+k)}</option>`).join('')}</select>`)}${fld(t('price'),`<input id="dP" type="number" value="2500">`)}</div>
  ${fld(t('photo'),`<input id="dI" type="file" accept="image/*">`)}
  <div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="saveDesign()">${t('save')}</button></div>`)}
 function saveDesign(){
+ if(!requireOwner())return;
  const n=document.getElementById('dN').value.trim(),pr=+document.getElementById('dP').value;
  if(!n||!(pr>0)||pr>1000000){document.getElementById('dN').classList.toggle('bad',!n);document.getElementById('dP').classList.toggle('bad',!(pr>0));return toast(t('errDesign'))}
  const f=document.getElementById('dI').files[0];
@@ -1405,6 +1475,7 @@ function vReports(){
 }
 let scanStream=null,scanTimer=null;
 function mScan(){
+ if(!requireOwner())return;
  modal(`<h2>${svg('qr',22)} ${t('scanQR')}</h2>
  <video id="scanVideo" playsinline muted></video><div class="muted" id="scanMsg" style="margin:6px 0">${t('scanHint')}</div>
  <div class="f"><label>${t('typeCode')}</label><div style="display:flex;gap:6px"><input id="scanCode" placeholder="${t('scanPh')}" oninput="scanSearch(this.value)" onkeydown="if(event.key==='Enter')openCode(this.value)"><button class="btn gold" onclick="openCode(document.getElementById('scanCode').value)">${t('openBtn')}</button></div>
@@ -1413,6 +1484,7 @@ function mScan(){
  startScan();
 }
 function scanSearch(val){
+ if(!isOwner())return;
  const box=document.getElementById('scanRes');if(!box)return;
  const q=(val||'').trim();if(!q){box.innerHTML='';return}
  const arr=filterCusts(q).slice(0,8);
@@ -1430,6 +1502,7 @@ async function startScan(){
 }
 function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;if(scanStream)scanStream.getTracks().forEach(x=>x.stop());scanStream=null}
 function openCode(raw){
+ if(!requireOwner())return;
  const s=(raw||'').trim();if(!s)return toast(t('notFound'));
  const up=s.toUpperCase(),byId=/^\d+$/.test(up)?'DV-'+up:up;
  let target=cust(byId);
@@ -1441,20 +1514,21 @@ function openCode(raw){
  if(!target){toast(t('notFound'));return}
  closeM();if(S.role!=='owner'){mMeasureView(target.id);return}openCust(target.id);
 }
-function mOldMeasure(cid,i){const c=cust(cid),h=c.mHist[i];
+function mOldMeasure(cid,i){if(!requireOwner())return;const c=cust(cid);if(!c)return;const h=c.mHist[i];
  modal(`<h2>🕘 ${t('measDate')} ${fdate(h.date)}</h2><div><span class="id">${c.id}</span> <b>${esc(nm(c.name))}</b></div>${sumM(h.m)}<div class="mbtns"><button class="btn" onclick="closeM()">${t('close')}</button></div>`)}
 function mConfirm(fn,id,msg,btn){
+ if(!requireOwner())return;
  if(fn==='delCustomer'&&!msg){const c=cust(id),b=bal(id);msg=b>0?t('delCustDue',{name:esc(nm(c.name)),bal:Math.round(b).toLocaleString('en-PK')}):t('delCustAll',{name:esc(nm(c.name))})}
  modal(`<h2>⚠️ ${btn||t('delete')}</h2><p>${msg?msg+'<br>':''}${t('confirmDel')}</p><div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn red" onclick="${fn}('${id}')">${btn?t('yes'):'🗑 '+t('delete')}</button></div>`)}
-function delWorker(id){S.db.workers=S.db.workers.filter(w=>w.id!==id);persist();closeM();render();toast(t('deleted'))}
+function delWorker(id){if(!requireOwner())return;S.db.workers=S.db.workers.filter(w=>w.id!==id);persist();closeM();render();toast(t('deleted'))}
 let pendingRestore=null;
-function restoreFile(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();
+function restoreFile(inp){if(!requireOwner())return;const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.customers)||!Array.isArray(d.orders)||!Array.isArray(d.workers)||!Array.isArray(d.payments)||!d.seq)throw 0;pendingRestore=d;mConfirm('doRestore','x',t('restoreAsk'),t('restore'))}catch(e){toast(t('restoreBad'))}};r.readAsText(f)}
-function doRestore(){if(!pendingRestore)return;const def=demo();for(const k in def)if(pendingRestore[k]===undefined)pendingRestore[k]=def[k];S.db=pendingRestore;pendingRestore=null;persist();closeM();S.view='home';render();toast(t('restoreOk'))}
-function delOrder(id){S.db.orders=S.db.orders.filter(o=>o.id!==id);persist();closeM();render();toast(t('deleted'))}
-function delDesign(id){S.db.designs=S.db.designs.filter(d=>d.id!==id);persist();closeM();render();toast(t('deleted'))}
-function delCustomer(id){S.db.customers=S.db.customers.filter(c=>c.id!==id);S.db.orders=S.db.orders.filter(o=>o.cid!==id);S.db.payments=S.db.payments.filter(p=>p.cid!==id);persist();closeM();go('customers');toast(t('deleted'))}
-function saveSettings(){const g=x=>document.getElementById(x);const shop=g('sS').value.trim(),ph=g('sP').value.trim();
+function doRestore(){if(!requireOwner()||!pendingRestore)return;const def=demo();for(const k in def)if(pendingRestore[k]===undefined)pendingRestore[k]=def[k];S.db=pendingRestore;pendingRestore=null;persist();closeM();S.view='home';render();toast(t('restoreOk'))}
+function delOrder(id){if(!requireOwner())return;S.db.orders=S.db.orders.filter(o=>o.id!==id);persist();closeM();render();toast(t('deleted'))}
+function delDesign(id){if(!requireOwner())return;S.db.designs=S.db.designs.filter(d=>d.id!==id);persist();closeM();render();toast(t('deleted'))}
+function delCustomer(id){if(!requireOwner())return;S.db.customers=S.db.customers.filter(c=>c.id!==id);S.db.orders=S.db.orders.filter(o=>o.cid!==id);S.db.payments=S.db.payments.filter(p=>p.cid!==id);persist();closeM();go('customers');toast(t('deleted'))}
+function saveSettings(){if(!requireOwner())return;const g=x=>document.getElementById(x);const shop=g('sS').value.trim(),ph=g('sP').value.trim();
  g('sS').classList.toggle('bad',!shop);g('sP').classList.toggle('bad',!!ph&&!okPhone(ph));
  if(!shop)return toast(t('errShop'));if(ph&&!okPhone(ph))return toast(t('errPhone'));
  const cap=g('sC').value===''?0:Math.round(+g('sC').value);if(!(cap>=0&&cap<=200)){g('sC').classList.add('bad');return toast(t('errNeg'))}

@@ -1,0 +1,42 @@
+/* Dress Valley 3D loader. Brand: navy #1d2440, gold #c8963e, cream #f3e7cf */
+html.dv-loading{overflow:hidden}
+#dv-loader{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:radial-gradient(circle at 50% 38%,#2f3a6c 0%,#1d2440 45%,#121730 100%);color:#e9dcc0;
+  font:500 12px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.22em;text-transform:uppercase;
+  transition:opacity .55s ease,visibility .55s ease}
+#dv-loader.dv-loader--done{opacity:0;visibility:hidden}
+#dv-loader.dv-loader--done .dv-scene{transform:scale(1.12);transition:transform .55s ease}
+.dv-scene{position:relative;width:150px;height:170px;perspective:900px;display:flex;justify-content:center}
+.dv-float{animation:dv-float 2.8s ease-in-out infinite}
+.dv-coin{--s:132px;--r:30px;position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;
+  animation:dv-spin 2.8s cubic-bezier(.65,0,.35,1) infinite}
+.dv-layer{position:absolute;inset:0;border-radius:var(--r);transform:translateZ(var(--z));
+  background:linear-gradient(135deg,#f0cd84 0%,#c8963e 45%,#8c6020 100%)}
+.dv-face{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dv-face svg{display:block;width:100%;height:100%}
+.dv-front{transform:translateZ(9px)}
+.dv-back{transform:rotateY(180deg) translateZ(9px)}
+.dv-front::after{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 40%,rgba(255,240,210,.38) 50%,transparent 60%);
+  animation:dv-shine 2.8s ease-in-out infinite}
+.dv-shadow{position:absolute;bottom:0;left:50%;width:120px;height:16px;margin-left:-60px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:dv-shadow 2.8s ease-in-out infinite}
+.dv-word{width:min(250px,62vw);height:auto;display:block}
+.dv-stitch{position:relative;width:min(220px,58vw);height:10px;
+  background:repeating-linear-gradient(90deg,rgba(243,231,207,.22) 0 10px,transparent 10px 17px) center/100% 3px no-repeat}
+.dv-sewn{position:absolute;left:0;top:0;bottom:0;width:0;
+  background:repeating-linear-gradient(90deg,#d4a24c 0 10px,transparent 10px 17px) left center/220px 3px no-repeat;
+  animation:dv-sew 2.8s cubic-bezier(.45,0,.25,1) infinite}
+.dv-needle{position:absolute;right:-16px;top:50%;width:22px;height:2.5px;margin-top:-1.25px;border-radius:2px;
+  background:linear-gradient(90deg,#f3e7cf 70%,transparent);transform:rotate(-18deg);transform-origin:left center}
+.dv-label{margin:0;font-size:11px;opacity:.75}
+.dv-label span{letter-spacing:0;text-transform:none}
+@keyframes dv-spin{0%{transform:rotateX(-12deg) rotateY(0)}100%{transform:rotateX(-12deg) rotateY(360deg)}}
+@keyframes dv-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dv-shadow{0%,50%,100%{transform:scaleX(1);opacity:.9}25%,75%{transform:scaleX(.45);opacity:.6}}
+@keyframes dv-shine{0%,30%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+@keyframes dv-sew{0%{width:0}75%{width:100%}100%{width:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .dv-coin,.dv-float,.dv-shadow,.dv-front::after{animation:none}
+  .dv-coin{transform:rotateX(-8deg) rotateY(-18deg)}
+  .dv-sewn{animation:none;width:100%;opacity:1}
+}

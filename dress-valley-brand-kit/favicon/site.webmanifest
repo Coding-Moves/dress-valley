@@ -1,0 +1,30 @@
+{
+  "name": "Dress Valley — Tailor Manager",
+  "short_name": "Dress Valley",
+  "description": "Customers, measurements, orders and khata for Dress Valley, Alipur.",
+  "start_url": "../../",
+  "scope": "../../",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d2440",
+  "theme_color": "#1d2440",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -11,6 +11,15 @@ The current app is a single-file browser prototype in `index.html`. It demonstra
 - Team and student work views, designs, payments, and reports
 - English and Urdu text, with right-to-left Urdu layout
 - Customer QR codes, WhatsApp links, and local backup/restore
+- An owner-managed garment catalog with custom categories and measurement fields
+- Category or product service prices, add-ons such as urgent work, and price-change confirmation
+- Multi-item bookings with per-item measurements, notes, tailor, price, service, due date, and add-ons; booking-level pickup/delivery, discount, and advance
+- Customer order history with measurement reuse in a new editable booking
+- Individual tailor slips and a customer invoice preview with selectable fields and classic/compact layouts
+- Monthly item reports filtered by tailor and status, plus an expense register with edit and void history
+- A catalog CSV template and import preview, and printable QR item labels
+
+These are clickable workflow examples, not a finished production system. The label preview uses QR codes; the reference video shows barcode printing, so the barcode format and scanner behavior still need an owner decision before production. Invoice preview currently supports field visibility and two layouts; a fully configurable drag-and-drop template remains a production requirement.
 
 The prototype saves its sample data in the current browser with localStorage. Its role switch is only a demo control. There is no real sign-in, shared database, server-side authorization, invitation flow, staging site, or production release process yet. Please treat the current page as a product reference, not as a live system for customer or payment records.
 
@@ -107,6 +116,8 @@ The detailed work is tracked in six phase issues, with actionable tasks linked u
 6. [End-to-end QA and launch readiness (#7)](https://github.com/Coding-Moves/dress-valley/issues/7)
 
 Each phase issue has linked sub-issues with acceptance criteria and the testing work needed to finish that phase.
+
+The workflow issues covering the additional video modules are [catalog and measurement templates (#33)](https://github.com/Coding-Moves/dress-valley/issues/33), [service prices and add-ons (#34)](https://github.com/Coding-Moves/dress-valley/issues/34), [customer history and measurement reuse (#35)](https://github.com/Coding-Moves/dress-valley/issues/35), [tailor slips and invoices (#36)](https://github.com/Coding-Moves/dress-valley/issues/36), [reports and expenses (#37)](https://github.com/Coding-Moves/dress-valley/issues/37), and [barcode labels and catalog import (#38)](https://github.com/Coding-Moves/dress-valley/issues/38). The current HTML reference is being expanded in [PR #42](https://github.com/Coding-Moves/dress-valley/pull/42); production behavior and release QA remain governed by the issue acceptance criteria.
 
 ## Testing and launch checks
 

@@ -242,6 +242,7 @@ td.n{font-family:'DM Sans';white-space:nowrap}
 
 /* slip */
 .slip{border:1.5px dashed #999;border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
+.slip.compact{padding:8px;border-radius:7px}.slip.compact .ln{font-size:12px;padding:0}
 .slip .sh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:8px;margin-bottom:8px}
 .slip .ln{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
 .slip .ln b{font-family:'DM Sans'}
@@ -402,7 +403,7 @@ ordersOf:'Orders',measureFirst:'No measurements yet. Take them before cutting.',
 waMsg:'Assalam-o-Alaikum {name} sahab, your {n} suit(s) are ready (Order {id}). Remaining amount: Rs {bal}. You can collect any time. – {shop}',
 movedReady:'Marked ready. The owner can notify the customer.',moved:'Updated ✓',khataHint:'All bills and payments of this customer.',
 shopName:'Dress Valley',shopAddr:'Address: (shop address here)',protoNote:'Demo version — data is saved in this browser only. Download a backup now and then.',
-designs:'Designs',reports:'Reports',scanQR:'Scan QR',scanHint:'Hold the camera over the QR on the slip or card.',scanNo:'Camera scan does not work in this browser. Search by name, phone or code below.',
+designs:'Designs',catalog:'Catalog',prices:'Prices',expenses:'Expenses',reports:'Reports',scanQR:'Scan QR',scanHint:'Hold the camera over the QR on the slip or card.',scanNo:'Camera scan does not work in this browser. Search by name, phone or code below.',
 openBtn:'Open',notFound:'No matching customer found.',qrHint:'Scan this QR or tell us the code to find your record.',address:'Address',wage:'Wage per suit (Rs)',
 earned:'Earned this month',doneMonth:'Done this month',method:'Method',month:'Month',ordersMonth:'Orders this month',orderValue:'Order value',income:'Money received',
 outstanding:'Total pending (udhaar)',wages:'Workers wages',afterWages:'After wages',byType:'By dress type',byStatus:'By status',topCust:'Customers with most udhaar',addDesign:'Add design',
@@ -480,7 +481,7 @@ ordersOf:'آرڈرز',measureFirst:'ابھی ناپ نہیں لیا۔ کٹائی
 waMsg:'السلام علیکم {name} صاحب، آپ کے {n} سوٹ تیار ہیں (آرڈر {id})۔ باقی رقم: {bal} روپے۔ جب چاہیں آ کر لے جائیں۔ – {shop}',
 movedReady:'تیار ہے۔ مالک گاہک کو اطلاع دے سکتا ہے۔',moved:'اپڈیٹ ہو گیا ✓',khataHint:'اس گاہک کے سارے بل اور وصولیاں۔',
 shopName:'ڈریس ویلی',shopAddr:'پتہ: (دکان کا پتہ یہاں)',protoNote:'یہ ڈیمو ہے — ڈیٹا صرف اسی براؤزر میں محفوظ ہے۔ وقتاً فوقتاً بیک اپ ڈاؤن لوڈ کر لیں۔',
-designs:'ڈیزائن',reports:'رپورٹ',scanQR:'QR اسکین',scanHint:'کیمرہ پرچی یا کارڈ والے QR کے اوپر رکھیں۔',scanNo:'اس براؤزر میں کیمرہ اسکین نہیں چلتا۔ نیچے نام، فون یا کوڈ لکھ کر تلاش کریں۔',
+designs:'ڈیزائن',catalog:'کیٹلاگ',prices:'قیمتیں',expenses:'اخراجات',reports:'رپورٹ',scanQR:'QR اسکین',scanHint:'کیمرہ پرچی یا کارڈ والے QR کے اوپر رکھیں۔',scanNo:'اس براؤزر میں کیمرہ اسکین نہیں چلتا۔ نیچے نام، فون یا کوڈ لکھ کر تلاش کریں۔',
 openBtn:'کھولیں',notFound:'کوئی گاہک نہیں ملا۔',qrHint:'یہ QR اسکین کریں یا کوڈ بتائیں، آپ کا ریکارڈ کھل جائے گا۔',address:'پتہ',wage:'فی سوٹ مزدوری (روپے)',
 earned:'اس مہینے کی مزدوری',doneMonth:'اس مہینے مکمل',method:'طریقہ',month:'مہینہ',ordersMonth:'اس مہینے کے آرڈر',orderValue:'آرڈرز کی مالیت',income:'وصول شدہ رقم',
 outstanding:'کل ادھار (باقی)',wages:'کاریگروں کی مزدوری',afterWages:'مزدوری کے بعد',byType:'لباس کی قسم کے حساب سے',byStatus:'مرحلے کے حساب سے',topCust:'سب سے زیادہ ادھار والے گاہک',addDesign:'ڈیزائن شامل کریں',
@@ -555,6 +556,8 @@ const MS=[
 {k:'coat',f:[['neck_g','Neck (Gala)','گلا'],['coatL','Coat Length (Coat lambai)','کوٹ لمبائی'],['coatChest','Coat Chest (Coat chhati)','کوٹ چھاتی'],['coatWaist','Coat Waist (Coat kamar)','کوٹ کمر'],['coatSleeve','Coat Sleeve (Coat bazu)','کوٹ بازو'],['pantL','Pant Length (Pant lambai)','پینٹ لمبائی'],['pantWaist','Pant Waist (Pant kamar)','پینٹ کمر'],['pantBottom','Pant Bottom (Pant paincha)','پینٹ پائنچہ'],['thigh','Thigh (Raan)','ران']]}
 ];
 const TYPES=['sk','kp','ku','wc','sh','pc','prc','shirt','tr','alt'];
+const DEFAULT_FIELDS={sk:['Length','Chest','Shoulder','Sleeve','Waist','Hip'],kp:['Length','Chest','Shoulder','Sleeve','Waist'],ku:['Length','Chest','Shoulder','Sleeve'],wc:['Length','Chest','Shoulder'],sh:['Coat length','Chest','Waist','Sleeve'],pc:['Coat length','Chest','Waist','Sleeve','Pant length','Thigh'],prc:['Coat length','Chest','Waist','Sleeve'],shirt:['Length','Chest','Shoulder','Sleeve','Collar'],tr:['Length','Waist','Thigh','Bottom'],alt:['Length to shorten','Sleeve to shorten']};
+function parseProductFields(raw,type){const lines=(raw||'').split(/[\n,]/).map(x=>x.trim()).filter(Boolean).slice(0,20),source=lines.length?lines:(DEFAULT_FIELDS[type]||DEFAULT_FIELDS.sk),known={length:'length',chest:'chest',shoulder:'shoulder',sleeve:'sleeve',waist:'belly',hip:'hip',collar:'collarLength',thigh:'thigh'},seen=new Set();return source.map((line,i)=>{const at=line.indexOf('|'),explicit=at>0?line.slice(0,at).trim():'';const label=(at>0?line.slice(at+1):line).trim();let key=explicit?explicit.replace(/[^a-zA-Z0-9_-]/g,'_'):(known[label.toLowerCase()]||('p_'+label.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')+'_'+i));if(!label)return null;if(seen.has(key))key+='_'+i;seen.add(key);return {key,label}}).filter(Boolean)}
 const ST_C=['#5b6072','#2c6bb3','#7a4bc2','#b7700b','#2f8a5b','#8a8f9c'];
 const ST_BG=['#eceef3','#e1ecf8','#eee6f8','#fbf0dc','#e1f2e8','#f0f0f0'];
 
@@ -606,7 +609,7 @@ function demo(){
   payments:[{cid:'DV-1474',amt:300,date:dOff(-20),note:'',method:'Cash'},{cid:'DV-1478',amt:500,date:dOff(0),note:'',method:'JazzCash'},{pid:'P1',cid:'DV-1477',amt:1000,date:dOff(0),note:'',method:'Cash',by:'W2',pending:true},{pid:'P2',cid:'DV-1476',amt:500,date:dOff(0),note:'',method:'JazzCash',by:'W3',pending:true}]
  };
 }
-function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r),def=demo();for(const k in def)if(d[k]===undefined)d[k]=def[k];return d}}catch(e){}return demo()}
+function load(){let d;try{const r=localStorage.getItem(KEY);if(r){d=JSON.parse(r);const def=demo();for(const k in def)if(d[k]===undefined)d[k]=def[k]}}catch(e){}if(!d)d=demo();if(!d.addons)d.addons=[{id:'urgent',name:{en:'Urgent service',ur:'ارجنٹ کام'},price:500}];if(!d.priceRules)d.priceRules={};if(!d.expenses)d.expenses=[];if(!d.invoiceFields)d.invoiceFields={customer:true,phone:true,address:true,product:true,delivery:true,price:true,discount:true,advance:true,paid:true,balance:true,measurements:true,notes:true};if(!d.invoiceLayout)d.invoiceLayout='classic';if(!d.bookingSeq)d.bookingSeq=1;for(const o of d.orders||[]){if(!o.measurements){const c=(d.customers||[]).find(x=>x.id===o.cid);o.measurements=structuredClone(c?.m||{})}if(!o.measurementFields){const product=(d.designs||[]).find(x=>x.id===o.designId);o.measurementFields=parseProductFields('',product?.type||o.type)}}return d}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S.db));return true}catch(e){toast(t('storageFull'));return false}}
 let savedLang='en';try{savedLang=localStorage.getItem(KEY+'_lang')||'en'}catch(e){}
 const S={lang:savedLang,view:'home',cid:null,ctab:'m',filter:'all',role:'owner',wid:'W2',q:'',db:load()};
@@ -717,6 +720,9 @@ more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle c
 myWork:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/>',
 search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
 designs:'<path d="M8.5 3 4 6l2 4.5 2.2-1V21h7.6V9.5l2.2 1L20 6l-4.5-3c-.6 1.8-1.9 3-3.5 3s-2.9-1.2-3.5-3z"/>',
+catalog:'<path d="M4 5h16v14H4zM8 5v14M4 10h4M4 15h4M12 9h5M12 13h5"/>',
+prices:'<path d="M12 2v20M17 6.5c0-1.4-1.8-2.5-4.5-2.5S8 5.1 8 6.5 9.8 9 12.5 9 17 10.1 17 11.5 15.2 14 12.5 14 8 15.1 8 16.5 9.8 19 12.5 19s4.5-1.1 4.5-2.5"/>',
+expenses:'<path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h3"/>',
 reports:'<path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/>',
 qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/>',
 trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
@@ -734,7 +740,7 @@ function render(){
  document.documentElement.lang=U()?'ur':'en';
  document.documentElement.dir=U()?'rtl':'ltr';
  renderTop();renderNav();
- const ownerViews={home:vHome,customers:vCustomers,customer:vCustomer,orders:vOrders,team:vTeam,more:vMore,designs:vDesigns,reports:vReports};
+ const ownerViews={home:vHome,customers:vCustomers,customer:vCustomer,orders:vOrders,team:vTeam,more:vMore,designs:vDesigns,catalog:vCatalog,prices:vPrices,expenses:vExpenses,reports:vReports};
  const workerViews={home:vWorker,more:vMore};
  const customerViews={home:vCustomerFormPreview};
  const map=isOwner()?ownerViews:isWorker()?workerViews:customerViews;
@@ -759,9 +765,9 @@ function renderNav(){
  const btn=k=>`<button class="${cur===k?'on':''}" style="position:relative" onclick="go('${k==='myWork'?'home':k}')">${svg(k)}<span>${t(k)}</span>${k==='home'&&pc?`<i class="dot">${pc}</i>`:''}</button>`;
  if(isOwner()){
   document.getElementById('side').style.display='';document.getElementById('bottom').style.display='';
-  const groups=[['navMain',['home','customers','orders']],['navWorkshop',['designs','team']],['navFinance',['reports','more']]];
+  const groups=[['navMain',['home','customers','orders']],['navWorkshop',['designs','catalog','prices','team']],['navFinance',['reports','expenses','more']]];
   document.getElementById('side').innerHTML=groups.map(([g,ks])=>`<div class="nav-sec">${t(g)}</div>${ks.map(btn).join('')}`).join('');
-  document.getElementById('bottom').innerHTML=['home','customers','orders','designs','more'].map(btn).join('');
+  document.getElementById('bottom').innerHTML=['home','orders','catalog','reports','more'].map(btn).join('');
  }else if(isWorker()){
   document.getElementById('side').style.display='';document.getElementById('bottom').style.display='';
   document.getElementById('side').innerHTML=['myWork','more'].map(btn).join('');
@@ -774,12 +780,12 @@ function renderNav(){
 }
 function leaveOk(){if(S.mDirty&&!confirm(t('unsaved')))return false;S.mDirty=false;return true}
 function go(v){
- const allowed=isOwner()?['home','customers','customer','orders','team','more','designs','reports']:isWorker()?['home','more']:['home'];
+ const allowed=isOwner()?['home','customers','customer','orders','team','more','designs','catalog','prices','expenses','reports']:isWorker()?['home','more']:['home'];
  if(!allowed.includes(v)){toast(t('ownerOnly'));return}
  if(!leaveOk())return;S.view=v;S.anim=true;render();window.scrollTo(0,0)
 }
 function setLang(l){S.lang=l;try{localStorage.setItem(KEY+'_lang',l)}catch(e){}render()}
-function setRole(r){if(!['owner','worker','customer'].includes(r))return;if(!leaveOk()){renderTop();return}S.role=r;S.view='home';S.anim=true;render()}
+function setRole(r){if(!['owner','worker','customer'].includes(r))return;if(!leaveOk()){renderTop();return}closeM();S.role=r;S.view='home';S.anim=true;render()}
 function openCust(id){if(!isOwner()){toast(t('ownerOnly'));return}if(!leaveOk())return;S.cid=id;S.ctab='m';S.view='customer';S.anim=true;render();window.scrollTo(0,0)}
 
 function roleAccessMap(){
@@ -832,7 +838,7 @@ function vHome(){
   <div class="hello-acts">
    <button class="btn ghost sm" onclick="mScan()">${svg('qr',17)} ${t('scanQR')}</button>
    <button class="btn gold sm" onclick="mCustomer()">＋ ${t('newCustomer')}</button>
-   <button class="btn sm" onclick="mOrder()">＋ ${t('newOrder')}</button>
+   <button class="btn sm" onclick="mBooking()">＋ ${t('newOrder')}</button>
   </div>
  </div>
  <div class="search">${svg('search',18)}<input placeholder="${t('searchPh')}" onkeydown="if(event.key==='Enter'){S.q=this.value;go('customers')}"></div>
@@ -899,9 +905,9 @@ function orderCard(o){
  }
  const canBack=o.st>0&&(own||(mine&&o.st<5));
  return `<div class="ocard ${o.urgent&&o.st<5?'urg':''}" id="oc-${o.id}">
-  <div class="otop"><span class="id">${o.id}</span>${o.urgent&&o.st<5?`<span class="badge red">${t('urgent')}</span>`:''}<span class="sp"></span>${stBadge(o.st)}</div>
+  <div class="otop"><span class="id">${o.bookingId||o.id}</span>${o.urgent&&o.st<5?`<span class="badge red">${t('urgent')}</span>`:''}<span class="sp"></span>${stBadge(o.st)}</div>
   <div class="oname" onclick="openCust('${c.id}')"><b>${esc(nm(c.name))}</b> <span class="id">${c.id}</span></div>
-  <div class="muted">${t('t_'+o.type)} × <span class="num">${o.qty}</span>${o.designId&&design(o.designId)?' · 👔 '+esc(nm(design(o.designId).name)):''} · ✂ ${esc(w?nm(w.name):t('unassigned'))}${o.note?' · '+esc(o.note):''}${o.by&&o.by!=='owner'?` · ${t('addedBy',{name:esc(byName(o.by))})}`:''}</div>
+  <div class="muted">${t('t_'+o.type)}${o.serviceType?' · '+esc(o.serviceType):''} × <span class="num">${o.qty}</span>${o.designId&&design(o.designId)?' · 👔 '+esc(nm(design(o.designId).name)):''} · ✂ ${esc(w?nm(w.name):t('unassigned'))}${o.note?' · '+esc(o.note):''}${o.by&&o.by!=='owner'?` · ${t('addedBy',{name:esc(byName(o.by))})}`:''}</div>
   ${discountSummary(o)}
   <div class="due ${dl.cls}">${t('dueOn')}: ${fdate(o.due)} · ${dl.txt}</div>
   <div class="steps">${[0,1,2,3,4,5].map(i=>`<i class="${i<=o.st?'on':''}"></i>`).join('')}</div>
@@ -920,7 +926,7 @@ function vOrders(){
  let list=f==='all'?os.filter(o=>o.st<5):f==='late'?os.filter(isLate):os.filter(o=>o.st===+f);
  list=[...list].sort((a,b)=>f==='5'?b.due.localeCompare(a.due):a.due.localeCompare(b.due));
  const chip=(k,lab,n)=>`<button class="chip ${f===k?'on':''}" onclick="S.filter='${k}';render()">${lab}<span class="n">${n}</span></button>`;
- return `<div class="head"><h1>${t('orders')}</h1><button class="btn gold" onclick="mOrder()">＋ ${t('newOrder')}</button></div>
+ return `<div class="head"><h1>${t('orders')}</h1><button class="btn gold" onclick="mBooking()">＋ ${t('newOrder')}</button></div>
  <div class="chips filters">
   ${chip('all',t('active'),os.filter(o=>o.st<5).length)}
   ${chip('late','⚠ '+t('late'),os.filter(isLate).length)}
@@ -990,7 +996,7 @@ function vCustomer(){
    ${c.notes?`<span class="fact">📝 ${esc(c.notes)}</span>`:''}
   </div>
   <div class="cbtns">
-   <button class="btn gold sm" onclick="mOrder('${c.id}')">＋ ${t('newOrder')}</button>
+   <button class="btn gold sm" onclick="mBooking('${c.id}')">＋ ${t('newOrder')}</button>
    <a class="btn sm" href="tel:${esc(normPhone(c.phone))}">📞 ${t('call')}</a>
    <a class="btn sm wa" target="_blank" rel="noopener" href="${waLink(c.phone,t('salaam')+' '+nm(c.name)+' '+two('sahab','صاحب')+'،')}">💬 ${t('whatsapp')}</a>
    <button class="btn sm ghost" onclick="mCustomer('${c.id}')">✏️ ${t('edit')}</button>
@@ -1098,7 +1104,7 @@ function vWorker(){
    <div class="muted">${t('customer')}: ${esc(nm(c.name))} <span class="id">${c.id}</span>${o.note?' · '+esc(o.note):''}</div>
    <div class="stbig" style="background:${ST_BG[o.st]};color:${ST_C[o.st]}">${t('st'+o.st)}</div>
    <div class="steps">${[0,1,2,3,4,5].map(i=>`<i class="${i<=o.st?'on':''}"></i>`).join('')}</div>
-   <div class="chips" style="margin:8px 0"><button class="btn sm ghost" onclick="mMeasureView('${c.id}')">📏 ${t('seeMeasure')}</button>${o.st>0&&o.st<4?`<button class="btn sm ghost" onclick="back('${o.id}')">↩ ${t('undo')}</button>`:''}</div>
+   <div class="chips" style="margin:8px 0"><button class="btn sm ghost" onclick="mItemMeasureView('${o.id}')">📏 ${two('Item measurements','اس آئٹم کے ناپ')}</button>${o.st>0&&o.st<4?`<button class="btn sm ghost" onclick="back('${o.id}')">↩ ${t('undo')}</button>`:''}</div>
    ${o.st<4?`<button class="btn big gold" onclick="advance('${o.id}')">✔ ${t('moveTo')} ${t('st'+(o.st+1))} ${arrow()}</button>`:`<div class="whello">${t('readyForOwner')}</div>`}
   </div>`};
  return `<div class="wbar"><div>${t('loggedAs')} <b>${esc(nm(w.name))}</b> · ${t('role_'+w.role)}</div></div>
@@ -1111,7 +1117,7 @@ function vWorker(){
 function vMore(){
  const st=S.db.settings||{};
  return `<h1 style="margin-bottom:14px">${t('more')}</h1>
- ${S.role==='owner'?`<div class="tilesNav"><button onclick="go('team')">${svg('team',26)} ${t('team')}</button><button onclick="go('reports')">${svg('reports',26)} ${t('reports')}</button></div>`:''}
+ ${S.role==='owner'?`<div class="tilesNav"><button onclick="go('team')">${svg('team',26)} ${t('team')}</button><button onclick="go('designs')">${svg('designs',26)} ${t('designs')}</button><button onclick="go('catalog')">${svg('catalog',26)} ${two('Catalog','کیٹلاگ')}</button><button onclick="go('prices')">${svg('prices',26)} ${two('Prices & services','قیمتیں اور خدمات')}</button><button onclick="go('reports')">${svg('reports',26)} ${t('reports')}</button><button onclick="go('expenses')">${svg('expenses',26)} ${two('Expenses','اخراجات')}</button></div>`:''}
  ${roleAccessMap()}
  <div class="card more-sec"><h3>🌐 ${t('language')}</h3><div class="chips"><button class="chip ${!U()?'on':''}" onclick="setLang('en')">English</button><button class="chip ${U()?'on':''}" style="font-family:'Noto Nastaliq Urdu'" onclick="setLang('ur')">اردو</button></div></div>
  <div class="card more-sec"><h3>📱 ${t('installTitle')}</h3><ol class="steps-install"><li>${t('installAndroid')}</li><li>${t('installIos')}</li></ol><div class="muted" style="margin-top:6px">${t('installNote')}</div></div>
@@ -1122,7 +1128,7 @@ function vMore(){
   <div class="f2">${fld(t('jcNo'),`<input id="aJ" type="tel" placeholder="0300-1234567" value="${esc((st.acc||{}).jc||'')}">`)}${fld(t('epNo'),`<input id="aE" type="tel" placeholder="0300-1234567" value="${esc((st.acc||{}).ep||'')}">`)}</div>
   <div class="f2">${fld(t('bankName'),`<input id="aB" maxlength="40" value="${esc((st.acc||{}).bank||'')}">`)}${fld(t('accTitle'),`<input id="aT" maxlength="60" value="${esc((st.acc||{}).title||'')}">`)}</div>
   ${fld(t('iban'),`<input id="aI" maxlength="34" style="text-transform:uppercase" placeholder="PK36SCBL0000001123456702" value="${esc((st.acc||{}).iban||'')}">`)}
-  <button class="btn sm gold" onclick="saveSettings()">${t('save')}</button></div>`:''}
+  <button class="btn sm gold" onclick="saveSettings()">${t('save')}</button><button class="btn sm ghost" style="margin-inline-start:6px" onclick="mPrintSettings()">🧾 ${two('Invoice layout & fields','انوائس کی ترتیب')}</button></div>`:''}
  <div class="card more-sec"><h3>🏪 ${t('shopInfo')}</h3><div style="display:flex;gap:12px;align-items:center">${LOGO(54)}<div><b>${esc(st.shop||t('shopName'))}</b><div class="muted">${esc(st.address||'')} · <span class="num">${esc(st.phone||'')}</span></div><div class="muted">facebook.com/DressValley</div></div></div></div>
  ${isOwner()?`<div class="card more-sec"><h3>💾 ${t('backup')}</h3><div class="chips"><button class="btn sm" onclick="backup()">⬇ ${t('download')}</button><label class="btn sm ghost">⬆ ${t('restore')}<input type="file" accept=".json,application/json" hidden onchange="restoreFile(this)"></label><button class="btn sm ghost" onclick="mConfirm('resetDemo','x','','${t('reset')}')">↺ ${t('reset')}</button></div><div class="muted" style="margin-top:8px">${t('protoNote')}</div></div>`:''}
  <div class="card more-sec"><h3>🚀 ${t('roadmap')}</h3><ul class="roadmap">${t('roadmapItems').map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
@@ -1186,6 +1192,7 @@ function mOrder(cid,did,oid){
  ${fld(t('advMethod'),`<select id="oAM">${payMethods().map(x=>`<option ${o&&o.advMethod===x?'selected':''}>${x}</option>`).join('')}</select>${isOwner()?'':`<div class="muted">${t('cashOnly')}</div>`}`)}
  <div class="total" id="oTot"></div>
  <div class="f2" style="margin-top:10px">${fld(t('deliveryDate'),`<input id="oD" type="date" min="${o?'':dOff(0)}" value="${val('due',dOff(7))}" onchange="oCap()">`)}${fld(t('assignTo'),`<select id="oW"><option value="">${t('unassigned')}</option>${S.db.workers.map(w=>`<option value="${w.id}" ${(o?o.wid===w.id:(!isOwner()&&S.wid===w.id))?'selected':''}>${esc(nm(w.name))} (${t('role_'+w.role)})</option>`).join('')}</select>`)}</div>
+ ${o?`<div class="card" style="padding:12px;margin:10px 0"><h3>${two('Edit this item’s measurement parameters','اس آئٹم کے ناپ تبدیل کریں')}</h3><div id="oMeasures" class="mgrid">${(o.designId?(o.measurementFields||productFields(o.designId)):[]).map(f=>`<div class="mf"><label>${esc(f.label)}</label><input type="number" step="0.25" min="0" data-order-measure="${esc(f.key)}" value="${esc((o.measurements||cust(o.cid)?.m||{})[f.key]??'')}"></div>`).join('')||`<div class="muted">${two('No product measurement template is set.','اس پروڈکٹ کے ناپ مقرر نہیں ہیں۔')}</div>`}</div><div class="muted">${two('The edited values are saved on this order item. Other historical items stay unchanged.','تبدیل شدہ ناپ اسی آئٹم پر محفوظ ہوں گے۔ دوسرے پرانے آئٹم نہیں بدلیں گے۔')}</div></div>`:''}
  ${fld(t('designNote'),`<input id="oN" maxlength="150" value="${o?esc(o.note):''}">`)}
  <label class="check"><input type="checkbox" id="oU" ${o&&o.urgent?'checked':''}> 🔴 ${t('urgent')}</label>
  <label class="check"><input type="checkbox" id="oO" ${!o||o.own?'checked':''}> ${t('ownCloth')}</label>
@@ -1210,7 +1217,8 @@ function saveOrder(oid){
  if(!due)return showErr('oErr',t('errDate'),'oD');
  if(days(due)<0&&!(old&&old.due===due))return showErr('oErr',t('errDate'),'oD');
  if(days(due)>183)return showErr('oErr',t('errDateFar'),'oD');
- const data={designId:g('oDs').value||null,type,qty,price:Math.round(price),adv:Math.round(adv),advMethod:g('oAM').value,due,wid:g('oW').value||null,urgent:g('oU').checked,own:g('oO').checked,note:g('oN').value.trim()};
+ const measurements={};document.querySelectorAll('#oMeasures [data-order-measure]').forEach(i=>{if(i.value!=='')measurements[i.dataset.orderMeasure]=+i.value});
+ const selectedDesignId=g('oDs').value||null,data={designId:selectedDesignId,measurementFields:selectedDesignId?(old&&old.designId===selectedDesignId?(old.measurementFields||productFields(selectedDesignId)):productFields(selectedDesignId)):[],type,qty,price:Math.round(price),adv:Math.round(adv),advMethod:g('oAM').value,due,wid:g('oW').value||null,urgent:g('oU').checked,own:g('oO').checked,note:g('oN').value.trim(),...(old?{measurements:Object.keys(measurements).length?measurements:old.measurements||{}}:{measurements:structuredClone(cust(g('oC').value)?.m||{})})};
  if(old){if(!isOwner())return showErr('oErr',t('ownerOnly'));
   const newDue=data.qty*data.price-data.adv,nb=bal(old.cid)-(oTotal(old)-old.adv)+newDue;
   if(nb<0||newDue<discountTotal(old)+deliveryPaid(old))return showErr('oErr',t('errPaidMore'),'oP');
@@ -1332,23 +1340,27 @@ function mMeasureView(cid,printable){
  <div class="mbtns noprint">${printable?`<button class="btn ghost" onclick="window.print()">🖨 ${t('print')}</button>`:''}<button class="btn" onclick="closeM()">${t('close')}</button></div>`);
 }
 
+function productMeasureSummary(o,c){const m=o.measurements&&Object.keys(o.measurements).length?o.measurements:(c&&c.m)||{},fs=o.measurementFields||(o.designId?productFields(o.designId):[]);if(fs.some(f=>m[f.key]!==undefined))return `<div class="hist"><b>${two('Item measurements','آئٹم کے ناپ')}</b><div class="summary">${fs.filter(f=>m[f.key]!==undefined).map(f=>`<div><span>${esc(f.label)}</span><b class="num">${esc(fmt(m[f.key]))}</b></div>`).join('')}</div></div>`;return sumM(m)}
 function mSlip(oid){
  if(!requireOwner())return;
  const o=S.db.orders.find(x=>x.id===oid),c=cust(o.cid),w=worker(o.wid);
- const st=S.db.settings||{},discount=discountTotal(o),accountDiscount=accountDiscountTotal(o),paid=deliveryPaid(o),rem=orderRemaining(o);
+ const st=S.db.settings||{},discount=discountTotal(o),accountDiscount=accountDiscountTotal(o),paid=deliveryPaid(o),rem=orderRemaining(o),fields=S.db.invoiceFields||{};
+ const show=k=>fields[k]!==false;
  const head=`<div class="sh"><div style="display:flex;gap:8px;align-items:center">${LOGO(36)}<div><b style="font-family:Fraunces;font-size:17px">${esc(st.shop||'Dress Valley')}</b><div class="muted" style="font-size:11px">${esc(st.address||'')} · <span class="num">${esc(st.phone||'')}</span></div></div></div><div style="text-align:end"><div class="id" style="font-size:15px">${o.id}</div></div></div>`;
  const ln=(a,b)=>`<div class="ln"><span>${a}</span><span>${b}</span></div>`;
  modal(`<div id="printArea">
-  <div class="slip"><div class="muted" style="font-weight:700;margin-bottom:4px">${t('customerCopy')}</div>${head}
-   ${ln(t('customer'),`<b>${esc(nm(c.name))}</b> <span class="id">${c.id}</span>`)}
-   ${ln(t('phone'),`<span class="num">${esc(fmtPhone(c.phone))}</span>`)}
-   ${ln(t('type'),`${t('t_'+o.type)} × <b>${o.qty}</b>${o.designId&&design(o.designId)?` · ${esc(nm(design(o.designId).name))}`:''}`)}
-   ${ln(t('expectedDelivery'),`<b>${fdate(o.due)}</b>`)}
-   ${ln(discount?originalPrice():t('total'),money(oTotal(o)))}
-   ${discount?ln(t('discount'),money(discount))+ln(finalPayable(),money(oTotal(o)-discount)):''}
-   ${accountDiscount?ln(accountDiscountLabel(),money(accountDiscount)):''}
-   ${ln(t('advance'),money(o.adv))}${paid?ln(t('received'),money(paid)):''}${ln('<b>'+t('remaining')+'</b>','<b>'+money(rem)+'</b>')}
+  <div class="slip ${S.db.invoiceLayout||'classic'}"><div class="muted" style="font-weight:700;margin-bottom:4px">${t('customerCopy')}</div>${head}
+   ${show('customer')?ln(t('customer'),`<b>${esc(nm(c.name))}</b> <span class="id">${c.id}</span>`):''}
+   ${show('phone')?ln(t('phone'),`<span class="num">${esc(fmtPhone(c.phone))}</span>`):''}
+   ${show('address')&&c.address?ln(t('address'),esc(c.address)):''}
+   ${show('product')?ln(t('type'),`${t('t_'+o.type)}${o.serviceType?' · '+esc(o.serviceType):''} × <b>${o.qty}</b>${o.designId&&design(o.designId)?` · ${esc(nm(design(o.designId).name))}`:''}${o.addons?.length?` · ${o.addons.map(a=>esc(a.name)).join(', ')}`:''}`):''}
+   ${show('delivery')?ln(t('expectedDelivery'),`<b>${fdate(o.due)}</b>${o.pickupMode==='delivery'?` · ${esc(o.deliveryAddress||'')}`:''}`):''}
+   ${show('price')?ln(discount?originalPrice():t('total'),money(oTotal(o))):''}
+   ${show('discount')&&discount?ln(t('discount'),money(discount))+ln(finalPayable(),money(oTotal(o)-discount)):''}
+   ${show('discount')&&accountDiscount?ln(accountDiscountLabel(),money(accountDiscount)):''}
+   ${show('advance')?ln(t('advance'),money(o.adv)):''}${show('paid')&&paid?ln(t('received'),money(paid)):''}${show('balance')?ln('<b>'+t('remaining')+'</b>','<b>'+money(rem)+'</b>'):''}
    ${orderDiscounts(o).map(approvalNote).join('')}
+   ${show('measurements')?productMeasureSummary(o,c):''}${show('notes')&&o.note?`<div class="wtag-note">📝 ${esc(o.note)}</div>`:''}
    ${rem>0?accBox(false):''}
    <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><div class="qrbox">${qr(c.id)}</div><div><b>${t('guarantee')}</b><div class="muted">${t('thanks')}</div><div class="muted">${t('qrHint')}</div></div></div>
    ${devCredit()}</div>
@@ -1364,11 +1376,14 @@ function mSlip(oid){
     <div><span>${t('expectedDelivery')}</span><b>${fdate(o.due)}</b></div>
     <div><span>${t('worker')}</span><b>${esc(w?nm(w.name):t('unassigned'))}</b></div>
    </div>
+   ${o.bookingId?`<div class="muted">${two('Booking','آرڈر')} <span class="id">${o.bookingId}</span></div>`:''}
+   ${o.addons?.length?`<div class="muted">＋ ${o.addons.map(a=>esc(a.name)).join(' · ')}</div>`:''}
+   ${productMeasureSummary(o,c)}
    ${o.note?`<div class="wtag-note">📝 ${esc(o.note)}</div>`:''}
    ${devCredit()}
   </div>
  </div>
- <div class="mbtns noprint">${isOwner()?`<button class="btn red sm" style="margin-inline-end:auto" onclick="mConfirm('delOrder','${o.id}')">🗑 ${t('delete')}</button>`:''}<button class="btn wa" onclick="shareSlipWA('${o.id}')">💬 ${t('shareWA')}</button><button class="btn ghost" onclick="window.print()">🖨 ${t('print')}</button><button class="btn" onclick="closeM()">${t('close')}</button></div>
+ <div class="mbtns noprint">${isOwner()?`<button class="btn red sm" style="margin-inline-end:auto" onclick="mConfirm('delOrder','${o.id}')">🗑 ${t('delete')}</button><button class="btn sm ghost" onclick="closeM();mBooking('${o.cid}','${o.designId||''}','${o.id}')">↻ ${two('Book again','دوبارہ آرڈر')}</button>`:''}<button class="btn wa" onclick="shareSlipWA('${o.id}')">💬 ${t('shareWA')}</button><button class="btn ghost" onclick="window.print()">🖨 ${t('print')}</button><button class="btn" onclick="closeM()">${t('close')}</button></div>
  <div id="waShareBox" class="noprint"></div>`);
 }
 function plainDate(s){if(!s)return '—';const d=new Date(s+'T00:00');return `${d.getDate()} ${MON[S.lang][d.getMonth()]}`}
@@ -1376,7 +1391,7 @@ function plainMoney(n){n=Math.round(n);return U()?`${n.toLocaleString('en-PK')} 
 function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function wrapLines(ctx,txt,maxW){const words=String(txt||'').split(/\s+/),lines=[];let cur='';for(const w of words){const test=cur?cur+' '+w:w;if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w}else cur=test}if(cur)lines.push(cur);return lines}
 function renderSlipCanvas(o,c){
- const st=S.db.settings||{},rtl=U(),W=480,pad=18,inPad=16,cw=W-pad*2,scale=2;
+ const st=S.db.settings||{},fields=S.db.invoiceFields||{},rtl=U(),W=480,pad=18,inPad=16,cw=W-pad*2,scale=2;
  const rem=orderRemaining(o),discount=discountTotal(o),accountDiscount=accountDiscountTotal(o),paid=deliveryPaid(o),acc=st.acc||{},accRows=[];
  if(rem>0){
   if(acc.jc)accRows.push(['JazzCash',acc.jc]);
@@ -1386,18 +1401,18 @@ function renderSlipCanvas(o,c){
  }
  const dz=o.designId&&design(o.designId);
  const typeTxt=`${t('t_'+o.type)} × ${o.qty}${dz?' · '+nm(dz.name):''}`;
- const rows=[
-  [t('customer'),nm(c.name),c.id],
-  [t('phone'),fmtPhone(c.phone),null],
-  [t('type'),typeTxt,null],
-  [t('expectedDelivery'),plainDate(o.due),null,true],
-  [discount?originalPrice():t('total'),plainMoney(oTotal(o)),null],
-  ...(discount?[[t('discount'),plainMoney(discount)],[finalPayable(),plainMoney(oTotal(o)-discount)]]:[]),
-  ...(accountDiscount?[[accountDiscountLabel(),plainMoney(accountDiscount)]]:[]),
-  [t('advance'),plainMoney(o.adv),null],
-  ...(paid?[[t('received'),plainMoney(paid)]]:[]),
-  [t('remaining'),plainMoney(rem),null,true,true]
- ];
+ const rows=[];
+ if(fields.customer!==false)rows.push([t('customer'),nm(c.name),c.id]);
+ if(fields.phone!==false)rows.push([t('phone'),fmtPhone(c.phone),null]);
+ if(fields.address!==false&&c.address)rows.push([t('address'),c.address,null]);
+ if(fields.product!==false)rows.push([t('type'),typeTxt,null]);
+ if(fields.delivery!==false)rows.push([t('expectedDelivery'),plainDate(o.due),null,true]);
+ if(fields.price!==false)rows.push([discount?originalPrice():t('total'),plainMoney(oTotal(o)),null]);
+ if(fields.discount!==false&&discount)rows.push([t('discount'),plainMoney(discount)],[finalPayable(),plainMoney(oTotal(o)-discount)]);
+ if(fields.discount!==false&&accountDiscount)rows.push([accountDiscountLabel(),plainMoney(accountDiscount)]);
+ if(fields.advance!==false)rows.push([t('advance'),plainMoney(o.adv),null]);
+ if(fields.paid!==false&&paid)rows.push([t('received'),plainMoney(paid),null]);
+ if(fields.balance!==false)rows.push([t('remaining'),plainMoney(rem),null,true,true]);
  const tmp=document.createElement('canvas').getContext('2d');
  tmp.font='12px "DM Sans",sans-serif';
  const noteLines=orderDiscounts(o).filter(d=>d.note).flatMap(d=>wrapLines(tmp,approvalLabel()+' '+d.note,cw-inPad*2));
@@ -1558,17 +1573,19 @@ function vDesigns(){
  <div class="chips filters"><button class="chip ${dFilter==='all'?'on':''}" onclick="dFilter='all';render()">${t('all')}<span class="n">${S.db.designs.length}</span></button>
  ${used.map(k=>`<button class="chip ${dFilter===k?'on':''}" onclick="dFilter='${k}';render()">${t('t_'+k)}<span class="n">${S.db.designs.filter(d=>d.type===k).length}</span></button>`).join('')}</div>
  <div class="tiles">${list.map(d=>`<button class="tile" onclick="mDesignView('${d.id}')"><div class="img">${d.img?`<img src="${d.img}" alt="">`:KURTA(d.color||'#eee')}</div>
-  <div class="tb"><div class="ell"><b>${esc(nm(d.name))}</b></div><div class="muted">${t('t_'+d.type)}</div><div class="pr">${money(d.price)}</div></div></button>`).join('')}</div>`;
+  <div class="tb"><div class="ell"><b>${esc(nm(d.name))}</b></div><div class="muted">${esc(productCategory(d))} · ${t('t_'+d.type)}</div><div class="pr">${money(d.price)}</div></div></button>`).join('')}</div>`;
 }
 function mDesignView(id){const d=design(id);if(!isOwner())return;
  modal(`<div class="img" style="border-radius:14px;overflow:hidden;background:var(--cream);display:grid;place-items:center;max-height:340px">${d.img?`<img src="${d.img}" style="width:100%;max-height:340px;object-fit:contain">`:`<div style="width:160px;height:200px">${KURTA(d.color||'#eee')}</div>`}</div>
- <h2 style="margin-top:12px">${esc(nm(d.name))}</h2><div class="muted">${t('t_'+d.type)}</div><div class="total" style="margin-top:8px"><span>${t('price')}</span><span>${money(d.price)}</span></div>
- <div class="mbtns"><button class="btn red sm" style="margin-inline-end:auto" onclick="mConfirm('delDesign','${d.id}')">🗑 ${t('delete')}</button><button class="btn ghost" onclick="closeM()">${t('close')}</button><button class="btn gold" onclick="closeM();mOrder(null,'${d.id}')">${t('useInOrder')}</button></div>`)}
+ <h2 style="margin-top:12px">${esc(nm(d.name))}</h2><div class="muted">${esc(productCategory(d))} · ${t('t_'+d.type)}</div><div class="total" style="margin-top:8px"><span>${t('price')}</span><span>${money(d.price)}</span></div>
+ <div class="mbtns"><button class="btn red sm" style="margin-inline-end:auto" onclick="mConfirm('delDesign','${d.id}')">🗑 ${t('delete')}</button><button class="btn ghost" onclick="closeM()">${t('close')}</button><button class="btn gold" onclick="closeM();mBooking(null,'${d.id}')">${t('useInOrder')}</button></div>`)}
 function mDesign(){
  if(!requireOwner())return;
  modal(`<h2>＋ ${t('addDesign')}</h2>
  ${fld(t('designName'),`<input id="dN">`)}
+ ${fld(two('Category (optional)','قسم (اختیاری)'),`<input id="dCat" maxlength="50" placeholder="Formal wear">`)}
  <div class="f2">${fld(t('type'),`<select id="dT">${TYPES.map(k=>`<option value="${k}">${t('t_'+k)}</option>`).join('')}</select>`)}${fld(t('price'),`<input id="dP" type="number" value="2500">`)}</div>
+ ${fld(two('Measurement fields (one per line)','ناپ کی تفصیل (ہر سطر میں ایک)'),`<textarea id="dF" rows="4" placeholder="Length&#10;Chest&#10;Shoulder&#10;Sleeve"></textarea>`)}<div class="muted">${two('For a renamed field with a stable key, enter key|label on that line.','فیلڈ کا نام بدل کر key برقرار رکھنے کے لیے key|label لکھیں۔')}</div>
  ${fld(t('photo'),`<input id="dI" type="file" accept="image/*">`)}
  <div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="saveDesign()">${t('save')}</button></div>`)}
 function saveDesign(){
@@ -1576,11 +1593,71 @@ function saveDesign(){
  const n=document.getElementById('dN').value.trim(),pr=+document.getElementById('dP').value;
  if(!n||!(pr>0)||pr>1000000){document.getElementById('dN').classList.toggle('bad',!n);document.getElementById('dP').classList.toggle('bad',!(pr>0));return toast(t('errDesign'))}
  const f=document.getElementById('dI').files[0];
- const done=img=>{S.db.designs.unshift({id:'D'+(S.db.seq.d++),name:n,type:document.getElementById('dT').value,price:Math.round(pr),color:'#e8e2d4',img});if(!persist()){S.db.designs.shift();return}closeM();render();toast(t('saved'))};
+ const done=img=>{const d={id:'D'+(S.db.seq.d++),name:n,type:document.getElementById('dT').value,category:document.getElementById('dCat').value.trim(),price:Math.round(pr),color:'#e8e2d4',img};S.db.designs.unshift(d);S.db.productFields=S.db.productFields||{};S.db.productFields[d.id]=parseProductFields(document.getElementById('dF').value,d.type);if(!persist()){S.db.designs.shift();delete S.db.productFields[d.id];return}closeM();render();toast(t('saved'))};
  if(!f)return done(null);
  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,500/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);done(cv.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f);
 }
+
+/* ---------- PRODUCT CATALOG, PRICES AND BOOKING WORKFLOW ---------- */
+const productCategory=d=>d?.category||t('t_'+(d?.type||'sk'));
+function productFields(id){S.db.productFields=S.db.productFields||{};const d=design(id);if(!S.db.productFields[id])S.db.productFields[id]=parseProductFields('',d&&d.type);return S.db.productFields[id]}
+function vCatalog(){
+ const products=S.db.designs||[];
+ return `<div class="head"><div><h1>${two('Product catalog','پروڈکٹ کیٹلاگ')}</h1><div class="muted">${two('Garments, categories and the measurement fields used on each item.','لباس، اقسام اور ہر آئٹم کے ناپ کے خانے۔')}</div></div><button class="btn gold" onclick="mDesign()">＋ ${two('Add product','پروڈکٹ شامل کریں')}</button></div>
+ <div class="chips"><button class="btn sm ghost" onclick="downloadCatalogTemplate()">⬇ ${two('CSV template','CSV نمونہ')}</button><label class="btn sm ghost">⬆ ${two('Import catalog','کیٹلاگ درآمد کریں')}<input type="file" accept=".csv,text/csv" hidden onchange="importCatalogFile(this)"></label><button class="btn sm ghost" onclick="printCatalogLabels()">▦ ${two('Print item labels','آئٹم لیبل پرنٹ کریں')}</button><button class="btn sm ghost" onclick="go('prices')">${svg('prices',17)} ${two('Service price list','سروس کی قیمتیں')}</button></div>
+ <div class="ogrid" style="margin-top:12px">${products.map(d=>`<div class="card"><div class="wcard"><div class="img" style="width:62px;height:72px;flex:none;border-radius:10px;overflow:hidden;background:${esc(d.color||'#eee')};display:grid;place-items:center">${d.img?`<img src="${d.img}" alt="" style="width:100%;height:100%;object-fit:cover">`:KURTA(d.color||'#eee')}</div><div class="grow"><b>${esc(nm(d.name))}</b><div class="muted">${esc(productCategory(d))} · ${t('t_'+d.type)} · ${money(d.price)}</div><div class="muted">${productFields(d.id).map(f=>esc(f.label)).join(' · ')}</div></div></div><div class="chips" style="margin-top:10px"><button class="btn sm ghost" onclick="mProduct('${d.id}')">✏️ ${two('Edit item & fields','آئٹم اور ناپ تبدیل کریں')}</button><button class="btn sm" onclick="mBooking(null,'${d.id}')">＋ ${two('Book item','آرڈر میں شامل کریں')}</button></div></div>`).join('')||`<div class="empty card">${t('noDesign')}</div>`}</div>`
+}
+function mProduct(id){if(!requireOwner())return;const d=design(id);if(!d)return;modal(`<h2>✏️ ${two('Edit catalog item','کیٹلاگ آئٹم تبدیل کریں')}</h2>${fld(t('designName'),`<input id="pN" maxlength="70" value="${esc(nm(d.name))}">`)}${fld(two('Category (optional)','قسم (اختیاری)'),`<input id="pCat" maxlength="50" value="${esc(d.category||'')}">`)}<div class="f2">${fld(t('type'),`<select id="pT">${TYPES.map(k=>`<option value="${k}" ${k===d.type?'selected':''}>${t('t_'+k)}</option>`).join('')}</select>`)}${fld(t('price'),`<input id="pP" type="number" min="0" value="${d.price}">`)}</div>${fld(two('Measurement fields (key|label per line)','ناپ کے خانے (ہر سطر میں key|label)'),`<textarea id="pF" rows="5">${productFields(id).map(f=>esc(f.key+'|'+f.label)).join('\n')}</textarea>`)}<div class="muted">${two('Keep a key when renaming a field. Past orders keep their original measurement fields and prices.','فیلڈ کا نام بدلتے وقت key برقرار رکھیں۔ پرانے آرڈر کے ناپ اور قیمت نہیں بدلیں گے۔')}</div><div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="saveProduct('${id}')">${t('save')}</button></div>`)}
+function saveProduct(id){if(!requireOwner())return;const d=design(id),n=document.getElementById('pN').value.trim(),p=+document.getElementById('pP').value;if(!d||!n||!Number.isFinite(p)||p<0)return toast(t('errDesign'));d.name=n;d.category=document.getElementById('pCat').value.trim();d.type=document.getElementById('pT').value;d.price=Math.round(p);S.db.productFields=S.db.productFields||{};S.db.productFields[id]=parseProductFields(document.getElementById('pF').value,d.type);if(!persist())return;closeM();render();toast(t('saved'))}
+function csvEscape(v){return '"'+String(v??'').replaceAll('"','""')+'"'}
+function downloadCatalogTemplate(){if(!requireOwner())return;const csv='name,type,category,price,measurement_fields\n"Classic Kurta",ku,"Eid wear",2800,"Length|Chest|Shoulder|Sleeve"\n';downloadBlob(new Blob([csv],{type:'text/csv'}),'dress-valley-catalog-template.csv')}
+let catalogImportRows=[];let catalogImportSkipped=0;
+function parseCsvLine(line){const out=[];let value='',quoted=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&quoted&&line[i+1]==='"'){value+='"';i++}else if(ch==='"')quoted=!quoted;else if(ch===','&&!quoted){out.push(value.trim());value=''}else value+=ch}out.push(value.trim());return out}
+function importCatalogFile(input){if(!requireOwner())return;const file=input.files[0];input.value='';if(!file)return;const r=new FileReader();r.onload=()=>{const lines=String(r.result).split(/\r?\n/).filter(x=>x.trim()),header=(lines[0]||'').split(',').map(x=>x.trim().toLowerCase()),validHeader=['name','type','category','price','measurement_fields'].every(x=>header.includes(x));const seen=new Set((S.db.designs||[]).map(d=>(d.name+'|'+(d.type||'')).toLowerCase())),rows=[];catalogImportSkipped=0;if(validHeader)lines.slice(1).forEach(line=>{const v=parseCsvLine(line),row={name:v[header.indexOf('name')]||'',type:(v[header.indexOf('type')]||'').toLowerCase(),category:v[header.indexOf('category')]||'',price:+v[header.indexOf('price')],fields:v[header.indexOf('measurement_fields')]||''},key=(row.name+'|'+row.type).toLowerCase();if(!row.name||!TYPES.includes(row.type)||!Number.isFinite(row.price)||row.price<0){catalogImportSkipped++;return}if(seen.has(key)){catalogImportSkipped++;return}seen.add(key);rows.push(row)});else catalogImportSkipped=Math.max(1,lines.length-1);catalogImportRows=rows;modal(`<h2>${two('Review catalog import','درآمد شدہ کیٹلاگ دیکھیں')}</h2><p class="muted">${validHeader?two('The preview adds new products only. Duplicate name/category rows and invalid values are skipped; existing products are never replaced.','یہ پیش نظارہ صرف نئے پروڈکٹ شامل کرے گا۔ دہرائے گئے نام/قسم اور غلط قیمت والی سطریں چھوڑ دی جائیں گی۔'):two('The CSV columns do not match the supplied template. Nothing will be imported.','CSV کے کالم فراہم کردہ نمونے سے نہیں ملتے۔ کوئی ڈیٹا درآمد نہیں ہو گا۔')}</p><div class="muted">${two('Ready to add','شامل کرنے کے لیے تیار')}: ${rows.length} · ${two('Skipped','چھوڑی گئیں')}: ${catalogImportSkipped}</div><div class="list">${rows.map(x=>`<div class="row"><b class="grow">${esc(x.name)}</b><span>${esc(x.category||t('t_'+x.type))} · ${t('t_'+x.type)} · ${money(x.price)}</span></div>`).join('')||`<div class="empty">${two('No new valid rows to add.','شامل کرنے کے لیے کوئی نیا درست آئٹم نہیں۔')}</div>`}</div><div class="mbtns"><button class="btn ghost" onclick="catalogImportRows=[];closeM()">${t('cancel')}</button><button class="btn gold" ${rows.length?'':'disabled'} onclick="confirmCatalogImport()">${two('Add products','پروڈکٹ شامل کریں')} (${rows.length})</button></div>`)};r.readAsText(file)}
+function confirmCatalogImport(){if(!requireOwner()||!catalogImportRows.length)return;for(const x of catalogImportRows){const id='D'+(S.db.seq.d++),d={id,name:x.name,type:x.type,category:x.category,price:Math.round(x.price),color:'#e8e2d4',img:null};S.db.designs.unshift(d);S.db.productFields=S.db.productFields||{};S.db.productFields[id]=parseProductFields(x.fields.replaceAll('|','\n'),x.type)}catalogImportRows=[];persist();closeM();render();toast(t('saved'))}
+function printCatalogLabels(){if(!requireOwner())return;modal(`<h2>${two('Catalog labels','کیٹلاگ لیبل')}</h2><div id="printArea" class="ogrid">${S.db.designs.map(d=>`<div class="card" style="text-align:center;break-inside:avoid"><div class="qrbox">${qr(d.id)}</div><div><b>${esc(nm(d.name))}</b></div><div class="muted">${t('t_'+d.type)} · ${money(d.price)}</div><span class="id">${d.id}</span></div>`).join('')}</div><div class="mbtns noprint"><button class="btn ghost" onclick="closeM()">${t('close')}</button><button class="btn gold" onclick="window.print()">🖨 ${t('print')}</button></div>`)}
+
+let priceProduct='',priceService='Stitching';
+function categoryPriceOptions(){return [...new Map(S.db.designs.map(d=>{const key=d.category||d.type;return [key,categoryDisplay(key)]})).entries()]}
+function categoryDisplay(key){return TYPES.includes(key)?t('t_'+key):key}
+function priceKey(target,svc){const normalized=target.startsWith('cat:')?'cat:'+target.slice(4).trim().toLowerCase():target;return normalized+'|'+svc.trim().toLowerCase()}
+function priceFor(pid,svc){const rules=S.db.priceRules||{},exact=rules[priceKey(pid,svc)];if(exact!==undefined)return +exact;const d=design(pid),category=d&&(d.category||d.type),byCat=category&&rules[priceKey('cat:'+category,svc)];if(byCat!==undefined)return +byCat;return svc.toLowerCase()==='stitching'?(d?+d.price:0):0}
+function vPrices(){const rules=S.db.priceRules||{},entries=Object.entries(rules);return `<div class="head"><div><h1>${two('Service prices & add-ons','سروس کی قیمتیں اور اضافی کام')}</h1><div class="muted">${two('Set a price by category or product and service. Product-specific rules take priority over category prices.','قسم یا پروڈکٹ اور سروس کے لحاظ سے قیمت رکھیں۔ پروڈکٹ کی الگ قیمت قسم کی قیمت پر فوقیت رکھتی ہے۔')}</div></div><button class="btn gold" onclick="mPriceRule()">＋ ${two('Set price','قیمت مقرر کریں')}</button></div><div class="ogrid">${entries.map(([key,value])=>{const [target,svc]=key.split('|'),isCat=target.startsWith('cat:'),d=!isCat&&design(target),label=isCat?categoryDisplay(target.slice(4)):(d?nm(d.name):'');return label?`<div class="card"><div class="wcard"><div class="grow"><b>${esc(label)}</b><div class="muted">${isCat?two('Category','قسم')+' · ':''}${esc(svc)}${d?' · '+esc(productCategory(d)):''}</div></div><b>${money(value)}</b></div><div class="chips" style="margin-top:8px"><button class="btn sm ghost" onclick="mPriceRule('${isCat?'cat:'+target.slice(4):target}','${esc(svc)}')">✏️ ${two('Update price','قیمت اپڈیٹ کریں')}</button><button class="btn sm ghost" onclick="deletePriceRule('${target}','${esc(svc)}')">🗑 ${t('delete')}</button></div></div>`:''}).join('')||`<div class="empty card">${two('No service-specific prices yet. Base product prices will be used for stitching.','ابھی الگ سروس قیمت نہیں۔ سلائی کے لیے پروڈکٹ کی بنیادی قیمت استعمال ہو گی۔')}</div>`}</div><h2>${two('Available add-ons','اضافی خدمات')}</h2><div class="card list">${(S.db.addons||[]).map(a=>`<div class="row"><div class="grow"><b>${esc(nm(a.name))}</b><div class="muted">${money(a.price)} ${two('per item','فی آئٹم')}</div></div><button class="btn sm ghost" onclick="editAddon('${a.id}')">✏️</button><button class="btn sm ghost" onclick="deleteAddon('${a.id}')">🗑</button></div>`).join('')||`<div class="muted">—</div>`}<button class="btn sm" style="margin-top:8px" onclick="mAddon()">＋ ${two('Add service / surcharge','سروس / اضافی رقم شامل کریں')}</button></div>`}
+function mPriceRule(target,svc){if(!requireOwner())return;priceProduct=target||S.db.designs[0]?.id||'';priceService=svc||'Stitching';const d=design(priceProduct),value=target?priceFor(priceProduct,priceService):(d?d.price:0),categories=categoryPriceOptions();modal(`<h2>${two('Set service price','سروس کی قیمت مقرر کریں')}</h2>${fld(two('Product or category','پروڈکٹ یا قسم'),`<select id="prD" onchange="priceTargetChanged()"><optgroup label="${two('Categories','اقسام')}">${categories.map(([cat,label])=>`<option value="cat:${esc(cat)}" ${priceProduct==='cat:'+cat?'selected':''}>${two('Category','قسم')}: ${esc(label)}</option>`).join('')}</optgroup><optgroup label="${two('Products','پروڈکٹ')}">${S.db.designs.map(x=>`<option value="${x.id}" ${x.id===priceProduct?'selected':''}>${esc(nm(x.name))} — ${esc(productCategory(x))}</option>`).join('')}</optgroup></select>`)}${fld(two('Service name','سروس کا نام'),`<input id="prS" maxlength="50" value="${esc(priceService)}" onchange="priceTargetChanged()" placeholder="Stitching, Alteration, Custom service">`)}${fld(t('price'),`<input id="prP" type="number" min="0" value="${value}">`)}<div class="muted">${two('A product-specific price overrides its category price. Existing price changes ask for confirmation.','پروڈکٹ کی الگ قیمت اس کی قسم کی قیمت پر فوقیت رکھتی ہے۔ موجودہ قیمت بدلنے سے پہلے تصدیق ہو گی۔')}</div><div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="savePriceRule()">${t('save')}</button></div>`)}
+function priceTargetChanged(){const target=document.getElementById('prD')?.value,service=document.getElementById('prS')?.value||'Stitching',input=document.getElementById('prP');if(input)input.value=target?priceFor(target,service):0}
+function savePriceRule(){if(!requireOwner())return;const target=document.getElementById('prD').value,svc=document.getElementById('prS').value.trim(),amt=+document.getElementById('prP').value,key=priceKey(target,svc);if((!target.startsWith('cat:')&&!design(target))||!svc||!Number.isFinite(amt)||amt<0)return toast(t('errPrice'));S.db.priceRules=S.db.priceRules||{};if(S.db.priceRules[key]!==undefined&&!confirm(two('Update the existing price for this category/product and service?','اس قسم/پروڈکٹ اور سروس کی موجودہ قیمت اپڈیٹ کریں؟')))return;S.db.priceRules[key]=Math.round(amt);persist();closeM();render();toast(t('saved'))}
+function deletePriceRule(pid,svc){if(!requireOwner())return;delete S.db.priceRules[priceKey(pid,svc)];persist();render();toast(t('deleted'))}
+function mAddon(id){if(!requireOwner())return;const a=(S.db.addons||[]).find(x=>x.id===id);modal(`<h2>${a?two('Edit add-on','اضافی سروس تبدیل کریں'):two('Add add-on / service','اضافی سروس شامل کریں')}</h2>${fld(two('Name','نام'),`<input id="aName" maxlength="50" value="${a?esc(nm(a.name)):''}" placeholder="Urgent work">`)}${fld(two('Price per item (Rs)','فی آئٹم قیمت (روپے)'),`<input id="aPrice" type="number" min="0" value="${a?a.price:500}">`)}<div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="saveAddon(${a?`'${a.id}'`:''})">${t('save')}</button></div>`)}
+function saveAddon(id){if(!requireOwner())return;const name=document.getElementById('aName').value.trim(),price=+document.getElementById('aPrice').value;if(!name||!Number.isFinite(price)||price<0)return toast(t('errPrice'));const a=(S.db.addons||[]).find(x=>x.id===id);if(a){a.name=name;a.price=Math.round(price)}else(S.db.addons||=[]).push({id:'A'+Date.now(),name,price:Math.round(price)});persist();closeM();render();toast(t('saved'))}
+function editAddon(id){mAddon(id)}function deleteAddon(id){if(!requireOwner())return;S.db.addons=S.db.addons.filter(a=>a.id!==id);persist();render();toast(t('deleted'))}
+
+let bookingDraft=null;
+function bookingSourceValue(){const el=document.getElementById('bSource');return el?el.value:'current'}
+function bookingMeasurementValues(){const c=cust(document.getElementById('bC')?.value||bookingDraft?.cid),src=bookingSourceValue();if(src.startsWith('order:')){const o=S.db.orders.find(x=>x.id===src.slice(6));if(o)return o.measurements||c?.m||{}}return c?.m||{}}
+function suggestTailor(d,price){const heavy=['sh','pc','prc'].includes(d?.type)||price>=7000;let group=S.db.workers.filter(w=>heavy?w.role==='master':w.role==='student');if(!group.length)group=S.db.workers;if(!group.length)return '';return [...group].sort((a,b)=>S.db.orders.filter(o=>o.wid===a.id&&o.st<5).reduce((n,o)=>n+o.qty,0)-S.db.orders.filter(o=>o.wid===b.id&&o.st<5).reduce((n,o)=>n+o.qty,0))[0].id}
+function bookingProductChanged(reset=true){const pid=document.getElementById('bProduct')?.value,d=design(pid),svc=document.getElementById('bService')?.value||'Stitching';if(!d)return;const p=document.getElementById('bPrice');if(p&&reset)p.value=priceFor(pid,svc);const w=document.getElementById('bWorker');if(w&&reset)w.value=suggestTailor(d,+(p?.value||0));const box=document.getElementById('bMeasures'),m=bookingMeasurementValues();if(box)box.innerHTML=productFields(pid).map(f=>`<div class="mf"><label>${esc(f.label)}</label><input type="number" inputmode="decimal" step="0.25" min="0" data-booking-field="${esc(f.key)}" value="${esc(m[f.key]??'')}"></div>`).join('')||`<div class="muted">${two('No measurement fields defined for this product.','اس پروڈکٹ کے ناپ کے خانے مقرر نہیں ہیں۔')}</div>`;const title=document.getElementById('bProductName');if(title)title.textContent=esc(nm(d.name))}
+function bookingServiceChanged(){const custom=document.getElementById('bServiceCustom'),isCustom=document.getElementById('bService').value==='Custom service';if(custom)custom.closest('.f').hidden=!isCustom;bookingProductChanged(true)}
+function bookingSourceChanged(){bookingProductChanged(false)}
+function bookingDueChanged(){const orderDue=document.getElementById('bDue')?.value,itemDue=document.getElementById('bItemDue');if(itemDue&&(!itemDue.value||itemDue.value===bookingDraft.lastDue))itemDue.value=orderDue;bookingDraft.lastDue=orderDue}
+function mBooking(cid,did,priorOid){if(!requireOwner())return;if(!S.db.customers.length){toast(t('noCustYet'));return mCustomer()}bookingDraft={items:[],cid:cid||'',did:did||'',priorOid:priorOid||'',lastDue:dOff(7)};const activeCid=cid||S.db.customers[0].id;modal(bookingModalHtml(activeCid,did,priorOid));bookingProductChanged(true);bookingSummary()}
+function bookingModalHtml(cid,did,priorOid){const c=cust(cid)||S.db.customers[0],prior=priorOid&&S.db.orders.find(o=>o.id===priorOid),history=S.db.orders.filter(o=>o.cid===c.id&&o.st>=0).sort((a,b)=>b.created.localeCompare(a.created));const prod=design(did)||S.db.designs[0],sourceDefault=prior?'order:'+prior.id:'current';return `<h2>＋ ${two('New multi-item booking','نیا ملٹی آئٹم آرڈر')}</h2><div class="muted">${two('Add each garment separately. Every item keeps its own measurements, tailor, price, add-ons and due date.','ہر لباس الگ شامل کریں۔ ہر آئٹم کا ناپ، کاریگر، قیمت، اضافی کام اور تاریخ الگ محفوظ ہو گی۔')}</div>
+ ${fld(t('customer'),`<select id="bC" onchange="bookingCustomerChanged()">${S.db.customers.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${x.id} — ${esc(nm(x.name))}</option>`).join('')}</select>`)}
+ <div class="card" style="padding:12px;margin:10px 0"><h3>${two('Order details','آرڈر کی تفصیل')}</h3><div class="f2">${fld(t('deliveryDate'),`<input id="bDue" type="date" min="${dOff(0)}" value="${dOff(7)}" onchange="bookingDueChanged()">`)}${fld(two('Pickup or delivery','پک اپ یا ڈیلیوری'),`<select id="bMode" onchange="document.getElementById('bAddressWrap').hidden=this.value!=='delivery'"><option value="pickup">${two('Customer pickup','گاہک خود لے گا')}</option><option value="delivery">${two('Deliver to address','پتے پر پہنچائیں')}</option></select>`)}</div><div id="bAddressWrap" hidden>${fld(two('Delivery address','ڈیلیوری کا پتہ'),`<input id="bAddress" maxlength="180" value="${esc(c.address||'')}">`)}</div><div class="f2">${fld(two('Order discount (Rs)','آرڈر رعایت (روپے)'),`<input id="bDiscount" type="number" min="0" value="0" oninput="bookingSummary()">`)}${fld(t('advance'),`<input id="bAdvance" type="number" min="0" value="0" oninput="bookingSummary()">`)}</div>${fld(t('advMethod'),`<select id="bAdvMethod">${payMethods().map(x=>`<option>${x}</option>`).join('')}</select>`)}</div>
+ <div class="card" style="padding:12px;margin:10px 0"><h3>${two('Add an item','آئٹم شامل کریں')}</h3><div class="f2">${fld(two('Garment / product','لباس / پروڈکٹ'),`<select id="bProduct" onchange="bookingProductChanged(true)">${S.db.designs.map(x=>`<option value="${x.id}" ${x.id===prod?.id?'selected':''}>${esc(nm(x.name))} · ${esc(productCategory(x))} · ${t('t_'+x.type)}</option>`).join('')}</select>`)}${fld(two('Service type','سروس'),`<select id="bService" onchange="bookingServiceChanged()"><option>Stitching</option><option>Alteration</option><option>Custom service</option></select>`)}</div><div class="f" hidden>${fld(two('Custom service name','نئی سروس کا نام'),`<input id="bServiceCustom" maxlength="50" placeholder="Embroidery">`)}</div>
+ <div class="f2">${fld(t('qty'),`<input id="bQty" type="number" min="1" max="50" value="1">`)}${fld(two('Price per item (Rs)','فی آئٹم قیمت (روپے)'),`<input id="bPrice" type="number" min="0" value="${prod?.price||0}">`)}</div><div class="f2">${fld(two('Assigned tailor (suggested by item & price)','مقرر کاریگر (آئٹم اور قیمت کے مطابق تجویز)'),`<select id="bWorker"><option value="">${t('unassigned')}</option>${S.db.workers.map(w=>`<option value="${w.id}">${esc(nm(w.name))} (${t('role_'+w.role)})</option>`).join('')}</select>`)}${fld(two('Item delivery date','آئٹم کی ڈیلیوری تاریخ'),`<input id="bItemDue" type="date" min="${dOff(0)}" value="${dOff(7)}">`)}</div>
+ ${fld(two('Measurements from','ناپ یہاں سے لیں'),`<select id="bSource" onchange="bookingSourceChanged()"><option value="current" ${sourceDefault==='current'?'selected':''}>${two('Current customer profile','گاہک کا موجودہ پروفائل')}</option>${history.map(o=>`<option value="order:${o.id}" ${sourceDefault==='order:'+o.id?'selected':''}>${o.id} · ${esc(plainDate(o.created))} · ${t('t_'+o.type)}</option>`).join('')}</select>`)}<div id="bMeasures" class="mgrid"></div><div class="f2" style="margin-top:8px">${fld(two('Item notes (Urdu or English)','آئٹم نوٹس (اردو یا انگریزی)'),`<input id="bNote" maxlength="180" placeholder="Special fitting, design detail…">`)}<label class="check"><input type="checkbox" id="bOwn" checked> ${t('ownCloth')}</label></div><div class="muted" style="margin-top:8px">${two('Add-ons (their per-piece price is added to this item)','اضافی کام (فی آئٹم قیمت شامل ہو گی)')}</div><div class="chips">${(S.db.addons||[]).map(a=>`<label class="check"><input type="checkbox" data-b-addon="${a.id}"> ${esc(nm(a.name))} + ${money(a.price)}</label>`).join('')||`<span class="muted">—</span>`}</div><button class="btn" style="margin-top:10px" onclick="addBookingItem()">＋ ${two('Add this item to booking','یہ آئٹم آرڈر میں شامل کریں')}</button></div>
+ <div id="bItemList" class="list"></div><div id="bTotals" class="total" style="margin:10px 0"></div><div class="err" id="bErr"></div><div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="saveBooking()">${two('Save booking','آرڈر محفوظ کریں')}</button></div>`}
+function bookingCustomerChanged(){const id=document.getElementById('bC').value,c=cust(id);if(c&&document.getElementById('bAddress'))document.getElementById('bAddress').value=c.address||'';bookingDraft.cid=id;const source=document.getElementById('bSource');if(source){source.innerHTML=`<option value="current">${two('Current customer profile','گاہک کا موجودہ پروفائل')}</option>${S.db.orders.filter(o=>o.cid===id).sort((a,b)=>b.created.localeCompare(a.created)).map(o=>`<option value="order:${o.id}">${o.id} · ${esc(plainDate(o.created))} · ${t('t_'+o.type)}</option>`).join('')}`;source.value='current'}bookingProductChanged(false)}
+function addBookingItem(){if(!requireOwner())return;const pid=document.getElementById('bProduct').value,d=design(pid),qty=+document.getElementById('bQty').value,unit=+document.getElementById('bPrice').value,rawSvc=document.getElementById('bService').value,svc=rawSvc==='Custom service'?document.getElementById('bServiceCustom').value.trim():rawSvc,due=document.getElementById('bItemDue').value||document.getElementById('bDue').value;if(!d||!Number.isInteger(qty)||qty<1||qty>50||!Number.isFinite(unit)||unit<0||!svc||!due)return showErr('bErr',t('errPrice'),'bPrice');if(days(due)<0||days(due)>183)return showErr('bErr',t('errDate'),'bItemDue');const measurements={};document.querySelectorAll('#bMeasures [data-booking-field]').forEach(i=>{if(i.value!=='')measurements[i.dataset.bookingField]=+i.value});const addons=[...document.querySelectorAll('[data-b-addon]:checked')].map(i=>{const a=S.db.addons.find(x=>x.id===i.dataset.bAddon);return a?{id:a.id,name:nm(a.name),price:+a.price}:null}).filter(Boolean);const unitTotal=Math.round(unit+addons.reduce((s,a)=>s+a.price,0));bookingDraft.items.push({designId:pid,type:d.type,serviceType:svc,qty,basePrice:Math.round(unit),addons,price:unitTotal,due,wid:document.getElementById('bWorker').value||null,urgent:addons.some(a=>/urgent/i.test(a.name))||document.querySelector('[data-b-addon="urgent"]:checked')!==null,own:document.getElementById('bOwn').checked,note:document.getElementById('bNote').value.trim(),measurements,measurementFields:productFields(pid).map(f=>({...f}))});document.getElementById('bNote').value='';document.querySelectorAll('[data-b-addon]').forEach(i=>i.checked=false);bookingSummary()}
+function bookingSummary(){if(!bookingDraft)return;const list=document.getElementById('bItemList'),tot=document.getElementById('bTotals');if(!list||!tot)return;list.innerHTML=bookingDraft.items.map((x,i)=>{const d=design(x.designId);return `<div class="row"><div class="grow"><b>${i+1}. ${esc(nm(d?.name))}</b><div class="muted">${esc(x.serviceType)} × ${x.qty} · ${x.wid?esc(nm(worker(x.wid)?.name)):t('unassigned')} · ${fdate(x.due)} · ${money(x.price)} ${two('each','فی آئٹم')}</div><div class="muted">${Object.keys(x.measurements).length} ${two('measurements','ناپ')} · ${x.addons.map(a=>esc(a.name)).join(', ')}</div></div><b>${money(x.qty*x.price)}</b><button class="btn sm ghost" onclick="removeBookingItem(${i})">✕</button></div>`}).join('')||`<div class="empty">${two('Add one or more garments above.','اوپر ایک یا زیادہ لباس شامل کریں۔')}</div>`;const sub=bookingDraft.items.reduce((s,x)=>s+x.qty*x.price,0),discount=+(document.getElementById('bDiscount')?.value||0),adv=+(document.getElementById('bAdvance')?.value||0);tot.innerHTML=`<span>${two('Items','آئٹمز')} ${bookingDraft.items.length} · ${two('Subtotal','سب ٹوٹل')} ${money(sub)}</span><span>${two('After discount','رعایت کے بعد')} ${money(sub-discount)} · ${two('Balance after advance','ایڈوانس کے بعد باقی')} ${money(sub-discount-adv)}</span>`}
+function removeBookingItem(i){bookingDraft.items.splice(i,1);bookingSummary()}
+function splitAmount(total,items){const weight=items.reduce((s,x)=>s+x.qty*x.price,0);let used=0;return items.map((x,i)=>{if(i===items.length-1)return total-used;const share=weight?Math.floor(total*x.qty*x.price/weight):0;used+=share;return share})}
+function saveBooking(){if(!requireOwner()||!bookingDraft)return;const cid=document.getElementById('bC').value,customer=cust(cid),due=document.getElementById('bDue').value,mode=document.getElementById('bMode').value,address=document.getElementById('bAddress')?.value.trim()||'',discount=+document.getElementById('bDiscount').value||0,adv=+document.getElementById('bAdvance').value||0,method=document.getElementById('bAdvMethod').value,items=bookingDraft.items;if(!customer)return showErr('bErr',t('noCustYet'),'bC');if(!items.length)return showErr('bErr',two('Add at least one garment.','کم از کم ایک لباس شامل کریں۔'));if(!due||days(due)<0||days(due)>183)return showErr('bErr',t('errDate'),'bDue');if(mode==='delivery'&&!address)return showErr('bErr',two('Enter the delivery address.','ڈیلیوری کا پتہ لکھیں۔'),'bAddress');const subtotal=items.reduce((s,x)=>s+x.qty*x.price,0);if(!Number.isInteger(discount)||discount<0||discount>subtotal)return showErr('bErr',two('Discount must be within the booking total.','رعایت آرڈر کی کل رقم سے زیادہ نہیں ہو سکتی۔'),'bDiscount');if(!Number.isInteger(adv)||adv<0||adv>subtotal-discount)return showErr('bErr',t('errAdv'),'bAdvance');const previous=S.db;S.db=structuredClone(previous);const bookingId='BK-'+String(S.db.bookingSeq++).padStart(4,'0'),advShares=splitAmount(adv,items),discShares=splitAmount(discount,items);S.db.discounts=S.db.discounts||[];let first=null;items.forEach((x,i)=>{const id='ORD-'+(S.db.seq.o++),o={id,bookingId,cid,...x,adv:advShares[i],advMethod:method,advBy:me(),advPending:false,st:0,created:iso(new Date()),by:me(),due:x.due||due,pickupMode:mode,deliveryAddress:mode==='delivery'?address:'',bookingDue:due};S.db.orders.unshift(o);if(!first)first=id;if(discShares[i])S.db.discounts.push({cid,oid:id,orderAmount:discShares[i],amt:discShares[i],date:iso(new Date()),note:'Booking discount',by:me()});addLog('order',id)});if(!persist()){S.db=previous;return}bookingDraft=null;closeM();render();toast(`${t('saved')} · ${bookingId}`);if(first)mSlip(first)}
+function mPrintSettings(){if(!requireOwner())return;const fields=S.db.invoiceFields||{};const names={customer:two('Customer name','گاہک کا نام'),phone:t('phone'),address:t('address'),product:two('Item and service','آئٹم اور سروس'),delivery:t('expectedDelivery'),price:t('totalBill'),discount:t('discount'),advance:t('advance'),paid:t('received'),balance:t('remaining'),measurements:two('Measurements on customer invoice','گاہک کی رسید پر ناپ'),notes:t('notes')};modal(`<h2>🧾 ${two('Invoice layout','انوائس کی ترتیب')}</h2><p class="muted">${two('Choose the fields on the customer copy. The worker slip always retains item measurements and tailor details.','گاہک کی رسید کے خانے منتخب کریں۔ کاریگر کی پرچی پر ناپ اور کاریگر کی تفصیل ہمیشہ رہے گی۔')}</p>${fld(two('Customer copy layout','گاہک کی رسید کی ترتیب'),`<select id="invoiceLayout"><option value="classic" ${S.db.invoiceLayout!=='compact'?'selected':''}>${two('Classic','روایتی')}</option><option value="compact" ${S.db.invoiceLayout==='compact'?'selected':''}>${two('Compact','مختصر')}</option></select>`)}<div class="card">${Object.entries(names).map(([k,v])=>`<label class="check"><input type="checkbox" data-invoice-field="${k}" ${fields[k]!==false?'checked':''}> ${v}</label>`).join('')}</div><div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="savePrintSettings()">${t('save')}</button></div>`)}
+function savePrintSettings(){if(!requireOwner())return;S.db.invoiceFields=Object.fromEntries([...document.querySelectorAll('[data-invoice-field]')].map(i=>[i.dataset.invoiceField,i.checked]));S.db.invoiceLayout=document.getElementById('invoiceLayout').value;persist();closeM();render();toast(t('saved'))}
+
 let repMonth=null;
+let reportWorker='all',reportStatus='all';
 function vReports(){
  const mon=repMonth||iso(new Date()).slice(0,7);
  const os=S.db.orders.filter(o=>o.created.slice(0,7)===mon);
@@ -1588,21 +1665,31 @@ function vReports(){
  const income=incomeMonth(mon);
  const pending=S.db.customers.reduce((a,c)=>a+Math.max(0,bal(c.id)),0);
  const wages=S.db.workers.reduce((a,w)=>a+doneMonth(w.id,mon)*(w.wage||0),0);
+ const expenses=(S.db.expenses||[]).filter(e=>e.date.slice(0,7)===mon&&!e.voidedAt).reduce((a,e)=>a+(+e.amount||0),0);
+ const net=income-wages-expenses;
+ const detail=os.filter(o=>(reportWorker==='all'||o.wid===reportWorker)&&(reportStatus==='all'||(reportStatus==='delivered'?o.st===5:o.st<5)));
  const byT=TYPES.map(k=>[t('t_'+k),os.filter(o=>o.type===k).reduce((a,o)=>a+o.qty,0)]).filter(x=>x[1]);
  const byS=[0,1,2,3,4,5].map(i=>[t('st'+i),os.filter(o=>o.st===i).length]);
  const bars=arr=>{const mx=Math.max(1,...arr.map(x=>x[1]));return `<div class="bars">${arr.map(([l,v])=>`<div class="br"><span>${l}</span><div class="bt"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('')||`<div class="muted">—</div>`}</div>`};
  const top=S.db.customers.map(c=>[c,bal(c.id)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
- return `<div class="head"><h1>${t('reports')}</h1><input type="month" value="${mon}" onchange="repMonth=this.value;render()" style="padding:8px;border:1.5px solid var(--line);border-radius:10px"></div>
+ return `<div class="head"><h1>${t('reports')}</h1><div class="chips"><input type="month" value="${mon}" onchange="repMonth=this.value;render()" style="padding:8px;border:1.5px solid var(--line);border-radius:10px"><button class="btn sm ghost" onclick="go('expenses')">${svg('expenses',16)} ${two('Expenses','اخراجات')}</button></div></div>
+ <div class="f2" style="margin-bottom:10px"><div class="f"><label>${two('Assigned tailor','مقرر کاریگر')}</label><select onchange="reportWorker=this.value;render()"><option value="all">${two('All tailors','تمام کاریگر')}</option>${S.db.workers.map(w=>`<option value="${w.id}" ${reportWorker===w.id?'selected':''}>${esc(nm(w.name))}</option>`).join('')}</select></div><div class="f"><label>${two('Order status','آرڈر کی حالت')}</label><select onchange="reportStatus=this.value;render()"><option value="all" ${reportStatus==='all'?'selected':''}>${two('All statuses','تمام حالتیں')}</option><option value="pending" ${reportStatus==='pending'?'selected':''}>${two('Pending / in workshop','زیرِ تکمیل')}</option><option value="delivered" ${reportStatus==='delivered'?'selected':''}>${t('st5')}</option></select></div></div>
  <div class="stats">
   <div class="card stat"><div class="muted">${t('ordersMonth')}</div><div class="v">${os.length}</div></div>
   <div class="card stat"><div class="muted">${t('orderValue')}</div><div class="v" style="font-size:19px">${money(value)}</div></div>
   <div class="card stat"><div class="muted">${t('income')}</div><div class="v" style="font-size:19px;color:var(--green)">${money(income)}</div></div>
   <div class="card stat"><div class="muted">${t('outstanding')}</div><div class="v" style="font-size:19px;color:var(--red)">${money(pending)}</div></div>
+  <div class="card stat"><div class="muted">${two('Expenses','اخراجات')}</div><div class="v" style="font-size:19px;color:var(--red)">${money(expenses)}</div></div>
  </div>
- <div class="total" style="margin-top:10px"><span>${t('wages')}: ${money(wages)}</span><span>${t('afterWages')}: ${money(income-wages)}</span></div>
+ <div class="total" style="margin-top:10px"><span>${t('wages')}: ${money(wages)} · ${two('Expenses','اخراجات')}: ${money(expenses)}</span><span>${two('Net after wages & expenses','خالص آمدنی')}: ${money(net)}</span></div>
  <div class="ogrid" style="margin-top:12px"><div class="card"><h3 style="font-size:16px">${t('byType')}</h3>${bars(byT)}</div><div class="card"><h3 style="font-size:16px">${t('byStatus')}</h3>${bars(byS)}</div></div>
- <div class="card list" style="margin-top:12px"><h3 style="font-size:16px">${t('topCust')}</h3>${top.map(([c,b])=>`<div class="row" onclick="openCust('${c.id}')"><div class="grow"><b>${esc(nm(c.name))}</b> <span class="id">${c.id}</span></div><span class="badge red">${money(b)}</span></div>`).join('')||`<div class="muted">—</div>`}</div>`;
+ <div class="card list" style="margin-top:12px"><h3 style="font-size:16px">${t('topCust')}</h3>${top.map(([c,b])=>`<div class="row" onclick="openCust('${c.id}')"><div class="grow"><b>${esc(nm(c.name))}</b> <span class="id">${c.id}</span></div><span class="badge red">${money(b)}</span></div>`).join('')||`<div class="muted">—</div>`}</div>
+ <h2>${two('Item-level workshop report','آئٹم کی ورکشاپ رپورٹ')} <span class="muted">(${detail.length})</span></h2><div class="card list">${detail.map(o=>{const c=cust(o.cid),w=worker(o.wid);return `<div class="row"><div class="grow"><b>${c?esc(nm(c.name)):'—'}</b> <span class="id">${o.bookingId||o.id}</span><div class="muted">${t('t_'+o.type)}${design(o.designId)?' · '+esc(nm(design(o.designId).name)):''} × ${o.qty} · ${w?esc(nm(w.name)):t('unassigned')}</div></div>${stBadge(o.st)}<span class="due ${dueLabel(o).cls}">${fdate(o.due)}</span></div>`}).join('')||`<div class="empty">${t('noOrders')}</div>`}</div>`;
 }
+function vExpenses(){if(!requireOwner())return '';const mon=repMonth||iso(new Date()).slice(0,7),rows=(S.db.expenses||[]).filter(e=>e.date.slice(0,7)===mon).sort((a,b)=>b.date.localeCompare(a.date)),sum=rows.filter(e=>!e.voidedAt).reduce((a,e)=>a+(+e.amount||0),0);return `<div class="head"><div><h1>${two('Expenses','اخراجات')}</h1><div class="muted">${two('Track workshop costs for accurate monthly net income.','ماہانہ خالص آمدنی کے لیے ورکشاپ اخراجات درج کریں۔')}</div></div><button class="btn gold" onclick="mExpense()">＋ ${two('Add expense','اخراجہ شامل کریں')}</button></div><div class="head"><div class="total" style="flex:1"><span>${two('Month total','ماہ کا کل')}</span><b>${money(sum)}</b></div><input type="month" value="${mon}" onchange="repMonth=this.value;render()" style="padding:8px;border:1.5px solid var(--line);border-radius:10px"></div><div class="card list">${rows.map(e=>`<div class="row"><div class="grow"><b>${esc(e.category)}</b> ${e.voidedAt?`<span class="badge red">${two('Voided','منسوخ')}</span>`:''}<div class="muted">${fdate(e.date)} · ${esc(e.note||'—')} · ${esc(e.method||'Cash')}${e.wid?' · '+esc(nm(worker(e.wid)?.name)) : ''}</div></div><b>${money(e.amount)}</b>${!e.voidedAt?`<button class="btn sm ghost" onclick="mExpense('${e.id}')">✏️</button><button class="btn sm ghost" onclick="voidExpense('${e.id}')">${two('Void','منسوخ کریں')}</button>`:''}</div>`).join('')||`<div class="empty">${two('No expenses recorded for this month.','اس مہینے کا کوئی اخراجہ درج نہیں۔')}</div>`}</div>`}
+function mExpense(id){if(!requireOwner())return;const e=id&&(S.db.expenses||[]).find(x=>x.id===id);modal(`<h2>${e?'✏️ '+two('Edit workshop expense','ورکشاپ اخراجہ تبدیل کریں'):'＋ '+two('Add workshop expense','ورکشاپ اخراجہ شامل کریں')}</h2>${fld(two('Category','قسم'),`<select id="eCategory">${['Supplies','Utilities','Rent','Transport','Maintenance','Other'].map(x=>`<option ${e?.category===x?'selected':''}>${x}</option>`).join('')}</select>`)}<div class="f2">${fld(two('Amount (Rs)','رقم (روپے)'),`<input id="eAmount" type="number" min="1" value="${e?.amount||''}">`)}${fld(t('date'),`<input id="eDate" type="date" value="${e?.date||dOff(0)}">`)}</div>${fld(two('Payment method','ادائیگی کا طریقہ'),`<select id="eMethod">${payMethods().map(x=>`<option ${e?.method===x?'selected':''}>${x}</option>`).join('')}</select>`)}${fld(two('Paid by (optional)','ادا کرنے والا (اختیاری)'),`<select id="eWorker"><option value="">${two('Owner / shop','مالک / دکان')}</option>${S.db.workers.map(w=>`<option value="${w.id}" ${e?.wid===w.id?'selected':''}>${esc(nm(w.name))}</option>`).join('')}</select>`)}${fld(t('notes'),`<input id="eNote" maxlength="150" value="${esc(e?.note||'')}">`)}<div class="mbtns"><button class="btn ghost" onclick="closeM()">${t('cancel')}</button><button class="btn gold" onclick="saveExpense(${e?`'${e.id}'`:''})">${t('save')}</button></div>`)}
+function saveExpense(id){if(!requireOwner())return;const amount=+document.getElementById('eAmount').value,date=document.getElementById('eDate').value;if(!Number.isInteger(amount)||amount<=0||!date)return toast(t('errAmt'));const data={category:document.getElementById('eCategory').value,amount,date,method:document.getElementById('eMethod').value,wid:document.getElementById('eWorker').value||null,note:document.getElementById('eNote').value.trim()};if(id){const e=S.db.expenses.find(x=>x.id===id);if(!e||e.voidedAt)return; (e.changes||=[]).push({at:new Date().toISOString(),by:me(),from:{category:e.category,amount:e.amount,date:e.date,method:e.method,note:e.note}});Object.assign(e,data,{updatedAt:new Date().toISOString(),updatedBy:me()})}else(S.db.expenses||=[]).unshift({id:'E'+Date.now(),...data,by:me(),createdAt:new Date().toISOString()});persist();closeM();render();toast(t('saved'))}
+function voidExpense(id){if(!requireOwner())return;const e=S.db.expenses.find(x=>x.id===id);if(!e||e.voidedAt)return;if(!confirm(two('Void this expense? It will remain in the history.','یہ اخراجہ منسوخ کریں؟ یہ تاریخ میں محفوظ رہے گا۔')))return;e.voidedAt=new Date().toISOString();e.voidedBy=me();persist();render();toast(t('saved'))}
 let scanStream=null,scanTimer=null;
 function mScan(){
  if(!requireOwner())return;
@@ -1646,6 +1733,7 @@ function openCode(raw){
 }
 function mOldMeasure(cid,i){if(!requireOwner())return;const c=cust(cid);if(!c)return;const h=c.mHist[i];
  modal(`<h2>🕘 ${t('measDate')} ${fdate(h.date)}</h2><div><span class="id">${c.id}</span> <b>${esc(nm(c.name))}</b></div>${sumM(h.m)}<div class="mbtns"><button class="btn" onclick="closeM()">${t('close')}</button></div>`)}
+function mItemMeasureView(oid){const o=S.db.orders.find(x=>x.id===oid);if(!o||(!isOwner()&&!isAssignedWorkerOrder(o)))return toast(t('ownerOnly'));const c=cust(o.cid);if(!c)return;modal(`<h2>📏 ${two('Assigned item measurements','مقرر آئٹم کے ناپ')}</h2><div class="muted">${t('t_'+o.type)}${design(o.designId)?' · '+esc(nm(design(o.designId).name)):''} · <span class="id">${o.id}</span></div>${productMeasureSummary(o,c)}${o.note?`<div class="hist"><b>${t('notes')}</b><div>${esc(o.note)}</div></div>`:''}<div class="mbtns"><button class="btn" onclick="closeM()">${t('close')}</button></div>`)}
 function mConfirm(fn,id,msg,btn){
  if(!requireOwner())return;
  if(fn==='delCustomer'&&!msg){const c=cust(id),b=bal(id);msg=b>0?t('delCustDue',{name:esc(nm(c.name)),bal:Math.round(b).toLocaleString('en-PK')}):t('delCustAll',{name:esc(nm(c.name))})}
